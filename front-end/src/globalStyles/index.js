@@ -11,19 +11,6 @@ export const Container = styled.KeyboardAvoidingView`
     align-items: center;
 `;
 
-
-export const PageTitle = styled.Text`
-    font-size: 25px;
-    color: #fff;
-    margin-bottom: 8px;
-`;
-
-export const PageSubTitle = styled.Text`
-    font-size: 16px;
-    text-align: center;
-    color: #fff;
-`;
-
 export const SubmitButton = styled.TouchableOpacity`
     background-color: #3b3a3a;
     width: 60%;
@@ -62,4 +49,26 @@ export const Input = styled.TextInput`
     color: #1a1a1a;
     margin-bottom: 25px;
     border-radius: 7px;
+`;
+
+// drawer Navigation styles
+
+export const DrawerContainer = styled.View`
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    padding-top: 30px;
+`;
+
+export const DrawerImage = styled.Image`
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+`;
+
+export const DrawerSubtitle = styled.Text`
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-align: center;
 `;

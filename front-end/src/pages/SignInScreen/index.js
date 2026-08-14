@@ -6,11 +6,12 @@ import {
     Page,
     AreaInput, 
     Input, 
-    PageTitle, 
     SubmitButton, 
     ButtonText, 
     LinkText, 
     LinkButton } from '../../globalStyles';
+
+import { PageTitle } from './style';
 
 import Logo from '../../components/Logo';
 

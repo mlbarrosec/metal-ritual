@@ -2,7 +2,7 @@ import React from 'react';
 import { Page, Container } from '../../globalStyles';
 
 import Logo from '../../components/Logo';
-import { TitlePage } from './style';
+import { TitlePage, SubTitleMsg } from './style';
 
 export default function InitialScreen() {
   return (
@@ -10,6 +10,7 @@ export default function InitialScreen() {
         <Container>
             <Logo size="medium" />
             <TitlePage source={require('../../assets/imgs/metal_ritual_title.png')} />
+            <SubTitleMsg>Um Álbum - Todo Dia - Seu Veredito</SubTitleMsg>
         </Container>
     </Page>
   );

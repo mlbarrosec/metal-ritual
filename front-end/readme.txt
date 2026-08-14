@@ -1,3 +1,6 @@
+Link para o Figma
+https://www.figma.com/design/PeFBnENMVMd7bp2Pv0JXBv/Tela-Inicial?node-id=3-698&t=XxMkXASQBYG0Xa3U-0
+
 Essa aplicativo consiste em recomendações diarias de albuns de metal, a ideia é que todo dia seja sugerido um album de acordo com os estilos selecionados pelo usuário. após ouvir esse album o user vai poder dar uma nota e compartilhar.
 
 Features:
@@ -69,8 +72,3 @@ Para mais detalhes e instalação, ver a documentação do React Native/Expo sob
 
 - npx expo install @react-native-async-storage/async-storage
 - npm install @react-native-async-storage/async-storage
-
-
-
-
-
