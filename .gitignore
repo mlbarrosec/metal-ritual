@@ -1,41 +1,32 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
-# dependencies
-node_modules/
+# Dependências
+front-end/node_modules/
+back-end/node_modules/
 
 # Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
+front-end/.expo/
+front-end/dist/
+front-end/web-build/
 
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
+# Variáveis de ambiente e credenciais (IMPORTANTE - Firebase keys)
+.env
+.env.local
+.env.*.local
+front-end/src/firebase/serviceAccountKey.json
 
-# Metro
-.metro-health-check*
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
+# Android / iOS builds
+front-end/android/
+front-end/ios/
 
-# macOS
+# Sistema operacional
 .DS_Store
-*.pem
+Thumbs.db
 
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-# generated native folders
-/ios
-/android
+# Editor
+.vscode/
+*.swp

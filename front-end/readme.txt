@@ -1,0 +1,76 @@
+Essa aplicativo consiste em recomendações diarias de albuns de metal, a ideia é que todo dia seja sugerido um album de acordo com os estilos selecionados pelo usuário. após ouvir esse album o user vai poder dar uma nota e compartilhar.
+
+Features:
+ - Utilização de ia nas sugestoes de album
+ - Links para spotify ou outros com album
+ - Banco de dados com os albuns ouvidos e as notas dadas 
+ - Integração com redes sociais para compartilhamento
+
+Instalações realizadas
+
+ -- Navegação --
+https://reactnavigation.org/docs/getting-started/
+
+npm install @react-navigation/native
+npx expo install @react-navigation/native
+
+ - comando adicional expo:
+npx expo install react-native-screens react-native-safe-area-context
+
+ - Stack navigation
+npm install @react-navigation/native-stack
+npx expo install @react-navigation/native-stack
+
+
+https://reactnavigation.org/docs/drawer-navigator
+
+npm install @react-navigation/drawer
+npx expo install @react-navigation/drawer
+
+ - Para gestos
+npx expo install react-native-gesture-handler react-native-reanimated react-native-worklets
+
+_____________________________________________________________________
+
+ -- Styled Components (para estilização) --
+
+ - npm install styled-components
+ - npx expo install styled-components
+
+_____________________________________________________________________
+
+Firebase
+
+Firebase é uma plataforma do Google que fornece serviços backend prontos para aplicativos — banco de dados (Realtime/Firestore), autenticação, armazenamento, funções em nuvem e hosting — facilitando o desenvolvimento e a escalabilidade de apps.
+
+ - https://docs.expo.dev/guides/using-firebase/
+ 
+ - npm install firebase
+ - npx expo install firebase
+
+_____________________________________________________________________
+
+Async Storage
+
+AsyncStorage é uma solução de armazenamento local, assíncrona, baseada em pares chave-valor para apps React Native/Expo. Serve para salvar dados pequenos e persistentes no dispositivo (por exemplo: tokens, preferências do usuário e caches). A API é baseada em Promises e inclui métodos como setItem, getItem, removeItem e clear.
+
+Como funciona (resumo):
+- Você grava um valor com setItem(chave, valor) e lê com getItem(chave).
+- As operações são assíncronas — use async/await ou .then() para tratá-las.
+- Não é indicada para grandes volumes de dados ou informações sensíveis (para isso use SecureStore/Keychain).
+
+Exemplo rápido:
+await AsyncStorage.setItem('@userToken', token);
+const token = await AsyncStorage.getItem('@userToken');
+
+Para mais detalhes e instalação, ver a documentação do React Native/Expo sobre AsyncStorage ou alternativas mantidas pela comunidade.
+
+- https://docs.expo.dev/versions/latest/sdk/async-storage/
+
+- npx expo install @react-native-async-storage/async-storage
+- npm install @react-native-async-storage/async-storage
+
+
+
+
+

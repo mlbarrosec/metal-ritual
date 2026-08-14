@@ -1,0 +1,72 @@
+import React, { useContext, useState } from "react";
+import { Text, Platform, ActivityIndicator } from "react-native";
+
+import { Page, Container, PageTitle, AreaInput, Input, SubmitButton, ButtonText } from "../../globalStyles";
+import Logo from "../../components/Logo";
+
+import { AuthContext } from "../../contexts/auth";
+
+
+export default function SignUpScreen() {
+
+  const {signUp, loadingAuth, setLoadingAuth} = useContext(AuthContext);
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  async function handleSignUp () {
+
+    if(name === '' || email === '' || password === '') return;
+    // Define loadingAuth como true para indicar que o processo de cadastro está em andamento
+    setLoadingAuth(true); 
+
+    // Aqui está chamando a função que você definiu no contexto de autenticação (AuthContext) para realizar o cadastro do usuário.
+    signUp(email, password, name);
+
+  }
+
+  return (
+    <Page>
+      <Container behavior={Platform.OS === 'ios' ? 'padding' : ''} enabled>
+        <Logo size="small" />
+        
+        <PageTitle>Cadastro</PageTitle>
+
+        <AreaInput>
+          <Input 
+            placeholder="Digite seu nome"
+            value={name}
+            onChangeText={(text) => setName(text)}
+          />
+        </AreaInput>
+        
+        <AreaInput>
+          <Input 
+            placeholder="Digite seu e-mail"
+            value={email}
+            onChangeText={(text) => setEmail(text)}
+          />
+        </AreaInput>
+
+        <AreaInput>
+          <Input 
+            placeholder="Digite sua senha"
+            value={password}
+            onChangeText={(text) => setPassword(text)}
+            secureTextEntry={true}
+          />
+        </AreaInput>
+
+        <SubmitButton onPress={handleSignUp}>
+          {loadingAuth ? 
+            <ActivityIndicator style={{ padding: 10 }} size={20} color="#fff" />
+          : 
+            <ButtonText>Cadastrar</ButtonText>
+          }
+        </SubmitButton>
+
+      </Container>
+    </Page>
+  );
+}
