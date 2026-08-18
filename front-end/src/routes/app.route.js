@@ -1,14 +1,80 @@
-import React from 'react';
-import { createDrawerNavigator } from '@react-navigation/drawer';
+import React, { useContext } from 'react';
+import { createDrawerNavigator, 
+    DrawerContentScrollView, 
+    DrawerItemList,
+    DrawerItem  } from '@react-navigation/drawer';
+
+import { Image } from 'react-native';
 
 import Home from '../pages/Home';
+import { AuthContext } from '../contexts/auth';
+
+import { DrawerContainer, DrawerImage, DrawerSubtitle} from '../globalStyles';
 
 const Drawer = createDrawerNavigator();
 
+
+/**
+ * CustomDrawerContent - Substitui o conteúdo padrão do menu lateral.
+ * Recebe `props` do Drawer.Navigator para repassar ao DrawerContentScrollView
+ * e ao DrawerItemList, garantindo que a navegação e o estado das rotas funcionem.
+ */
+
+function CustomDrawerContent(props) {
+    const { userProfile, signOut } = useContext(AuthContext);
+    return (
+        // DrawerContentScrollView: container com scroll que mantém o comportamento nativo do drawer
+        <DrawerContentScrollView {...props}>
+           
+            <DrawerContainer>
+                <DrawerImage source={require('../assets/imgs/skull-circle-icon.png')} />
+            </DrawerContainer>
+            <DrawerSubtitle>Bem-vindo, {userProfile?.name}</DrawerSubtitle>
+
+            {/* DrawerItemList renderiza automaticamente todas as Drawer.Screen cadastradas no Navigator.
+                O spread {...props} é obrigatório: passa o estado de navegação atual para que o item
+                da rota ativa fique destacado e os links funcionem corretamente. */}               
+            <DrawerItemList {...props} />
+
+            {/* DrawerItem sem rota associada — executa função diretamente ao ser pressionado */}
+            <DrawerItem
+                label="Sair"
+                onPress={ () => signOut() }
+                labelStyle={{ color: '#fff', fontWeight: 'bold', fontSize: 16 }}
+            />
+        </DrawerContentScrollView>
+    );
+}
+
 export default function AppRoutes() {
     return (
-        <Drawer.Navigator>
-            <Drawer.Screen name="Home" component={Home} />
+        <Drawer.Navigator
+            drawerContent={(props) => <CustomDrawerContent {...props} />}
+            screenOptions={{
+                headerShown: false, 
+                drawerStyle: {
+                    backgroundColor: '#1E1E1E', 
+                    width: '80%',  
+                },
+                drawerLabelStyle: {
+                    fontSize: 16,
+                    fontWeight: 'bold',
+                    color: '#fff',
+                    // fontFamily: 'MinhaFonte', // se usar fonte customizada via expo-font
+                },
+                drawerItemStyle: {
+                    borderRadius: 8,
+                    marginHorizontal: 8,
+                },
+                
+                drawerActiveBackgroundColor: '#333333',
+                drawerActiveTintColor: '#fff',
+                drawerInactiveTintColor: '#121212',
+                drawerInactiveBackgroundColor: '#f0f4ff',
+                
+            }}
+        >            
+            <Drawer.Screen name="Seu álbum" component={Home} />
         </Drawer.Navigator>
     );
 };

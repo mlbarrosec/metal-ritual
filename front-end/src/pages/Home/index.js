@@ -1,7 +1,11 @@
 import React, { useEffect, useState, useContext } from 'react';
-import { Container, Page, PageTitle, PageSubTitle, LinkButton, LinkText } from '../../globalStyles';
+import { Page, LinkButton, LinkText } from '../../globalStyles';
+
+import { PageTitle, PageSubTitle, Container, UserInformation, AlbumOfTheDay } from './style';
 
 import Logo from '../../components/Logo';
+import PageHeader from '../../components/PageHeader';
+
 import { AuthContext } from '../../contexts/auth';
 
 export default function Home() {
@@ -11,15 +15,24 @@ export default function Home() {
   return (
     <Page>
         <Container>
-            <Logo size="small" />
+            <PageHeader title="Seu Álbum" /> 
 
-            <PageTitle>Bem vindo!!</PageTitle>
+            <UserInformation>
+              <Logo size="small" />
+              <PageTitle>Bem-vindo!!</PageTitle>
+              <PageSubTitle>{userProfile?.name}</PageSubTitle>
+
+              <AlbumOfTheDay>
+                <PageTitle>Aqui está seu álbum de hoje</PageTitle>
+              </AlbumOfTheDay>
+
+            </UserInformation>
+
             
-            <PageSubTitle>{userProfile?.name}</PageSubTitle>
             
-            <LinkButton onPress= { () => signOut() }>
+            {/* <LinkButton onPress= { () => signOut() }>
                 <LinkText>Sair</LinkText>
-            </LinkButton>
+            </LinkButton> */}
         </Container>
     </Page>
   );

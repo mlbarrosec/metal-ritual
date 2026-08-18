@@ -30,3 +30,6 @@ Thumbs.db
 # Editor
 .vscode/
 *.swp
+
+back-end\spotify-search\.env
+back-end\spotify-search\node_modules

@@ -1,7 +1,10 @@
 import React, { useContext, useState } from "react";
+import { useNavigation } from '@react-navigation/native';
 import { Text, Platform, ActivityIndicator } from "react-native";
 
-import { Page, Container, PageTitle, AreaInput, Input, SubmitButton, ButtonText } from "../../globalStyles";
+import { Page, Container, AreaInput, Input, SubmitButton, ButtonText, LinkButton, LinkText } from "../../globalStyles";
+import { PageTitle } from "./style";
+
 import Logo from "../../components/Logo";
 
 import { AuthContext } from "../../contexts/auth";
@@ -9,7 +12,9 @@ import { AuthContext } from "../../contexts/auth";
 
 export default function SignUpScreen() {
 
+  const navigation = useNavigation();  
   const {signUp, loadingAuth, setLoadingAuth} = useContext(AuthContext);
+
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -65,6 +70,10 @@ export default function SignUpScreen() {
             <ButtonText>Cadastrar</ButtonText>
           }
         </SubmitButton>
+
+        <LinkButton onPress={() => navigation.navigate('SignInScreen')}>
+          <LinkText>Já possui uma conta? Faça login</LinkText>
+        </LinkButton>
 
       </Container>
     </Page>
