@@ -4,22 +4,33 @@ const { searchAlbums, searchArtists } = require('../services/spotify.services');
 
 const router = express.Router();
 
-router.get('/albums', async (req, res) => {
-    const { q } = req.query;
+router.get('/albums', async (req, res, next) => {
+    const { title, artist } = req.query;
 
-    if(!q) {
-        return res.status(400).json({ error: 'Parâmetro "q" é obrigatório' });
+    if(!title) {
+       const error = new Error('O título do álbum é obrigatório');
+       error.status = 400;
+       return next(error);
+    }
+
+    if(!artist) {
+        const error = new Error('O nome do artista é obrigatório');
+        error.status = 400;
+        return next(error);
     }
 
     try {
-        const albums = await searchAlbums(q);
-        res.json(albums);
+        const data = await searchAlbums(title, artist);
+
+        res.json({
+            results: data
+        });
     } catch (error) {
         next(error); // Passa o erro para o middleware de tratamento de erros
     }
 });
 
-router.get('/artists', async (req, res) => {
+router.get('/artists', async (req, res, next) => {
     const { q } = req.query;
 
     if(!q) {

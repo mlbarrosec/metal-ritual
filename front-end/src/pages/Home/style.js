@@ -1,6 +1,6 @@
 import styled from 'styled-components/native';
 
-export const Container = styled.SafeAreaView`
+export const Container = styled.View`
     flex: 1;
     justify-content: flex-start;
 `;
@@ -9,7 +9,6 @@ export const UserInformation = styled.View`
     flex: 1;
     margin-top: 36px;
     align-items: center;
-    justify-content: center;
 `;
 
 export const PageTitle = styled.Text`

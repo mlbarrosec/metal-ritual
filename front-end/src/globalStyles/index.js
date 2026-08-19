@@ -13,7 +13,10 @@ export const Container = styled.KeyboardAvoidingView`
 
 export const SubmitButton = styled.TouchableOpacity`
     background-color: #3b3a3a;
-    width: 60%;
+    width: 230px;
+    height: 50px;
+    justify-content: center;
+    align-items: center;    
     border-radius: 7px;
 `;
 

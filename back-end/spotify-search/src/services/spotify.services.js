@@ -84,7 +84,9 @@ async function spotifyFetch (endpoint) {
     return response.json()
 }
 
-async function searchAlbums(query) {
+async function searchAlbums(title, artist) {
+
+    const query = `album:${title} artist:${artist}`;
     const params = new URLSearchParams({
         q: query,
         type: 'album',

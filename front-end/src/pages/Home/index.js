@@ -5,6 +5,7 @@ import { PageTitle, PageSubTitle, Container, UserInformation, AlbumOfTheDay } fr
 
 import Logo from '../../components/Logo';
 import PageHeader from '../../components/PageHeader';
+import AlbumOfTheDayComponent from '../../components/AlbumOfTheDay';
 
 import { AuthContext } from '../../contexts/auth';
 
@@ -19,11 +20,12 @@ export default function Home() {
 
             <UserInformation>
               <Logo size="small" />
-              <PageTitle>Bem-vindo!!</PageTitle>
-              <PageSubTitle>{userProfile?.name}</PageSubTitle>
+              {/* <PageTitle>Bem-vindo!!</PageTitle>
+              <PageSubTitle>{userProfile?.name}</PageSubTitle> */}
 
               <AlbumOfTheDay>
                 <PageTitle>Aqui está seu álbum de hoje</PageTitle>
+                <AlbumOfTheDayComponent />
               </AlbumOfTheDay>
 
             </UserInformation>
