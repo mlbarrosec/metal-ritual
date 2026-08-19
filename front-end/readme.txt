@@ -72,3 +72,29 @@ Para mais detalhes e instalação, ver a documentação do React Native/Expo sob
 
 - npx expo install @react-native-async-storage/async-storage
 - npm install @react-native-async-storage/async-storage
+
+
+_____________________________________________________________________
+
+Axios
+
+Axios é uma biblioteca JavaScript baseada em Promises para fazer requisições HTTP (GET, POST, PUT, DELETE, etc.) tanto em navegadores quanto em Node.js. Ele simplifica a comunicação entre o cliente (app React Native) e o servidor (APIs), oferecendo uma interface limpa e intuítiva.
+
+Como funciona (resumo):
+- Você faz uma requisição com axios.get(url), axios.post(url, dados), etc.
+- As operações retornam Promises, então use async/await ou .then() para lidar com as respostas.
+- Suporta interceptadores para modificar requisições/respostas globalmente.
+- Trata automaticamente transformação de dados JSON e erros HTTP.
+- Permite configurar headers, timeouts, autenticação e outras opções.
+
+Exemplo rápido:
+const response = await axios.get('https://api.example.com/albums');
+const data = response.data;
+
+Ou com POST:
+await axios.post('https://api.example.com/albums', { title: 'Album Name' });
+
+Instalação:
+
+- npm install axios
+- npx expo install axios

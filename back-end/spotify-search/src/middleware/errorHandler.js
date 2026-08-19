@@ -1,4 +1,6 @@
 module.exports = (err, req, res, next) => {
-    console.error(err.stack);
-    res.status(500).json({ error: 'Ocorreu um erro interno no servidor' });
+    const statusCode = err.status || 500;
+    const message = err.message || 'Ocorreu um erro interno no servidor';
+    
+    res.status(statusCode).json({ error: message });
 }

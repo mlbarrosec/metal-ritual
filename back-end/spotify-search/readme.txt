@@ -21,4 +21,11 @@ Para que serve e como instalar
 	 - Instalação (como dependência de desenvolvimento):
 		 npm install -D nodemon
 
- 
+
+- Hopedagem do serviço
+
+	https://railway.com/
+
+	A aplicação está hospedada no endereço
+	https://metal-ritual-production.up.railway.app/api/search/albums?q=iron%20maiden
+	
