@@ -98,3 +98,44 @@ Instalação:
 
 - npm install axios
 - npx expo install axios
+
+_____________________________________________________________________
+
+Enviando aplicação para o expo browser
+
+    - npm install --global eas-cli
+    - eas init --id f1e826ca-e085-45d6-82f3-4f56399d0eae
+
+
+_____________________________________________________________________
+
+Icones
+
+ - @expo/vector-icons
+
+
+
+ Estrutura do projeto:
+
+ Metal Ritual
+│
+├── Frontend React
+│
+└── Backend Node.js
+    │
+    ├── /api/ritual/:genre
+    │       │
+    │       ├── Groq
+    │       │    └── Escolhe artista + álbum
+    │       │
+    │       └── Spotify
+    │            └── Busca álbum
+    │                 ├── capa
+    │                 ├── URL
+    │                 ├── artista
+    │                 └── data
+    │
+    ├── controllers/
+    ├── services/
+    ├── routes/
+    └── config/

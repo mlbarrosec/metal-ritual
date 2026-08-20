@@ -1,0 +1,33 @@
+metal-ritual-album-search/
+│
+├── src/
+│   ├── controllers/
+│   │   └── albumSearchController.js
+│   │
+│   ├── routes/
+│   │   └── albumSearchlRoutes.js
+│   │
+│   ├── services/
+│   │   └── groqService.js
+│   │
+│   ├── config/
+│   │   └── env.js
+│   │
+│   └── app.js
+│
+├── .env
+├── .gitignore
+└── package.json
+
+__________________________________________
+
+Dependências utilizadas no projeto
+
+- express: framework web para Node.js usado para criar a API, definir rotas e controlar requisições/respostas.
+
+- cors: middleware que habilita e configura CORS (Cross-Origin Resource Sharing), permitindo chamadas do front-end para o back-end em domínios/portas diferentes.
+
+- dotenv: carrega variáveis de ambiente do arquivo `.env` para `process.env`, facilitando configuração segura (ex.: chaves de API e porta).
+
+- groq-sdk: cliente oficial para integrar com a API da Groq, usado para enviar prompts e receber respostas do modelo no serviço de busca de álbuns.
+

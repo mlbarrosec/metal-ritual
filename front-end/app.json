@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "metalRitual",
-    "slug": "metalRitual",
+    "slug": "metal-ritual",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,6 +19,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f1e826ca-e085-45d6-82f3-4f56399d0eae"
+      }
+    },
+    "owner": "mlbarrosec"
   }
 }

@@ -5,16 +5,16 @@ export const Container = styled.View`
     justify-content: flex-start;
 `;
 
-export const UserInformation = styled.View`
+export const HomePageContent = styled.View`
     flex: 1;
     margin-top: 36px;
     align-items: center;
 `;
 
-export const PageTitle = styled.Text`
-    font-size: 25px;
-    color: #fff;
-    margin-bottom: 8px;
+export const AlbumDayTitle = styled.Text`
+    font-size: 16px;
+    color: #9e9e9e;
+    margin-bottom: 4px;
 `;
 
 export const PageSubTitle = styled.Text`
@@ -28,4 +28,5 @@ export const AlbumOfTheDay = styled.View`
     justify-content: center;
     align-items: center;
     margin-top: 20px;
+    margin-bottom: 16px;
 `;

@@ -2,6 +2,7 @@ import React from "react";
 import { Container, Title, IconHeader, ButtonMenu } from "./style";
 
 import { useNavigation } from '@react-navigation/native';
+import { Feather } from "@expo/vector-icons";
 
 export default function PageHeader({ title }) {
 
@@ -10,7 +11,7 @@ export default function PageHeader({ title }) {
     return (
         <Container>
             <ButtonMenu onPress={() => navigation.openDrawer()} >
-                <IconHeader source={require('../../assets/imgs/skull-circle-icon.png')} />
+                <Feather name="menu" size={24} color="white" />
             </ButtonMenu>
             <Title>{title}</Title>
         </Container>

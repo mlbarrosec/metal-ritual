@@ -74,7 +74,7 @@ export default function AppRoutes() {
                 
             }}
         >            
-            <Drawer.Screen name="Seu álbum" component={Home} />
+            <Drawer.Screen name="Álbum de Hoje" component={Home} />
         </Drawer.Navigator>
     );
 };
