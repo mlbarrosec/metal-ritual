@@ -1,34 +1,39 @@
-import React, { useEffect, useState, useContext } from 'react';
-import { Page, LinkButton, LinkText } from '../../globalStyles';
+import React, { useContext } from 'react';
+import { Page } from '../../globalStyles';
 
-import { PageTitle, PageSubTitle, Container, UserInformation, AlbumOfTheDay } from './style';
+import { Container, HomePageContent, AlbumOfTheDay, AlbumDayTitle } from './style';
 
 import Logo from '../../components/Logo';
 import PageHeader from '../../components/PageHeader';
 import AlbumOfTheDayComponent from '../../components/AlbumOfTheDay';
+import ListenLinkBox from '../../components/ListenLinkBox';
 
-import { AuthContext } from '../../contexts/auth';
+import { UserContext } from '../../contexts/userContext';
 
 export default function Home() {
 
-  const { userProfile, signOut } = useContext(AuthContext);
+  const { albumOfTheDay } = useContext(UserContext);
 
   return (
     <Page>
         <Container>
-            <PageHeader title="Seu Álbum" /> 
+            <PageHeader title="Metal Ritual" /> 
 
-            <UserInformation>
+            <HomePageContent>
               <Logo size="small" />
               {/* <PageTitle>Bem-vindo!!</PageTitle>
               <PageSubTitle>{userProfile?.name}</PageSubTitle> */}
 
               <AlbumOfTheDay>
-                <PageTitle>Aqui está seu álbum de hoje</PageTitle>
+                <AlbumDayTitle>  ---- Álbum de Hoje ----  </AlbumDayTitle>
                 <AlbumOfTheDayComponent />
               </AlbumOfTheDay>
 
-            </UserInformation>
+              {albumOfTheDay && (
+                <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
+              )}
+
+            </HomePageContent>
 
             
             

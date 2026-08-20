@@ -5,13 +5,16 @@ import { NavigationContainer } from '@react-navigation/native';
 
 import Routes from './src/routes';
 import AuthProvider from './src/contexts/auth';
+import UserProvider from './src/contexts/userContext';
 
 export default function App() {
   return (
     <NavigationContainer>      
       <AuthProvider>
-        <StatusBar backgroundColor="#1a1a1a" barStyle="dark-content"></StatusBar>
-        <Routes />
+        <UserProvider>
+          <StatusBar backgroundColor="#1a1a1a" barStyle="dark-content"></StatusBar>
+          <Routes />
+        </UserProvider>
       </AuthProvider>
     </NavigationContainer>
   );

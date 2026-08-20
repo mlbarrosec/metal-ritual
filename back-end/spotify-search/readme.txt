@@ -28,4 +28,12 @@ Para que serve e como instalar
 
 	A aplicação está hospedada no endereço
 	https://metal-ritual-production.up.railway.app/api/search/albums?q=iron%20maiden
+
+Quando você faz o deploy direto pelo painel do Railway (conectado ao GitHub), o sistema depende de gatilhos automáticos. Se ele parou de atualizar, o vínculo entre as duas plataformas travou.Como Resolver a Falha de AtualizaçãoForce o último commit: 
+
+ - Pressione Ctrl + K (ou Cmd + K no Mac) dentro do painel do Railway e digite "Deploy Latest Commit".
+
+ - Limpe o cache de Build: Vá em Settings do seu serviço, procure por Build e desative temporariamente o cache para a próxima compilação.
+ 
+  - Verifique o Branch Alvo: Acesse Settings > Service e confirme se o branch configurado (ex: main) é o mesmo onde você submeteu o código.Reconecte o GitHub: Se o Railway parou de detectar seus commits novos, remova o vínculo do repositório em Settings e reconecte-o.
 	
