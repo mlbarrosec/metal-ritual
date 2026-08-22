@@ -13,8 +13,11 @@ async function getAlbum(req, res) {
         res.json(album);
 
     } catch (error) {
-        console.error("Error generating album:", error);
-        res.status(500).json({ error: "Falha ao buscar o álbum" });
+        console.error("Error generating album:", error.message);
+        res.status(500).json({ 
+            error: "Falha ao buscar o álbum",
+            message: error.message 
+        });
     }
        
 }
