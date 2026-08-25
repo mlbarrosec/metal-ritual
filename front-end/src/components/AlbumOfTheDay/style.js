@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 
 export const AlbumContainer = styled.View`
-  margin-top: 20px;
+  margin-top: 8px;
   align-items: center;
 `;
 
@@ -33,7 +33,7 @@ export const AlbumReleaseDate = styled.Text`
 export const UnlockAlbumButton = styled.TouchableOpacity`
   width: 250px;
   height: 250px;
-  border-radius: 10px;
+  border-radius: 20px;
   justify-content: center;
   align-items: center;
   background-color: #333333;
@@ -44,9 +44,9 @@ export const ButtonIconContainer = styled.View`
   align-items: center;
   justify-content: center;
   border-radius: 50px;
-  height: 100px;
-  width: 100px;
-  background-color: #ffffff;
+  height: 180px;
+  width: 180px;
+  background-color: #1a1a1a;
 `;
 
 export const ButtonIcon = styled.Image`
@@ -59,4 +59,29 @@ export const ButtonText = styled.Text`
   font-size: 16px;
   font-weight: bold;
   margin-top: 10px;
+`;
+
+export const MessageText = styled.Text`
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 0 20px;
+`;
+
+export const ButtonMessage = styled.TouchableOpacity`
+  background-color: #333333;
+  height: 50px;
+  width: 60%;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  padding: 10px;
+`;
+
+export const ButtonMessageText = styled.Text`
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
 `;

@@ -4,9 +4,9 @@ import { createDrawerNavigator,
     DrawerItemList,
     DrawerItem  } from '@react-navigation/drawer';
 
-import { Image } from 'react-native';
-
 import Home from '../pages/Home';
+import MyGenres from '../pages/MyGenres';
+
 import { AuthContext } from '../contexts/auth';
 
 import { DrawerContainer, DrawerImage, DrawerSubtitle} from '../globalStyles';
@@ -40,7 +40,7 @@ function CustomDrawerContent(props) {
             <DrawerItem
                 label="Sair"
                 onPress={ () => signOut() }
-                labelStyle={{ color: '#fff', fontWeight: 'bold', fontSize: 16 }}
+                labelStyle={{ color: '#fff', fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}
             />
         </DrawerContentScrollView>
     );
@@ -65,16 +65,18 @@ export default function AppRoutes() {
                 drawerItemStyle: {
                     borderRadius: 8,
                     marginHorizontal: 8,
+                    marginVertical: 4,
                 },
                 
                 drawerActiveBackgroundColor: '#333333',
                 drawerActiveTintColor: '#fff',
                 drawerInactiveTintColor: '#121212',
-                drawerInactiveBackgroundColor: '#f0f4ff',
+                drawerInactiveBackgroundColor: '#333333',
                 
             }}
         >            
             <Drawer.Screen name="Álbum de Hoje" component={Home} />
+            <Drawer.Screen name="Meus Gêneros" component={MyGenres} />
         </Drawer.Navigator>
     );
 };

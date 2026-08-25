@@ -113,7 +113,30 @@ Icones
 
  - @expo/vector-icons
 
+_____________________________________________________________________
 
+Linear gradient
+
+A biblioteca expo-linear-gradient permite criar gradientes lineares (transições suaves entre cores) em componentes React Native. É útil para backgrounds, botões e outros elementos visuais com efeitos de cor progressivos.
+
+Como funciona (resumo):
+- Você envolve um componente com <LinearGradient> e define cores inicial e final.
+- Pode controlar a direção do gradiente com a prop colors (array de cores).
+- Aceita props como start, end, locations para customizar o gradiente.
+- As cores transitam suavemente de uma para outra.
+
+Exemplo rápido:
+import { LinearGradient } from 'expo-linear-gradient';
+
+<LinearGradient colors={['#ff0000', '#ffff00']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
+  <Text>Texto com gradiente</Text>
+</LinearGradient>
+
+Instalação:
+
+npx expo install expo-linear-gradient
+
+_____________________________________________________________________
 
  Estrutura do projeto:
 
@@ -139,3 +162,4 @@ Icones
     ├── services/
     ├── routes/
     └── config/
+

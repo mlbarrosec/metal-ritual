@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react';
-import { Platform, ActivityIndicator } from 'react-native';
+import { Platform, ActivityIndicator, Keyboard, ImageBackground } from 'react-native';
 
 import { 
     Container, 
@@ -11,12 +11,13 @@ import {
     LinkText, 
     LinkButton } from '../../globalStyles';
 
-import { PageTitle } from './style';
+import { PageTitle, LoginFailContainer, LoginFailText } from './style';
 
 import Logo from '../../components/Logo';
 
 import { useNavigation } from '@react-navigation/native';
 import { AuthContext } from '../../contexts/auth';
+import { Feather } from '@expo/vector-icons';
 
 export default function SignInScreen() {
 
@@ -24,11 +25,12 @@ export default function SignInScreen() {
   const [emailField, setEmailField] = useState('');
   const [passwordField, setPasswordField] = useState('');
 
-  const { signIn, loadingAuth, setLoadingAuth } = useContext(AuthContext);
+  const { signIn, loadingAuth, setLoadingAuth, loginFailed, setLoginFailed} = useContext(AuthContext);
 
   function handleLogin() {
     if (emailField === '' || passwordField === '') return;
 
+    Keyboard.dismiss();
     setLoadingAuth(true);
     signIn(emailField, passwordField);
   };
@@ -45,7 +47,10 @@ export default function SignInScreen() {
             <Input
                 placeholder="Digite seu e-mail"
                 value={emailField}
-                onChangeText={(text) => setEmailField(text)}
+                onChangeText={(text) => { 
+                  setEmailField(text)
+                  setLoginFailed(false)
+                }}
             />
         </AreaInput>
 
@@ -65,6 +70,14 @@ export default function SignInScreen() {
               <ButtonText>Let´s Go</ButtonText>
             )}
         </SubmitButton>
+
+        {loginFailed && (
+          <LoginFailContainer>
+            <Feather name="alert-circle" size={30} color="#F75F5B" style={{ marginRight: 5 }} />
+            <LoginFailText>Falha ao fazer login.</LoginFailText>
+            <LoginFailText>Verifique seu e-mail e senha.</LoginFailText>
+          </LoginFailContainer>
+        )}
 
         <LinkButton onPress= { () => navigation.navigate('SignUpScreen') }>
             <LinkText>Criar uma conta!</LinkText>

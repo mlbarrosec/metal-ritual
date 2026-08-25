@@ -14,6 +14,7 @@ export const ListenLinkBoxButton = styled.TouchableOpacity`
     padding: 10px;
     width: 90%;
     justify-content: space-between;    
+    border: 1px solid #3A3A3A;
 `;
 
 export const PlatformContainer = styled.View`

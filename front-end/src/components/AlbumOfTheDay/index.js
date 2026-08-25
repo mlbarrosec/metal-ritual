@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import { AlbumContainer, 
     AlbumImage, 
     AlbumTitle, 
@@ -6,38 +6,117 @@ import { AlbumContainer,
     AlbumReleaseDate, 
     UnlockAlbumButton, 
     ButtonIconContainer, 
-    ButtonIcon, 
-    ButtonText } from './style';
+    ButtonText,
+    MessageText,
+    ButtonMessage,
+    ButtonMessageText } from './style';
+
+import Logo from '../Logo';
 
 import { ActivityIndicator } from 'react-native';
 
-import api from '../../services/api';
+import { api, api2 } from '../../services/api';
 import { UserContext } from '../../contexts/userContext';
+
+import { useNavigation } from '@react-navigation/native';
+
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function AlbumOfTheDay() {    
     const [loading, setLoading] = useState(false);
-    const { albumOfTheDay, setAlbumOfTheDay } = useContext(UserContext);
+    const { albumOfTheDay, setAlbumOfTheDay, userFavGenres } = useContext(UserContext);
+    const navigation = useNavigation();
+
+
+    useEffect(() => {
+        loadAlbumOfTheDayFromStorage();
+    }, []);
 
     async function getAlbum() {
+        // Essa função busca um álbum do dia baseado em um gênero específico. O gênero é definido no back-end e pode ser alterado conforme necessário. A função faz uma chamada à API para obter os dados do álbum e, em seguida, busca informações adicionais sobre o álbum no Spotify.
 
-        // Aqui tem que ser implementada a chamada a um novo endPoint da API que retorna o álbum do dia, mas por enquanto, vamos usar um mockQuery para simular a busca de um álbum específico.
-        // Penso em algo com IA, gemini talvez
-        var IAresponse = {
-            title: "Dead Again",
-            artist: "Type O Negative"
-        }
+        // Gera um genero aletório baseado nos gêneros favoritos do usuário. Se o usuário não tiver gêneros favoritos, um gênero padrão será usado.
+        
+        const genreId = getRandomGenre(); 
+        const genre = formatGenre(genreId); 
 
-        const mockQuery = `title=${encodeURIComponent(IAresponse.title)}&artist=${encodeURIComponent(IAresponse.artist)}`;
-        console.log('Mock Query:', mockQuery);
-
+        console.log('Selected genre for album of the day:', genre);
         setLoading(true);
+
         try {
-            const response = await api.get(`albums?${mockQuery}`);            
-            setAlbumOfTheDay(response.data.results);           
+            console.log(`search-album/${encodeURIComponent(genre)}`)
+            const albumData = await api2.get(`search-album/${encodeURIComponent(genre)}`);
+            searchAlbumInSpotify(albumData.data)  ;    
+            console.log('Album data fetched:', albumData.data);    
         } catch (error) {
             console.error('Error fetching album:', error);
+            setLoading(false);
+        }
+    }
+
+    // Essa função busca informações detalhadas sobre o álbum no Spotify usando os dados obtidos da API. Ela faz uma chamada à API do Spotify para obter informações adicionais, como a imagem do álbum, o nome do artista e a data de lançamento. Os resultados são então armazenados no estado global do contexto do usuário.
+    async function searchAlbumInSpotify(albumData) {
+        try {
+            const response = await api.get(`albums?title=${encodeURIComponent(albumData.album)}&artist=${encodeURIComponent(albumData.artist)}`);
+
+            console.log('Spotify search response:', response.data);
+            var albumOftheDay = response.data.results;
+            setAlbumOfTheDay(albumOftheDay);
+            saveAlbumOfTheDayToStorage(albumOftheDay);
+
+        } catch (error) {
+            console.error('Error searching album in Spotify:', error);
         } finally {
             setLoading(false);
+        }
+    }
+
+    // Essa função retorna um gênero aleatório da lista de gêneros favoritos do usuário. Se o usuário não tiver gêneros favoritos, ela retorna um gênero padrão.
+    function getRandomGenre() {
+        
+        if (userFavGenres.length > 0) {
+            const randomIndex = Math.floor(Math.random() * userFavGenres.length);
+            return userFavGenres[randomIndex];
+        } else {
+            return "Heavy Metal";
+        }
+    }
+    
+    // Essa função formata o gênero removendo hífens e substituindo-os por espaços. Isso é necessário para padronizar o formato do gênero antes de enviá-lo à API do Spotify, garantindo que a busca seja realizada com o formato correto.
+    function formatGenre(genre) {
+        return genre.replace(/-/g, ' ');
+    }
+
+    async function saveAlbumOfTheDayToStorage(album) {
+        console.log(album)
+        try {
+            // Salva o album do dia no AsyncStorage para persistência local. O álbum é convertido em uma string JSON antes de ser armazenado.
+            // salva também o estado albumOfTheDayActive no contexto como true, indicando que o álbum do dia foi desbloqueado.
+            await AsyncStorage.setItem('album-of-the-day', JSON.stringify(album));
+            await AsyncStorage.setItem('album-of-the-day-date', new Date().toDateString());
+        } catch (error) {
+            console.error('Error saving album of the day to storage:', error);
+        }
+    }
+
+    // Essa função carrega o álbum do dia armazenado localmente no AsyncStorage. Ela verifica se existe um álbum salvo para o dia atual comparando as datas. Se a data armazenada corresponder à data de hoje, o álbum é recuperado e restaurado no estado global do contexto. Caso contrário, os dados antigos são removidos do armazenamento para garantir que um novo álbum seja buscado no próximo dia.
+    async function loadAlbumOfTheDayFromStorage() {
+        try {
+
+            const saveData = await AsyncStorage.getItem('album-of-the-day-date');
+            const today = new Date().toDateString();
+
+            if (saveData === today) {
+                const albumData = await AsyncStorage.getItem('album-of-the-day');
+                if (albumData) {
+                    setAlbumOfTheDay(JSON.parse(albumData));
+                }
+            } else {
+                await AsyncStorage.multiRemove(['album-of-the-day', 'album-of-the-day-date']);
+            }
+            
+        } catch (error) {
+            console.error('Error loading album of the day from storage:', error);
         }
     }
     
@@ -46,26 +125,38 @@ export default function AlbumOfTheDay() {
     
     return (
         <AlbumContainer>            
-            {albumOfTheDay ? (
+            {userFavGenres.length === 0 ? (
                 <>
-                    <AlbumImage source={{ uri: albumOfTheDay.image }} />
-                    <AlbumTitle>{albumOfTheDay.name}</AlbumTitle>
-                    <AlbumArtist>{albumOfTheDay.artist[0].name}</AlbumArtist>
-
-                    {/* formatar essa data para BR */}
-                    <AlbumReleaseDate>Data de lançamento: {albumOfTheDay.release_date}</AlbumReleaseDate>
+                    <MessageText>Adicione seus gêneros de metal favoritos para desbloquear o álbum do dia!</MessageText>
+                    <ButtonMessage>
+                        <ButtonMessageText onPress={() => navigation.navigate('Meus Gêneros')}>Escolher meus gêneros</ButtonMessageText>
+                    </ButtonMessage>
                 </>
             ) : (
-                <UnlockAlbumButton onPress={getAlbum}>
-                    {loading ? (
-                        <ActivityIndicator size="small" color="#fff" />
+                <>
+                    {albumOfTheDay ? (
+                        <>
+                            <AlbumImage source={{ uri: albumOfTheDay.image }} />
+                            <AlbumTitle>{albumOfTheDay.name}</AlbumTitle>
+                            <AlbumArtist>{albumOfTheDay.artist[0].name}</AlbumArtist>
+
+                            {/* formatar essa data para BR */}
+                            <AlbumReleaseDate>Data de lançamento: {albumOfTheDay.release_date}</AlbumReleaseDate>
+                        </>
                     ) : (
-                        <ButtonIconContainer>
-                            <ButtonIcon source={require('../../assets/imgs/rock-hand-icon.png')} />                            
-                        </ButtonIconContainer>
+                        <UnlockAlbumButton onPress={getAlbum}>
+                            {loading ? (
+                                <ActivityIndicator size="small" color="#fff" />
+                            ) : (
+                                <ButtonIconContainer>
+                                <Logo size="small" />                         
+                                </ButtonIconContainer>
+                            )}
+                            {loading ? 
+                                <ButtonText>Desbloqueando...</ButtonText> : <ButtonText>Desbloquear Álbum</ButtonText>}
+                        </UnlockAlbumButton>
                     )}
-                    {loading ? <ButtonText>Desbloqueando...</ButtonText>: <ButtonText>Desbloquear Álbum</ButtonText>}
-                </UnlockAlbumButton>
+                </>
             )}
         </AlbumContainer>
     );

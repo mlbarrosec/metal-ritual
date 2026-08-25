@@ -5,7 +5,6 @@ export const Container = styled.View`
     align-items: center;
     justify-content: flex-start;
     margin-top: 30px;
-    margin-bottom: 15px;
     margin-left: 15px;
     width: 100%;
     max-height: 60px;
