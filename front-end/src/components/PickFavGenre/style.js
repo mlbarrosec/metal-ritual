@@ -1,8 +1,7 @@
 import styled from 'styled-components/native';
 
 export const PickFavGenreContainer = styled.View`
-  flex: 1;
-  margin-top: 20px;
+  flex: 1;  
   padding: 20px;
   align-items: flex-start;
   width: 100%;

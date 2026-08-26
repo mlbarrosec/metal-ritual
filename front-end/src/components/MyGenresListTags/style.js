@@ -21,7 +21,7 @@ export const TagGenresContainer = styled.View`
   margin-right: 10px;
   justify-content: center;
   align-items: center;
-  border: 1px solid #F75F5B;
+  border: 2px solid #F75F5B;
   margin-bottom: 8px;
 `;
 

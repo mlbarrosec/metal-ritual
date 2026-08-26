@@ -6,6 +6,7 @@ import { createDrawerNavigator,
 
 import Home from '../pages/Home';
 import MyGenres from '../pages/MyGenres';
+import MyRituals from '../pages/MyRituals';
 
 import { AuthContext } from '../contexts/auth';
 
@@ -77,6 +78,7 @@ export default function AppRoutes() {
         >            
             <Drawer.Screen name="Álbum de Hoje" component={Home} />
             <Drawer.Screen name="Meus Gêneros" component={MyGenres} />
+            <Drawer.Screen name="Meus Rituais" component={MyRituals} />
         </Drawer.Navigator>
     );
 };

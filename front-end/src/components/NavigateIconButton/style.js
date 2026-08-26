@@ -3,19 +3,17 @@ import styled from 'styled-components/native';
 export const NavigationIconButtonContainer = styled.View`
   margin-top: 8px;
   width: 100%;
-  align-items: flex-start;
-  padding: 0 16px 0 0;
-  border-top: 2px solid #3A3A3A;
+  align-items: flex-end;
 `;
 
 export const NavigationIconButton = styled.TouchableOpacity`
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  background-color: #242424;
-  border-radius: 12px;
+  background-color: #240014;
+  border-radius: 50px;
   padding: 8px 12px;
-  border: 2px solid #3A3A3A;
+  border: 2px solid #72095b;
 `;
 
 export const NavigationIconButtonText = styled.Text`

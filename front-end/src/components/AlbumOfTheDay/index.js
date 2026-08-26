@@ -39,14 +39,13 @@ export default function AlbumOfTheDay() {
         
         const genreId = getRandomGenre(); 
         const genre = formatGenre(genreId); 
-
-        console.log('Selected genre for album of the day:', genre);
+        
         setLoading(true);
 
         try {
             console.log(`search-album/${encodeURIComponent(genre)}`)
             const albumData = await api2.get(`search-album/${encodeURIComponent(genre)}`);
-            searchAlbumInSpotify(albumData.data)  ;    
+            searchAlbumInSpotify(albumData.data, genre);    
             console.log('Album data fetched:', albumData.data);    
         } catch (error) {
             console.error('Error fetching album:', error);
@@ -55,14 +54,17 @@ export default function AlbumOfTheDay() {
     }
 
     // Essa função busca informações detalhadas sobre o álbum no Spotify usando os dados obtidos da API. Ela faz uma chamada à API do Spotify para obter informações adicionais, como a imagem do álbum, o nome do artista e a data de lançamento. Os resultados são então armazenados no estado global do contexto do usuário.
-    async function searchAlbumInSpotify(albumData) {
+    async function searchAlbumInSpotify(albumData, genreOfTheDay) {
         try {
             const response = await api.get(`albums?title=${encodeURIComponent(albumData.album)}&artist=${encodeURIComponent(albumData.artist)}`);
 
-            console.log('Spotify search response:', response.data);
-            var albumOftheDay = response.data.results;
-            setAlbumOfTheDay(albumOftheDay);
-            saveAlbumOfTheDayToStorage(albumOftheDay);
+            let spotifyResponse = response.data.results;
+            let tmpAlbumOfTheDay ={
+                ...spotifyResponse,
+                genre: genreOfTheDay,
+            }
+            setAlbumOfTheDay(tmpAlbumOfTheDay);
+            saveAlbumOfTheDayToStorage(tmpAlbumOfTheDay);
 
         } catch (error) {
             console.error('Error searching album in Spotify:', error);
@@ -76,7 +78,8 @@ export default function AlbumOfTheDay() {
         
         if (userFavGenres.length > 0) {
             const randomIndex = Math.floor(Math.random() * userFavGenres.length);
-            return userFavGenres[randomIndex];
+            let selectedGenre = formatGenre(userFavGenres[randomIndex]);   
+            return selectedGenre;
         } else {
             return "Heavy Metal";
         }

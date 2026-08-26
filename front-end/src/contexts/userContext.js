@@ -1,6 +1,6 @@
 import React, { createContext, useState, useContext, useEffect, useRef } from "react";
 import { AuthContext } from "./auth";
-import { doc, getDoc, updateDoc } from "firebase/firestore";
+import { doc, getDoc, updateDoc, collection, getDocs } from "firebase/firestore";
 import { db } from "../firebase/firebaseConnection";
 
 export const UserContext = createContext();
@@ -13,8 +13,7 @@ function UserProvider({ children }) {
     const [albumOfTheDay, setAlbumOfTheDay] = useState(null);
     const [ userFavGenres, setUserFavGenres] = useState([]);
     const isFirstLoadRef = useRef(true);
-    
-
+    const [listOfAlbumsFromUser, setListOfAlbumsFromUser] = useState([]);
     
     // useEffect 1 (carregamento/inicialização):
     // Sempre que o usuário muda (login, logout ou troca de conta), marcamos como "primeira carga"
@@ -24,9 +23,10 @@ function UserProvider({ children }) {
         isFirstLoadRef.current = true; 
         if (user) {
             getUserFavGenres();
+            getListOfalbumsFromUser();
         }
     }, [user]);
-
+   
     // useEffect 2 (sincronização/escrita):
     // Observa mudanças em userFavGenres e salva no Firestore, mas somente após a primeira carga.
     // A checagem com isFirstLoadRef evita sobrescrever no banco os dados recém-carregados.
@@ -81,10 +81,27 @@ function UserProvider({ children }) {
             console.error('Erro ao atualizar gêneros do usuário:', error);
         }
     }
-    
+
+
+    // Essa função é responsável por buscar a lista de álbuns do usuário no Firestore. Ela verifica se o usuário está logado e, em seguida, acessa a coleção "users-albums" para recuperar os álbuns associados ao UID do usuário. Os álbuns são armazenados no estado local listOfAlbumsFromUser. Em caso de erro durante a busca, a função registra a mensagem de erro no console.
+    async function getListOfalbumsFromUser() {  
+        try {
+            const userAlbumsRef = collection(db, "users-albums", user.uid, "my-albums");
+            const querySnapshot = await getDocs(userAlbumsRef);
+            const albums = querySnapshot.docs.map(doc => ({
+                id: doc.id, // <- Inclui o ID único do documento Firestore
+                ...doc.data()
+            }));
+            setListOfAlbumsFromUser(albums);
+            console.log('Lista de álbuns do usuário:', albums);
+            return albums;
+        } catch (error) {
+            console.error('Erro ao buscar álbuns do usuário:', error);
+        }
+    }
 
     return (
-        <UserContext.Provider value={{ albumOfTheDay, setAlbumOfTheDay, userFavGenres, setUserFavGenres }}>
+        <UserContext.Provider value={{ albumOfTheDay, setAlbumOfTheDay, userFavGenres, setUserFavGenres, listOfAlbumsFromUser }}>
             {children}
         </UserContext.Provider>
     );

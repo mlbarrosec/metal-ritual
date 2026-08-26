@@ -1,16 +1,18 @@
 import { ScrollView } from 'react-native';
-import { ProfileContainer } from './style';
+import { MyGenresContainer } from './style';
 import PickFavGenre from '../../components/PickFavGenre';
 
 import PageHeader from '../../components/PageHeader';
+import PagesTitle from '../../components/PagesTitle';
 
-export default function MyProfile() {
+export default function MyGenres() {
     return (
-        <ProfileContainer>
+        <MyGenresContainer>
             <PageHeader title="Meus Gêneros" />
-            <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center', paddingBottom: 20 }}>
+            <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center', paddingBottom: 20, marginTop: 16 }}>
+                <PagesTitle title="Gêneros Favoritos" />
                 <PickFavGenre />
             </ScrollView>
-        </ProfileContainer>
+        </MyGenresContainer>
     );
 }

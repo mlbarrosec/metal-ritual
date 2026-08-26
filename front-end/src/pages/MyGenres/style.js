@@ -1,6 +1,6 @@
 import styled from 'styled-components/native';
 
-export const ProfileContainer = styled.View`
+export const MyGenresContainer = styled.View`
   flex: 1;
   background-color: #1A1A1A;
   align-items: center;
