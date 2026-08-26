@@ -63,7 +63,7 @@ export const ButtonText = styled.Text`
 
 export const MessageText = styled.Text`
   color: #fff;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: bold;
   text-align: center;
   margin-bottom: 20px;

@@ -22,14 +22,18 @@ import { useNavigation } from '@react-navigation/native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import ErrorServicesComponent from '../ErrorServicesComponent';
+
 export default function AlbumOfTheDay() {    
     const [loading, setLoading] = useState(false);
     const { albumOfTheDay, setAlbumOfTheDay, userFavGenres } = useContext(UserContext);
     const navigation = useNavigation();
+    const [apiCallError, setApiCallError] = useState(false);
 
 
     useEffect(() => {
         loadAlbumOfTheDayFromStorage();
+        // clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum
     }, []);
 
     async function getAlbum() {
@@ -39,6 +43,7 @@ export default function AlbumOfTheDay() {
         
         const genreId = getRandomGenre(); 
         const genre = formatGenre(genreId); 
+        setApiCallError(false);
         
         setLoading(true);
 
@@ -49,6 +54,7 @@ export default function AlbumOfTheDay() {
             console.log('Album data fetched:', albumData.data);    
         } catch (error) {
             console.error('Error fetching album:', error);
+            setApiCallError(true);
             setLoading(false);
         }
     }
@@ -67,6 +73,7 @@ export default function AlbumOfTheDay() {
             saveAlbumOfTheDayToStorage(tmpAlbumOfTheDay);
 
         } catch (error) {
+            setApiCallError(true);
             console.error('Error searching album in Spotify:', error);
         } finally {
             setLoading(false);
@@ -115,7 +122,9 @@ export default function AlbumOfTheDay() {
                     setAlbumOfTheDay(JSON.parse(albumData));
                 }
             } else {
-                await AsyncStorage.multiRemove(['album-of-the-day', 'album-of-the-day-date']);
+                clearAlbumOfTheDayFromStorage();
+
+                console.log('No album of the day found for today. Ready to fetch a new one.');
             }
             
         } catch (error) {
@@ -123,6 +132,13 @@ export default function AlbumOfTheDay() {
         }
     }
     
+    async function clearAlbumOfTheDayFromStorage() {
+        await AsyncStorage.multiRemove(['album-of-the-day', 'album-of-the-day-date']);
+        const storedRating = await AsyncStorage.getItem('album-day-rating');
+        if (storedRating) {
+            await AsyncStorage.removeItem('album-day-rating');
+        }
+    }
     // Implementar lógica para manter o álbum do dia atualizado diariamente, possivelmente usando AsyncStorage ou outra forma de persistência local.
     // Não permitir que o usuário busque um novo álbum até que o dia mude, garantindo que o "álbum do dia" seja consistente e individual para todos os usuários.
     
@@ -159,9 +175,17 @@ export default function AlbumOfTheDay() {
                                 <ButtonText>Desbloqueando...</ButtonText> : <ButtonText>Desbloquear Álbum</ButtonText>}
                         </UnlockAlbumButton>
                     )}
+
+                    {apiCallError && (
+                        <ErrorServicesComponent errorMessage="Falha ao carregar o álbum do dia!" instructions="Tente novamente mais tarde." />
+                    )}
                 </>
+            
+                
             )}
         </AlbumContainer>
+
+        
     );
 }
 

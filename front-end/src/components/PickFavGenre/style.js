@@ -50,7 +50,7 @@ export const TagsChoiseContainer = styled.View`
 
 
 export const TagButton = styled.TouchableOpacity`
-    background-color: ${props => props.isSelected ? '#A30F0F' : '#242424'};
+    background-color: ${props => props.isSelected ? '#F75F5B' : '#280B0A'};
     padding: 10px 15px;
     border-radius: 20px;
     margin-right: 10px;
@@ -58,12 +58,12 @@ export const TagButton = styled.TouchableOpacity`
     flex-basis: calc(50% - 5px);
     align-items: center;
     justify-content: center;
-    border: 1px solid ${props => props.isSelected ? ' #B31313' : '#3A3A3A'};
+    border: 2px solid ${props => props.isSelected ? '#ffffff' : '#F75F5B'};
     
 `;
 
 export const TagButtonText = styled.Text`
     font-size: 14px;
-    color: #fff;
+    color: ${props => props.isSelected ? '#ffffff' : '#F75F5B'};
     font-weight: bold;
 `;

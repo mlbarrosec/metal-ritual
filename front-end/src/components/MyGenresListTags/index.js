@@ -32,11 +32,11 @@ export default function MyGenresListTags() {
                 ))}
             </AllGenresListContainer>
 
-           <NavigateIconButton
+           {/* <NavigateIconButton
                 iconStyle="library-music"
                 navigationRoute="Meus Gêneros"
                 ButtonText="Editar Gêneros"
-            />
+            /> */}
         </MyTagsGenreContainer>
     );
 }
