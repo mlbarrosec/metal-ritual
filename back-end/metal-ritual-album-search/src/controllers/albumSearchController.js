@@ -1,7 +1,7 @@
 const { generateAlbum } = require("../services/groqService");
 
 async function getAlbum(req, res) {
-    const { genre } = req.params;
+    const { genre, isUnderground, excludedAlbums } = req.body; // Recebe os dados do corpo da requisição
 
     try {
 
@@ -9,7 +9,7 @@ async function getAlbum(req, res) {
             return res.status(400).json({ error: "Gênero não fornecido" });
         }
 
-        const album = await generateAlbum(genre);
+        const album = await generateAlbum(genre, isUnderground, excludedAlbums);
         res.json(album);
 
     } catch (error) {

@@ -65,13 +65,17 @@ export default function AlbumRatingSystem() {
                     AlbumReleaseDate: albumOfTheDay.release_date,
                     AlbumImage: albumOfTheDay.image,
                     AlbumRating: newRating,
-                    AlbumGenre: albumOfTheDay.genre,
+                    AlbumGenre: capitalizeFirstLetter(albumOfTheDay.genre),
                 });
             }
 
         } catch (error) {
             console.error('Error saving album data in database:', error);
         }
+    }
+
+    function capitalizeFirstLetter(string) {
+        return string.charAt(0).toUpperCase() + string.slice(1);
     }
 
     return (

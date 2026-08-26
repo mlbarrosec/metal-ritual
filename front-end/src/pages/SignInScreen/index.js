@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react';
-import { Platform, ActivityIndicator, Keyboard, ImageBackground } from 'react-native';
+import { Platform, ActivityIndicator, Keyboard} from 'react-native';
 
 import { 
     Container, 
@@ -11,13 +11,13 @@ import {
     LinkText, 
     LinkButton } from '../../globalStyles';
 
-import { PageTitle, LoginFailContainer, LoginFailText } from './style';
+import { PageTitle } from './style';
 
 import Logo from '../../components/Logo';
+import ErrorServicesComponent from '../../components/ErrorServicesComponent';
 
 import { useNavigation } from '@react-navigation/native';
 import { AuthContext } from '../../contexts/auth';
-import { Feather } from '@expo/vector-icons';
 
 export default function SignInScreen() {
 
@@ -72,11 +72,7 @@ export default function SignInScreen() {
         </SubmitButton>
 
         {loginFailed && (
-          <LoginFailContainer>
-            <Feather name="alert-circle" size={30} color="#F75F5B" style={{ marginRight: 5 }} />
-            <LoginFailText>Falha ao fazer login.</LoginFailText>
-            <LoginFailText>Verifique seu e-mail e senha.</LoginFailText>
-          </LoginFailContainer>
+          <ErrorServicesComponent errorMessage="Falha ao fazer login!" instructions="Verifique seu e-mail e senha." />
         )}
 
         <LinkButton onPress= { () => navigation.navigate('SignUpScreen') }>
