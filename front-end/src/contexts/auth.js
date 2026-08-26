@@ -14,6 +14,7 @@ function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [loadingAuth, setLoadingAuth] = useState(false);
     const [userProfile, setUserProfile] = useState(null);
+    const [ loginFailed, setLoginFailed ] = useState(false);
 
     const navigation = useNavigation();
 
@@ -42,6 +43,7 @@ function AuthProvider({ children }) {
                 email: user.email,
                 name: name,
                 createdAt: new Date(),
+                genres: []
             });
             setLoadingAuth(false);
             // Atualiza o estado do usuário com os dados recém-criados, logado
@@ -71,6 +73,7 @@ function AuthProvider({ children }) {
             setLoadingAuth(false);
             const errorCode = error.code;
             const errorMessage = error.message;
+            setLoginFailed(true);
             console.error('Erro ao fazer login:', errorCode, errorMessage);
         });       
     }
@@ -95,12 +98,13 @@ function AuthProvider({ children }) {
         await auth.signOut();
         setUser(null);
         setUserProfile(null);
+        setLoginFailed(false);
     }
 
     
     return (
         // !! converte o valor de user em booleano, ou seja, se user for null, !!user será false, caso contrário será true.
-        <AuthContext.Provider value={{isAuthenticated: !!user, user, loadingAuth, signUp, signIn, signOut, setLoadingAuth, userProfile }}>
+        <AuthContext.Provider value={{isAuthenticated: !!user, user, loadingAuth, signUp, signIn, signOut, setLoadingAuth, userProfile, loginFailed , setLoginFailed}}>
             {children}
         </AuthContext.Provider>
     );

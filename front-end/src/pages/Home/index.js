@@ -1,47 +1,58 @@
 import React, { useContext } from 'react';
-import { Page } from '../../globalStyles';
-
-import { Container, HomePageContent, AlbumOfTheDay, AlbumDayTitle } from './style';
-
-import Logo from '../../components/Logo';
+import { HomeContainer, HomePageContent, AlbumOfTheDay, GenreName } from './style';
 import PageHeader from '../../components/PageHeader';
 import AlbumOfTheDayComponent from '../../components/AlbumOfTheDay';
 import ListenLinkBox from '../../components/ListenLinkBox';
+import MyGenresListTags from '../../components/MyGenresListTags';
+import AlbumRatingSystem from '../../components/AlbumRatingSystem';
+import PagesTitle from '../../components/PagesTitle';
 
 import { UserContext } from '../../contexts/userContext';
 
 export default function Home() {
 
-  const { albumOfTheDay } = useContext(UserContext);
+  const { albumOfTheDay, userFavGenres } = useContext(UserContext);
+
+  function normalizeGenreName(genre) {
+    var normalizedGenre = genre.replace(/-/g, ' '); 
+    return capitalizeFirstLetter(normalizedGenre); 
+  }
+
+  function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  }
 
   return (
-    <Page>
-        <Container>
-            <PageHeader title="Metal Ritual" /> 
+    <HomeContainer>
+        <PageHeader title="Metal Ritual" /> 
 
-            <HomePageContent>
-              <Logo size="small" />
-              {/* <PageTitle>Bem-vindo!!</PageTitle>
-              <PageSubTitle>{userProfile?.name}</PageSubTitle> */}
+        <HomePageContent>
+          
+          <AlbumOfTheDay>
+            <PagesTitle title="Ritual do Dia" />
 
-              <AlbumOfTheDay>
-                <AlbumDayTitle>  ---- Álbum de Hoje ----  </AlbumDayTitle>
-                <AlbumOfTheDayComponent />
-              </AlbumOfTheDay>
+            { albumOfTheDay && 
+              <GenreName>
+                {normalizeGenreName(albumOfTheDay.genre)}
+              </GenreName> 
+            }
 
-              {albumOfTheDay && (
-                <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
-              )}
+            <AlbumOfTheDayComponent />
 
-            </HomePageContent>
+          </AlbumOfTheDay>
 
-            
-            
-            {/* <LinkButton onPress= { () => signOut() }>
-                <LinkText>Sair</LinkText>
-            </LinkButton> */}
-        </Container>
-    </Page>
+          {albumOfTheDay && userFavGenres.length > 0 ? (
+            <>
+              <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
+              <AlbumRatingSystem />              
+            </>
+          ): <></>}
+
+          {userFavGenres.length > 0 && <MyGenresListTags />}
+
+        </HomePageContent>
+      
+    </HomeContainer>
   );
 }
 

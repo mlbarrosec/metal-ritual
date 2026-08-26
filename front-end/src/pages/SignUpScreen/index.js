@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import { useNavigation } from '@react-navigation/native';
-import { Text, Platform, ActivityIndicator } from "react-native";
+import { Platform, ActivityIndicator } from "react-native";
 
 import { Page, Container, AreaInput, Input, SubmitButton, ButtonText, LinkButton, LinkText } from "../../globalStyles";
 import { PageTitle } from "./style";

@@ -1,5 +1,4 @@
-import React from "react";
-import { Container, Title, IconHeader, ButtonMenu } from "./style";
+import { Container, Title, ButtonMenu } from "./style";
 
 import { useNavigation } from '@react-navigation/native';
 import { Feather } from "@expo/vector-icons";

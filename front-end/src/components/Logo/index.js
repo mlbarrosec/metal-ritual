@@ -1,4 +1,3 @@
-import React from "react";
 import { Logo } from "./style";
 
 export default function LogoComponent(props) {

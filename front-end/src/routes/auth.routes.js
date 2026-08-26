@@ -7,7 +7,6 @@
  * Essas rotas são exibidas quando o usuário não está autenticado.
  */
 
-import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import SignInScreen from "../pages/SignInScreen";

@@ -10,7 +10,7 @@ export default function InitialScreen() {
         <Container>
             <Logo size="medium" />
             <TitlePage source={require('../../assets/imgs/metal_ritual_title.png')} />
-            <SubTitleMsg>Um Álbum - Todo Dia - Seu Veredito</SubTitleMsg>
+            <SubTitleMsg>Todo Dia - Um Álbum - Seu Veredito</SubTitleMsg>
         </Container>
     </Page>
   );

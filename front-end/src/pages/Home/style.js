@@ -1,20 +1,30 @@
 import styled from 'styled-components/native';
+import { LinearGradient } from 'expo-linear-gradient';
 
-export const Container = styled.View`
+// export const GradientBackground = styled(LinearGradient).attrs({
+//     colors: ['#401186', '#3d2a8a', '#333333', '#1a1a1a'],
+//     locations: [0, 0.3, 0.65, 1],
+// })`
+//   flex: 1;
+//   width: 100%;
+// `;
+
+export const HomeContainer = styled.View`
+    background-color: #1a1a1a;
     flex: 1;
     justify-content: flex-start;
 `;
 
 export const HomePageContent = styled.View`
     flex: 1;
-    margin-top: 36px;
+    margin-top: 16px;
     align-items: center;
 `;
 
-export const AlbumDayTitle = styled.Text`
+
+export const GenreName = styled.Text`
     font-size: 16px;
-    color: #9e9e9e;
-    margin-bottom: 4px;
+    color: #f6f6f6;
 `;
 
 export const PageSubTitle = styled.Text`
@@ -27,6 +37,6 @@ export const PageSubTitle = styled.Text`
 export const AlbumOfTheDay = styled.View`
     justify-content: center;
     align-items: center;
-    margin-top: 20px;
+    margin-top: 8px;
     margin-bottom: 16px;
 `;
