@@ -99,7 +99,7 @@ async function searchAlbums(title, artist) {
     var albumData = albumResponse.albums.items.map(album => ({
         id: album.id,
         name: album.name,
-        release_date: album.release_date,
+        release_date: formatDate(album.release_date),
 
         artist: album.artists
             .map(artist =>  ({
@@ -138,6 +138,29 @@ async function searchArtists(query) {
     })
 
     return spotifyFetch(`/search?${params}`)
+}
+
+function formatDate(dateString) {
+
+    if (!dateString) {
+        return 'Data de lançamento não disponível';
+    }
+
+    if (/^\d{4}$/.test(dateString)) {
+        return dateString;
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+        const date = new Date(`${dateString}T00:00:00Z`);
+        return new Intl.DateTimeFormat('pt-BR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        }).format(date);
+    }
+
+    return dateString;
+
 }
 
 module.exports = {
