@@ -19,25 +19,6 @@ export const ComponentSubTitle = styled.Text`
   margin-top: 10px;
 `;
 
-export const SearchInputContainer = styled.View`
-    width: 100%;
-    height: 50px;
-    border: 1px solid #3A3A3A;
-    border-radius: 20px;
-    padding: 0 15px;
-    margin-top: 20px;
-    background-color: #242424;
-    flex-direction: row;
-    align-items: center;
-`;
-
-export const SearchInput = styled.TextInput`
-    flex: 1;
-    height: 50px;
-    color: #fff;
-    font-size: 16px;
-    margin-left: 10px;
-`;
 
 export const TagsChoiseContainer = styled.View`
     width: 100%;

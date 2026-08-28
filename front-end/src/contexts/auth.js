@@ -43,7 +43,8 @@ function AuthProvider({ children }) {
                 email: user.email,
                 name: name,
                 createdAt: new Date(),
-                genres: []
+                genres: [],
+                isUnderGround: false,
             });
             setLoadingAuth(false);
             // Atualiza o estado do usuário com os dados recém-criados, logado

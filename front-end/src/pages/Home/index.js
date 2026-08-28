@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { HomeContainer, HomePageContent, AlbumOfTheDay, GenreName } from './style';
+import { HomeContainer, HomePageContent, AlbumOfTheDay, GenreName, MessageContainer, HomePageMessage } from './style';
 import PageHeader from '../../components/PageHeader';
 import AlbumOfTheDayComponent from '../../components/AlbumOfTheDay';
 import ListenLinkBox from '../../components/ListenLinkBox';
@@ -49,6 +49,19 @@ export default function Home() {
           ): <></>}
 
           {userFavGenres.length > 0 && <MyGenresListTags />}
+
+          {!albumOfTheDay &&
+            <MessageContainer>
+              <HomePageMessage>Desacelere! 
+              </HomePageMessage> 
+              <HomePageMessage>
+                  Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim
+              </HomePageMessage>
+              <HomePageMessage>
+                Como nos velhos tempos.
+              </HomePageMessage>
+            </MessageContainer>
+          }
 
         </HomePageContent>
       

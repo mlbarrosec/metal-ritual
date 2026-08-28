@@ -53,3 +53,36 @@ export const SkullEmpty = styled.Image`
     height: 55px;
     margin: 0 8px;
 `;
+
+export const ShareButton = styled.TouchableOpacity`    
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    background-color: #242424;
+    border-radius: 8px;
+    flex-direction: row;
+    border: 1px solid #3A3A3A;
+    margin-top: 8px;
+`;
+
+export const ShareButtonText = styled.Text`
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+`;
+
+export const ModalOverlay = styled.TouchableOpacity`
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.6); 
+    justify-content: flex-end;
+`;
+
+export const ModalContainer = styled.View`
+    height: 67%;
+    align-items: center;
+    background-color: #242424;
+    padding: 16px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+`;

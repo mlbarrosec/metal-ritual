@@ -40,3 +40,18 @@ export const AlbumOfTheDay = styled.View`
     margin-top: 8px;
     margin-bottom: 16px;
 `;
+
+export const MessageContainer = styled.View`
+    flex: 1;
+    width: 90%;
+    margin-top: 16px;    
+    align-items: center;
+`;
+
+export const HomePageMessage = styled.Text`
+    margin-bottom: 8px;
+    font-size: 22px;
+    text-align: center;
+    color: #fff;
+    font-weight: bold;
+`;

@@ -13,7 +13,7 @@ import { AlbumContainer,
 
 import Logo from '../Logo';
 
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, TouchableOpacity } from 'react-native';
 
 import { api, api2 } from '../../services/api';
 import { UserContext } from '../../contexts/userContext';
@@ -26,14 +26,14 @@ import ErrorServicesComponent from '../ErrorServicesComponent';
 
 export default function AlbumOfTheDay() {    
     const [loading, setLoading] = useState(false);
-    const { albumOfTheDay, setAlbumOfTheDay, userFavGenres } = useContext(UserContext);
+    const { albumOfTheDay, setAlbumOfTheDay, userFavGenres, listOfAlbumsFromUser } = useContext(UserContext);
     const navigation = useNavigation();
     const [apiCallError, setApiCallError] = useState(false);
 
 
     useEffect(() => {
         loadAlbumOfTheDayFromStorage();
-        // clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum
+        //clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum
     }, []);
 
     async function getAlbum() {
@@ -44,19 +44,38 @@ export default function AlbumOfTheDay() {
         const genreId = getRandomGenre(); 
         const genre = formatGenre(genreId); 
         setApiCallError(false);
-        
         setLoading(true);
+
+        // Implementar uma lógica para buscar álbuns underground ou clássicos, dependendo da preferência do usuário. Atualmente, 
+        // a busca é feita apenas para álbuns clássicos.
+        const isUnderground = false; // Defina como true se você quiser buscar álbuns underground, ou false para álbuns clássicos        
+        const excludedAlbums = mountExcludedAlbumsList(listOfAlbumsFromUser); // Lista de álbuns a serem excluídos da busca, caso necessário
 
         try {
             console.log(`search-album/${encodeURIComponent(genre)}`)
-            const albumData = await api2.get(`search-album/${encodeURIComponent(genre)}`);
+
+            let payload = {
+                genre: genre,
+                isUnderground: isUnderground,
+                excludedAlbums: excludedAlbums
+            }
+
+            const albumData = await api2.post(`search-album`, payload);
             searchAlbumInSpotify(albumData.data, genre);    
-            console.log('Album data fetched:', albumData.data);    
+            console.log('Album data fetched:', albumData.data);  
+
         } catch (error) {
             console.error('Error fetching album:', error);
             setApiCallError(true);
             setLoading(false);
         }
+    }
+
+    function mountExcludedAlbumsList(listOfAlbumsFromUser) {
+        // Implementar a lógica para montar a lista de álbuns a serem excluídos da busca
+        return listOfAlbumsFromUser.map(album => {
+            return album.AlbumTitle + ' - ' + album.AlbumArtist;
+        });
     }
 
     // Essa função busca informações detalhadas sobre o álbum no Spotify usando os dados obtidos da API. Ela faz uma chamada à API do Spotify para obter informações adicionais, como a imagem do álbum, o nome do artista e a data de lançamento. Os resultados são então armazenados no estado global do contexto do usuário.
@@ -156,11 +175,11 @@ export default function AlbumOfTheDay() {
                     {albumOfTheDay ? (
                         <>
                             <AlbumImage source={{ uri: albumOfTheDay.image }} />
-                            <AlbumTitle>{albumOfTheDay.name}</AlbumTitle>
-                            <AlbumArtist>{albumOfTheDay.artist[0].name}</AlbumArtist>
+                            <AlbumTitle>{albumOfTheDay.name ? albumOfTheDay.name : 'Nome não disponível'}</AlbumTitle>
+                            <AlbumArtist>{albumOfTheDay.artist && albumOfTheDay.artist.length > 0 ? albumOfTheDay.artist[0].name : 'Artista não disponível'}</AlbumArtist>
 
                             {/* formatar essa data para BR */}
-                            <AlbumReleaseDate>Data de lançamento: {albumOfTheDay.release_date}</AlbumReleaseDate>
+                            <AlbumReleaseDate>Data de lançamento: {albumOfTheDay.release_date ? albumOfTheDay.release_date : 'Data não disponível'}</AlbumReleaseDate>
                         </>
                     ) : (
                         <UnlockAlbumButton onPress={getAlbum}>

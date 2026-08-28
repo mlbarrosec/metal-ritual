@@ -1,8 +1,8 @@
 import React, { useContext } from 'react';
-import { PickFavGenreContainer, ComponentTitle, ComponentSubTitle, SearchInput, SearchInputContainer, TagsChoiseContainer, TagButton, TagButtonText } from './style';
+import { PickFavGenreContainer, ComponentTitle, ComponentSubTitle, TagsChoiseContainer, TagButton, TagButtonText } from './style';
 import { UserContext } from '../../contexts/userContext';
 
-import NavigateIconButton from '../NavigateIconButton';
+import GetPreferenceAlbumType from '../GetPreferenceAlbumType';
 
 export default function PickFavGenre() {
 
@@ -123,16 +123,10 @@ export default function PickFavGenre() {
 
     return (
         <PickFavGenreContainer>
+            <GetPreferenceAlbumType /> 
+
             <ComponentTitle>Escolha seus gêneros favoritos</ComponentTitle>
             <ComponentSubTitle>Selecione até cinco gêneros de metal</ComponentSubTitle>
-
-            {/* <SearchInputContainer>
-                <Ionicons name="search" size={20} color="#888" />
-                <SearchInput 
-                    placeholder="Pesquisar gênero..."
-                    placeholderTextColor="#888"
-                />
-            </SearchInputContainer> */}
 
             <TagsChoiseContainer>
                 {avaiableGenres.map((genre) => (

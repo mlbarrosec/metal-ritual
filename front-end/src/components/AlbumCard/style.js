@@ -9,11 +9,14 @@ export const AlbumCardContainer = styled.View`
   padding: 8px;
   margin-bottom: 4px;
   border-radius: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 120px;
 `;
 
 export const AlbumCardImage = styled.Image`
-  width: 80px;
-  height: 80px;
+  width: 70px;
+  height: 70px;
   border-radius: 8px;
 `;
 
@@ -27,13 +30,14 @@ export const AlbumCardInfo = styled.View`
 
 export const AlbumCardName = styled.Text`
     color: #FFFFFF;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: bold;
+    font-family: 'Roboto';
 `;
 
 export const ArtistName = styled.Text`
     color: #a5a5a5;
-    font-size: 14px;
+    font-size: 12px;
     font-style: italic;
     margin-bottom: 4px;
 `;
@@ -53,3 +57,56 @@ export const TagGenreText = styled.Text`
     font-size: 12px;
     font-weight: bold;
 `; 
+
+export const ReleaseDateContainer = styled.View`
+    flex-direction: row;
+    margin-top: 4px;
+`;
+
+export const ReleaseDateText = styled.Text`
+    color: #a5a5a5;
+    font-size: 12px;
+    margin-left: 4px;
+`;
+
+export const AlbumRatingContainer = styled.View`
+    flex-direction: column;
+    align-items: flex-end;
+`;
+
+export const SkullsRatingContainer = styled.View`
+    flex-direction: row;    
+    align-items: center;
+    margin-top: 4px;
+    width: 100%;
+`;
+
+export const RatingNumberText = styled.Text`
+    color: #ffffff;
+    justify-content: flex-end;
+    font-size: 12px;
+    margin-top: 4px;
+    font-weight: bold;
+`;
+
+export const SkullImage = styled.Image`
+    width: 15px;
+    height: 20px;
+    margin-right: 2px;
+    margin-left: 2px;
+`;
+
+export const ButonLinkContainer = styled.View`
+    justify-content: center;
+    align-items: center;
+    margin-left: 8px;
+    background-color: #3a3a3a;
+    height: 100%;
+    border-radius: 8px;    
+`;
+
+export const ButtonLink = styled.TouchableOpacity`    
+    justify-content: center;
+    align-items: flex-end;
+`;
+

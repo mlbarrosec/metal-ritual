@@ -138,6 +138,21 @@ npx expo install expo-linear-gradient
 
 _____________________________________________________________________
 
+react-native-view-shot
+ - Esse biblioteca transforma a tela em imagem
+ npx expo install react-native-view-shot
+
+Para Compartilhamento expo Sharing
+
+ Doc: https://docs.expo.dev/versions/latest/sdk/sharing/
+  - npx expo install expo-sharing
+
+- React Native Share ( permite compartilhamento com instagram )
+  npx expo install react-native-share
+
+
+_______________________________________________________________________
+
  Estrutura do projeto:
 
  Metal Ritual

@@ -25,6 +25,9 @@
         "projectId": "f1e826ca-e085-45d6-82f3-4f56399d0eae"
       }
     },
-    "owner": "mlbarrosec"
+    "owner": "mlbarrosec",
+    "plugins": [
+      "expo-sharing"
+    ]
   }
 }
