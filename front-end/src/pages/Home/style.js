@@ -17,7 +17,7 @@ export const HomeContainer = styled.View`
 
 export const HomePageContent = styled.View`
     flex: 1;
-    margin-top: 16px;
+    margin-top: 8px;
     align-items: center;
 `;
 

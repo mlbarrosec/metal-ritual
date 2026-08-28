@@ -14,7 +14,7 @@ import { Feather } from '@expo/vector-icons';
 
 import ShareComponent from '../ShareComponent';
 
-// import * as Sharing from 'expo-sharing'
+import * as Sharing from 'expo-sharing'
 import Share from 'react-native-share';
 
 
@@ -46,24 +46,24 @@ export default function AlbumRatingSystem() {
             // Acessa o método capture() do ViewShot que está dentro do CardShareComponent para capturar a imagem do card
             const uri = await cardRef.current.capture();
 
-            // const isAvailable = await Sharing.isAvailableAsync();
-            // if (!isAvailable) {
-            //     Alert.alert('Compartilhando', 'Compartilhando a imagem do álbum do dia...');
-            //     return;
-            // }
+            const isAvailable = await Sharing.isAvailableAsync();
+            if (!isAvailable) {
+                Alert.alert('Compartilhando', 'Compartilhando a imagem do álbum do dia...');
+                return;
+            }
 
-            // await Sharing.shareAsync(uri, {
-            //     mimeType: 'image/png',
-            //     dialogTitle: 'Compartilhar Ritual',
-            // });
+            await Sharing.shareAsync(uri, {
+                mimeType: 'image/png',
+                dialogTitle: 'Compartilhar Ritual',
+            });
 
-            const shareOptions = {
-                method: Share.InstagramStories.SHARE_BACKGROUND_IMAGE,
-                backgroundImage: uri,
-                social: Share.Social.INSTAGRAM_STORIES,
-            };
+            // const shareOptions = {
+            //     social: Share.Social.INSTAGRAM_STORIES,
+            //     backgroundImage: uri,
+            //     appId: '38b93069df413cbe2a171d90bbed0603',
+            // };
 
-            await Share.shareSingle(shareOptions);
+            // await Share.shareSingle(shareOptions);
 
             setIsModalVisible(false)
 

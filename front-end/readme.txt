@@ -150,8 +150,13 @@ Para Compartilhamento expo Sharing
 - React Native Share ( permite compartilhamento com instagram )
   npx expo install react-native-share
 
+  https://react-native-share.github.io/react-native-share/docs/share-single#share-instagram-stories
+
 
 _______________________________________________________________________
+
+react-native-safe-area-context
+  - Garante que a aplicação fique dentro da area segura no celular
 
  Estrutura do projeto:
 
