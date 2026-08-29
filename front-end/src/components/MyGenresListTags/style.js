@@ -10,7 +10,7 @@ export const MyTagsGenreContainer = styled.View`
 export const AllGenresListContainer = styled.View`
   flex-direction: row;
   flex-wrap: wrap;
-  justify-content: flex-start;
+  justify-content: center;
   margin-top: 10px;
 `;
 

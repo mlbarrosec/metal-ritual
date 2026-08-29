@@ -6,14 +6,19 @@ import { NavigationContainer } from '@react-navigation/native';
 import Routes from './src/routes';
 import AuthProvider from './src/contexts/auth';
 import UserProvider from './src/contexts/userContext';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 export default function App() {
   return (
     <NavigationContainer>      
       <AuthProvider>
         <UserProvider>
-          <StatusBar backgroundColor="#1a1a1a" barStyle="dark-content"></StatusBar>
-          <Routes />
+          <SafeAreaProvider>
+            <StatusBar backgroundColor="#1a1a1a" barStyle="dark-content"></StatusBar>
+            <SafeAreaView style={{ flex: 1 }}>              
+              <Routes />
+            </SafeAreaView>
+          </SafeAreaProvider>
         </UserProvider>
       </AuthProvider>
     </NavigationContainer>

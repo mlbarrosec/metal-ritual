@@ -14,6 +14,7 @@ function UserProvider({ children }) {
     const [ userFavGenres, setUserFavGenres] = useState([]);
     const isFirstLoadRef = useRef(true);
     const [listOfAlbumsFromUser, setListOfAlbumsFromUser] = useState([]);
+    const [ isUnderGround, setIsUnderGround] = useState(false);
     
     // useEffect 1 (carregamento/inicialização):
     // Sempre que o usuário muda (login, logout ou troca de conta), marcamos como "primeira carga"
@@ -23,8 +24,9 @@ function UserProvider({ children }) {
         isFirstLoadRef.current = true; 
         if (user) {
             getUserFavGenres();
-            getListOfalbumsFromUser();
-        }
+            getListOfAlbumsFromUser();
+            getIsUnderGroundStatus();
+        }       
     }, [user]);
    
     // useEffect 2 (sincronização/escrita):
@@ -34,7 +36,7 @@ function UserProvider({ children }) {
     useEffect(() => {     
         
         if (user && !isFirstLoadRef.current) {  
-            updateUserFavGenres(user.uid, userFavGenres);           
+            updateUserFavGenres(user.uid, userFavGenres);    
         }
 
         if (isFirstLoadRef.current) {
@@ -66,6 +68,23 @@ function UserProvider({ children }) {
         }
     }
 
+    async function getIsUnderGroundStatus() {
+        if (user) {
+            try {
+                const userProfileRef = doc(db, "users-profile", user.uid);
+                const userDoc = await getDoc(userProfileRef);
+                if (userDoc.exists() && userDoc.data().isUnderGround !== undefined) {
+                    setIsUnderGround(userDoc.data().isUnderGround);
+                } else {
+                    console.log('Dados do usuário não encontrados!');
+                }
+            } catch (error) {
+                console.error('Erro ao buscar status underground do usuário:', error);
+            }
+        }
+    }
+
+
     // Atualiza os gêneros favoritos do usuário no Firestore.
     // Recebe o uid do usuário e a nova lista de gêneros como parâmetros.
     // Tenta atualizar o documento do usuário na coleção "users-profile" com o novo array de gêneros.
@@ -84,7 +103,9 @@ function UserProvider({ children }) {
 
 
     // Essa função é responsável por buscar a lista de álbuns do usuário no Firestore. Ela verifica se o usuário está logado e, em seguida, acessa a coleção "users-albums" para recuperar os álbuns associados ao UID do usuário. Os álbuns são armazenados no estado local listOfAlbumsFromUser. Em caso de erro durante a busca, a função registra a mensagem de erro no console.
-    async function getListOfalbumsFromUser() {  
+    async function getListOfAlbumsFromUser() {  
+        if (!user) return[]; // Se o usuário não estiver logado, não faz nada.
+        
         try {
             const userAlbumsRef = collection(db, "users-albums", user.uid, "my-albums");
             const querySnapshot = await getDocs(userAlbumsRef);
@@ -92,16 +113,27 @@ function UserProvider({ children }) {
                 id: doc.id, // <- Inclui o ID único do documento Firestore
                 ...doc.data()
             }));
-            setListOfAlbumsFromUser(albums);
-            console.log('Lista de álbuns do usuário:', albums);
+            setListOfAlbumsFromUser(albums);            
             return albums;
         } catch (error) {
             console.error('Erro ao buscar álbuns do usuário:', error);
         }
     }
 
+    async function updateIsUnderGroundStatus(uid, isUnderGround) {
+        try {
+            const userProfileRef = doc(db, "users-profile", uid);
+            await updateDoc(userProfileRef, {
+                isUnderGround: isUnderGround
+            });
+            setIsUnderGround(isUnderGround);
+        } catch (error) {
+            console.error('Erro ao atualizar status underground do usuário:', error);
+        }
+    }
+
     return (
-        <UserContext.Provider value={{ albumOfTheDay, setAlbumOfTheDay, userFavGenres, setUserFavGenres, listOfAlbumsFromUser }}>
+        <UserContext.Provider value={{ albumOfTheDay, setAlbumOfTheDay, userFavGenres, setUserFavGenres, listOfAlbumsFromUser, getListOfAlbumsFromUser, isUnderGround, setIsUnderGround, updateIsUnderGroundStatus }}>
             {children}
         </UserContext.Provider>
     );
