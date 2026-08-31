@@ -3,7 +3,7 @@ import styled from 'styled-components/native';
 export const MyTagsGenreContainer = styled.View`
   flex-direction: column;
   height: auto;
-  width: 90%; 
+  width: 100%; 
   margin-top: 16px;
 `;
 
@@ -36,4 +36,5 @@ export const MyTagsGenreTitle = styled.Text`
     font-size: 24px;
     font-weight: bold;
     margin-right: 10px;
+    text-align: center;
 `;

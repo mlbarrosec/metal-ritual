@@ -7,17 +7,30 @@ import { AlbumCardContainer,
     TagGenreText,
     ReleaseDateContainer,
     ReleaseDateText, 
-    SkullsRatingContainer,
     AlbumRatingContainer,
-    SkullImage,
     ButtonLink,
     ButonLinkContainer,
     RatingNumberText
 } from './style';
 
+import { Linking, Alert } from 'react-native';
+
 import { Feather } from '@expo/vector-icons';
 
 import SkullsRating from '../SkullsRating';
+
+async function goToLink(url) {
+    try {
+        const supported = await Linking.canOpenURL(url);
+        if (supported) {
+            await Linking.openURL(url);
+        } else {
+            Alert.alert(`Não é possível abrir o link: ${url}`);
+        }
+    } catch (error) {
+        Alert.alert(`Ocorreu um erro ao tentar abrir o link: ${url}`);
+    }
+}
 
 export default function AlbumCard({ album }) {
     return (

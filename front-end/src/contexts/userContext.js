@@ -1,6 +1,6 @@
 import React, { createContext, useState, useContext, useEffect, useRef } from "react";
 import { AuthContext } from "./auth";
-import { doc, getDoc, updateDoc, collection, getDocs } from "firebase/firestore";
+import { doc, getDoc, updateDoc, collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "../firebase/firebaseConnection";
 
 export const UserContext = createContext();
@@ -106,14 +106,25 @@ function UserProvider({ children }) {
     async function getListOfAlbumsFromUser() {  
         if (!user) return[]; // Se o usuário não estiver logado, não faz nada.
         
+        
         try {
             const userAlbumsRef = collection(db, "users-albums", user.uid, "my-albums");
-            const querySnapshot = await getDocs(userAlbumsRef);
+
+            // 2. Cria a Query adicionando a ordenação
+            // "desc" trará os mais recentes primeiro (do maior Timestamp pro menor)
+            // Se quiser os mais antigos primeiro, mude "desc" para "asc"
+
+            const q = query(userAlbumsRef, orderBy("AlbumInsertDate", "desc"));
+
+            const querySnapshot = await getDocs(q);
+
             const albums = querySnapshot.docs.map(doc => ({
                 id: doc.id, // <- Inclui o ID único do documento Firestore
                 ...doc.data()
             }));
-            setListOfAlbumsFromUser(albums);            
+
+            
+            setListOfAlbumsFromUser(albums);       
             return albums;
         } catch (error) {
             console.error('Erro ao buscar álbuns do usuário:', error);

@@ -21,16 +21,18 @@ export const AlbumTypeSubtitle = styled.Text`
 
 export const AlbumChoiseContainer = styled.View`
     flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: center;
     margin-top: 8px;
+    width: 100%;
 `;
 
 export const AlbumTypeButton = styled.TouchableOpacity`
     background-color: ${props => props.isSelected ? '#F75F5B' : '#280B0A'};
     padding: 10px 15px;
     border-radius: 20px;
-    margin-right: 10px;
+    margin-right: 4px;
+    margin-left: 4px;
     margin-bottom: 10px;
     flex-basis: calc(50% - 5px);
     align-items: center;

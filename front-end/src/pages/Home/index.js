@@ -52,7 +52,7 @@ export default function Home() {
               </>
             ): <></>}
 
-            {userFavGenres.length > 0 && <MyGenresListTags />}
+            {/* {userFavGenres.length > 0 && <MyGenresListTags />} */}
 
             {!albumOfTheDay &&
               <MessageContainer>

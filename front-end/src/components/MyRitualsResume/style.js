@@ -34,7 +34,7 @@ export const TotalRitualsText = styled.Text`
 
 export const MediaRitualsContainer = styled.View`
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
 `;
 
@@ -45,10 +45,9 @@ export const MediaRitualsText = styled.Text`
 
 export const SkullMediaContainer = styled.View`
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;    
     margin-top: 4px;
-    width: 100px;
 `;
 
 export const SkullImage = styled.Image`
@@ -63,13 +62,13 @@ export const MediaNumericContainer = styled.View`
 `;
 
 export const MediaNumericText = styled.Text`
-    font-size: 20px;
+    font-size: 16px;
     color: #F75F5B;
     font-weight: bold;
 `;
 
 export const MediaRitualsTextPer = styled.Text`
-    font-size: 18px;
+    font-size: 14px;
     color: #e6e6e6;
     margin-left: 4px;
 `;
