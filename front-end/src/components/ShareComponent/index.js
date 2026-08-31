@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { AlbumCoverImage, AlbumInfoText, AlbumTitleText, ShareContainer, ShareLogo } from './style';
+import { AlbumCoverImage, AlbumInfoText, AlbumTitleText, ShareContainer, ShareLogo, AppName } from './style';
 import ViewShot from 'react-native-view-shot';
 
 import SkullsRating from '../SkullsRating';
@@ -9,7 +9,7 @@ const ShareComponent = forwardRef(({ albumTitle, albumName, imageUrl, releaseDat
     return (
         <ViewShot ref={ref} options={{ format: 'png', quality: 0.9 }}>
             <ShareContainer>
-                <ShareLogo source={require('../../assets/imgs/share-logo.png')} />
+                <AppName source={require('../../assets/imgs/metal_ritual_title.png')} />
 
                 <AlbumTitleText> {albumTitle}</AlbumTitleText>
                 <AlbumCoverImage source={{ uri: imageUrl }} />

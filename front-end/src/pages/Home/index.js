@@ -9,6 +9,8 @@ import PagesTitle from '../../components/PagesTitle';
 
 import { UserContext } from '../../contexts/userContext';
 
+import { ScrollView } from 'react-native';
+
 export default function Home() {
 
   const { albumOfTheDay, userFavGenres } = useContext(UserContext);
@@ -27,41 +29,45 @@ export default function Home() {
         <PageHeader title="Metal Ritual" /> 
 
         <HomePageContent>
+
+          <ScrollView>
           
-          <AlbumOfTheDay>
-            <PagesTitle title="Ritual do Dia" />
+            <AlbumOfTheDay>
+              <PagesTitle title="Ritual do Dia" />
 
-            { albumOfTheDay && 
-              <GenreName>
-                {normalizeGenreName(albumOfTheDay.genre)}
-              </GenreName> 
+              { albumOfTheDay && 
+                <GenreName>
+                  {normalizeGenreName(albumOfTheDay.genre)}
+                </GenreName> 
+              }
+
+              <AlbumOfTheDayComponent />
+
+            </AlbumOfTheDay>
+
+            {albumOfTheDay && userFavGenres.length > 0 ? (
+              <>
+                <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
+                <AlbumRatingSystem />              
+              </>
+            ): <></>}
+
+            {userFavGenres.length > 0 && <MyGenresListTags />}
+
+            {!albumOfTheDay &&
+              <MessageContainer>
+                <HomePageMessage>Desacelere! 
+                </HomePageMessage> 
+                <HomePageMessage>
+                    Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim
+                </HomePageMessage>
+                <HomePageMessage>
+                  Como nos velhos tempos.
+                </HomePageMessage>
+              </MessageContainer>
             }
-
-            <AlbumOfTheDayComponent />
-
-          </AlbumOfTheDay>
-
-          {albumOfTheDay && userFavGenres.length > 0 ? (
-            <>
-              <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
-              <AlbumRatingSystem />              
-            </>
-          ): <></>}
-
-          {userFavGenres.length > 0 && <MyGenresListTags />}
-
-          {!albumOfTheDay &&
-            <MessageContainer>
-              <HomePageMessage>Desacelere! 
-              </HomePageMessage> 
-              <HomePageMessage>
-                  Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim
-              </HomePageMessage>
-              <HomePageMessage>
-                Como nos velhos tempos.
-              </HomePageMessage>
-            </MessageContainer>
-          }
+          
+          </ScrollView>
 
         </HomePageContent>
       
