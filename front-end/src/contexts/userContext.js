@@ -74,7 +74,7 @@ function UserProvider({ children }) {
                 const userProfileRef = doc(db, "users-profile", user.uid);
                 const userDoc = await getDoc(userProfileRef);
                 if (userDoc.exists() && userDoc.data().isUnderGround !== undefined) {
-                    setIsUnderGround(userDoc.data().isUnderGround);
+                    setIsUnderGround(userDoc.data().isUnderGround);                    
                 } else {
                     console.log('Dados do usuário não encontrados!');
                 }

@@ -6,7 +6,7 @@ export const ShareContainer = styled.View`
   justify-content: center;
   align-items: center;
   background-color: #333333;
-  border-radius: 8px;
+  min-width: 320px;
 `;
 
 export const AlbumTitleText = styled.Text`
