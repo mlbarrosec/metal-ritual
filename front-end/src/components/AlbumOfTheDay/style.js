@@ -37,8 +37,10 @@ export const UnlockAlbumButton = styled.TouchableOpacity`
   border-radius: 20px;
   justify-content: center;
   align-items: center;
-  background-color: #333333;
+  background-color: #1a1a1a;
   flex-direction: column;
+  padding-top: 8px;
+  padding-bottom: 8px;
 `;
 
 export const ButtonIconContainer = styled.View`
@@ -48,6 +50,7 @@ export const ButtonIconContainer = styled.View`
   height: 180px;
   width: 180px;
   background-color: #1a1a1a;
+  border: 4px solid #F75F5B;
 `;
 
 export const ButtonIcon = styled.Image`
@@ -59,7 +62,7 @@ export const ButtonText = styled.Text`
   color: #fff;
   font-size: 16px;
   font-weight: bold;
-  margin-top: 10px;
+  margin-top: 8px;
 `;
 
 export const MessageText = styled.Text`

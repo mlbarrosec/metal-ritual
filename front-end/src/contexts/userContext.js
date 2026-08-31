@@ -122,7 +122,6 @@ function UserProvider({ children }) {
                 id: doc.id, // <- Inclui o ID único do documento Firestore
                 ...doc.data()
             }));
-
             
             setListOfAlbumsFromUser(albums);       
             return albums;

@@ -23,6 +23,7 @@ import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import ErrorServicesComponent from '../ErrorServicesComponent';
+import { Feather } from '@expo/vector-icons';
 
 export default function AlbumOfTheDay() {    
     const [loading, setLoading] = useState(false);
@@ -32,8 +33,8 @@ export default function AlbumOfTheDay() {
 
 
     useEffect(() => {
-        loadAlbumOfTheDayFromStorage();
-        //clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum
+        //loadAlbumOfTheDayFromStorage();
+        clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum
     }, []);
 
     async function getAlbum() {
@@ -185,13 +186,19 @@ export default function AlbumOfTheDay() {
                         <UnlockAlbumButton onPress={getAlbum}>
                             {loading ? (
                                 <ActivityIndicator size="small" color="#fff" />
-                            ) : (
+                            ) : (                                
                                 <ButtonIconContainer>
-                                <Logo size="small" />                         
+                                    <Logo size="medium" />
                                 </ButtonIconContainer>
                             )}
-                            {loading ? 
-                                <ButtonText>Desbloqueando...</ButtonText> : <ButtonText>Desbloquear Álbum</ButtonText>}
+                            {loading ? (
+                                <ButtonText>Desbloqueando...</ButtonText>
+                            ) : (
+                                <>
+                                    <Feather name="arrow-up-circle" size={24} color="#fff" style={{ marginTop: 8 }} />
+                                    <ButtonText>Pressione para começar o ritual!</ButtonText>
+                                </>
+                            )}
                         </UnlockAlbumButton>
                     )}
 

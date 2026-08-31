@@ -43,9 +43,10 @@ export const AlbumOfTheDay = styled.View`
 
 export const MessageContainer = styled.View`
     flex: 1;
-    width: 90%;
+    width: 100%;
     margin-top: 16px;    
     align-items: center;
+    padding: 0 16px;
 `;
 
 export const HomePageMessage = styled.Text`

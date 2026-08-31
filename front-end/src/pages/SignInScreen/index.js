@@ -39,13 +39,14 @@ export default function SignInScreen() {
     <Page>
       <Container behavior={Platform.OS === 'ios' ? 'padding' : ''} enabled>
 
-        <Logo size="small" />
+        <Logo size="medium" />
 
         <PageTitle>Login</PageTitle>
 
         <AreaInput>
             <Input
                 placeholder="Digite seu e-mail"
+                placeholderTextColor="#3a3a3a"
                 value={emailField}
                 onChangeText={(text) => { 
                   setEmailField(text)
@@ -57,6 +58,7 @@ export default function SignInScreen() {
         <AreaInput>
             <Input
                 placeholder="Digite sua senha"
+                placeholderTextColor="#3a3a3a"
                 value={passwordField}
                 onChangeText={(text) => setPasswordField(text)}
                 secureTextEntry={true}
