@@ -33,8 +33,8 @@ export default function AlbumOfTheDay() {
 
 
     useEffect(() => {
-        //loadAlbumOfTheDayFromStorage();
-        clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum
+        loadAlbumOfTheDayFromStorage();
+        // clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum
     }, []);
 
     async function getAlbum() {
