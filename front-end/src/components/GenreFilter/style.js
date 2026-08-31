@@ -31,12 +31,13 @@ export const ModalOverlay = styled.TouchableOpacity`
 `;
 
 export const ModalContainer = styled.View`
-    height: 67%;
+    height: 75%;
     align-items: center;
     background-color: #242424;
     padding: 16px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
+    padding-bottom: 32px;
 `;
 
 export const TagsChoiseContainer = styled.View`

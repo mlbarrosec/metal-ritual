@@ -12,4 +12,5 @@ export const SkullImage = styled.Image`
     height: ${props => props.skullHeight ? props.skullHeight : 20}px;
     margin-right: 2px;
     margin-left: 2px;
+    resize-mode: contain;
 `;

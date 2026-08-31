@@ -14,7 +14,7 @@ export default function MyRitualsList({ listOfRituals }) {
     const [ sortedBy, setSortedBy ] = useState('recent'); // 'recent' or 'rating'
 
     useEffect(() => {        
-        setAlbums(listOfRituals);
+        setAlbums(listOfRituals);        
     }, [listOfRituals]);
    
     const filteredAlbums = useMemo(() => {
@@ -38,11 +38,9 @@ export default function MyRitualsList({ listOfRituals }) {
             });
         }
 
-        if (sortedBy === 'recent') {
-            result.reverse();
-            
-        } else if (sortedBy  === 'oldest') {
-            result;
+        if (sortedBy === 'recent') {            
+        } else if (sortedBy  === 'oldest') {            
+            result.reverse();    
         } else if (sortedBy === 'best') {
             result.sort((a, b) => b.AlbumRating - a.AlbumRating);
         } else if (sortedBy === 'lowest') {

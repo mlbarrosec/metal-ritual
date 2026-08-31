@@ -23,17 +23,19 @@ import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import ErrorServicesComponent from '../ErrorServicesComponent';
+import { Feather } from '@expo/vector-icons';
 
 export default function AlbumOfTheDay() {    
     const [loading, setLoading] = useState(false);
-    const { albumOfTheDay, setAlbumOfTheDay, userFavGenres, listOfAlbumsFromUser } = useContext(UserContext);
+    const { albumOfTheDay, setAlbumOfTheDay, userFavGenres, listOfAlbumsFromUser, isUnderGround } = useContext(UserContext);
     const navigation = useNavigation();
     const [apiCallError, setApiCallError] = useState(false);
-
+    
+    const [isInitializing, setIsInitializing] = useState(true); 
 
     useEffect(() => {
         loadAlbumOfTheDayFromStorage();
-        //clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum
+        //clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum        
     }, []);
 
     async function getAlbum() {
@@ -48,7 +50,8 @@ export default function AlbumOfTheDay() {
 
         // Implementar uma lógica para buscar álbuns underground ou clássicos, dependendo da preferência do usuário. Atualmente, 
         // a busca é feita apenas para álbuns clássicos.
-        const isUnderground = false; // Defina como true se você quiser buscar álbuns underground, ou false para álbuns clássicos        
+        const isUndergroundValue = isUnderGround; // Defina como true se você quiser buscar álbuns underground, ou false para álbuns clássicos
+        
         const excludedAlbums = mountExcludedAlbumsList(listOfAlbumsFromUser); // Lista de álbuns a serem excluídos da busca, caso necessário
 
         try {
@@ -56,13 +59,12 @@ export default function AlbumOfTheDay() {
 
             let payload = {
                 genre: genre,
-                isUnderground: isUnderground,
+                isUnderground: isUndergroundValue,
                 excludedAlbums: excludedAlbums
             }
-
+            
             const albumData = await api2.post(`search-album`, payload);
-            searchAlbumInSpotify(albumData.data, genre);    
-            console.log('Album data fetched:', albumData.data);  
+            searchAlbumInSpotify(albumData.data, genre); 
 
         } catch (error) {
             console.error('Error fetching album:', error);
@@ -148,6 +150,8 @@ export default function AlbumOfTheDay() {
             
         } catch (error) {
             console.error('Error loading album of the day from storage:', error);
+        } finally {
+            setIsInitializing(false);
         }
     }
     
@@ -157,13 +161,22 @@ export default function AlbumOfTheDay() {
         if (storedRating) {
             await AsyncStorage.removeItem('album-day-rating');
         }
+        setIsInitializing(false);
     }
     // Implementar lógica para manter o álbum do dia atualizado diariamente, possivelmente usando AsyncStorage ou outra forma de persistência local.
     // Não permitir que o usuário busque um novo álbum até que o dia mude, garantindo que o "álbum do dia" seja consistente e individual para todos os usuários.
+
+    if (isInitializing) {
+        return (
+            <AlbumContainer style={{ justifyContent: 'center', alignItems: 'center' }}>
+                <ActivityIndicator size="large" color="#fff" />
+            </AlbumContainer>
+        );
+    }
     
     return (
         <AlbumContainer>            
-            {userFavGenres.length === 0 ? (
+            {!userFavGenres || userFavGenres.length === 0 ? (
                 <>
                     <MessageText>Adicione seus gêneros de metal favoritos para desbloquear o álbum do dia!</MessageText>
                     <ButtonMessage>
@@ -185,13 +198,19 @@ export default function AlbumOfTheDay() {
                         <UnlockAlbumButton onPress={getAlbum}>
                             {loading ? (
                                 <ActivityIndicator size="small" color="#fff" />
-                            ) : (
+                            ) : (                                
                                 <ButtonIconContainer>
-                                <Logo size="small" />                         
+                                    <Logo size="medium" />
                                 </ButtonIconContainer>
                             )}
-                            {loading ? 
-                                <ButtonText>Desbloqueando...</ButtonText> : <ButtonText>Desbloquear Álbum</ButtonText>}
+                            {loading ? (
+                                <ButtonText>Desbloqueando...</ButtonText>
+                            ) : (
+                                <>
+                                    <Feather name="arrow-up-circle" size={24} color="#fff" style={{ marginTop: 8 }} />
+                                    <ButtonText>Pressione para começar o ritual!</ButtonText>
+                                </>
+                            )}
                         </UnlockAlbumButton>
                     )}
 

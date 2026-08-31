@@ -52,6 +52,7 @@ export const SkullEmpty = styled.Image`
     width: 40px;
     height: 55px;
     margin: 0 8px;
+    resize-mode: contain;
 `;
 
 export const ShareButton = styled.TouchableOpacity`    

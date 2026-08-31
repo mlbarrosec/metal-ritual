@@ -7,7 +7,7 @@ export const Page = styled.View`
 
 export const Container = styled.KeyboardAvoidingView`
     flex: 1;
-    justify-content: center;
+    margin-top: 48px;
     align-items: center;
 `;
 

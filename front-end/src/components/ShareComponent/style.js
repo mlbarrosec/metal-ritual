@@ -5,16 +5,18 @@ export const ShareContainer = styled.View`
   padding: 16px;
   justify-content: center;
   align-items: center;
-  background-color: #242424;
-  border-radius: 8px;
+  background-color: #333333;
+  min-width: 300px;
+  border: 3px solid #F75F5B;
 `;
 
 export const AlbumTitleText = styled.Text`
-  font-size: 18px;
+  font-size: 16px;
   font-weight: bold;
   color: #ffffff;
   margin-bottom: 8px;
-  margin-top: 16px;
+  text-align: center;
+  max-width: 250px;
 `;
 
 export const AlbumCoverImage = styled.Image`
@@ -31,6 +33,13 @@ export const AlbumInfoText = styled.Text`
 `;
 
 export const ShareLogo = styled.Image`
-    width: 50px;
-    height: 60px;
+    /* width: 80px;
+    height: 60px; */
+    width: 100px;
+    resize-mode: contain;
+`;
+
+export const AppName = styled.Image`
+    width: 120px;
+    resize-mode: contain;
 `;

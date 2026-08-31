@@ -124,7 +124,8 @@ export default function AlbumRatingSystem() {
                     AlbumImage: albumOfTheDay.image,
                     AlbumRating: newRating,
                     AlbumGenre: capitalizeFirstLetter(albumOfTheDay.genre),
-                    AlbumListenLink: albumOfTheDay.spotify_url
+                    AlbumListenLink: albumOfTheDay.spotify_url,
+                    AlbumInsertDate: new Date(),
                 });
             }
 

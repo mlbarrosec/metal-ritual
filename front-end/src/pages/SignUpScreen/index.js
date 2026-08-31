@@ -34,13 +34,14 @@ export default function SignUpScreen() {
   return (
     <Page>
       <Container behavior={Platform.OS === 'ios' ? 'padding' : ''} enabled>
-        <Logo size="small" />
+        <Logo size="medium" />
         
         <PageTitle>Cadastro</PageTitle>
 
         <AreaInput>
           <Input 
             placeholder="Digite seu nome"
+            placeholderTextColor="#3a3a3a"
             value={name}
             onChangeText={(text) => setName(text)}
           />
@@ -49,6 +50,7 @@ export default function SignUpScreen() {
         <AreaInput>
           <Input 
             placeholder="Digite seu e-mail"
+            placeholderTextColor="#3a3a3a"
             value={email}
             onChangeText={(text) => setEmail(text)}
           />
@@ -57,6 +59,7 @@ export default function SignUpScreen() {
         <AreaInput>
           <Input 
             placeholder="Digite sua senha"
+            placeholderTextColor="#3a3a3a"
             value={password}
             onChangeText={(text) => setPassword(text)}
             secureTextEntry={true}
