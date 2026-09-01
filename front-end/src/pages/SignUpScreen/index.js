@@ -19,16 +19,40 @@ export default function SignUpScreen() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordIsValid, setPasswordIsValid] = useState(false);
 
   async function handleSignUp () {
 
-    if(name === '' || email === '' || password === '') return;
-    // Define loadingAuth como true para indicar que o processo de cadastro está em andamento
-    setLoadingAuth(true); 
+    if(password !== confirmPassword) {
+      alert('As senhas não coincidem');
+      return;
+    } else {
+      
+      if (!passwordIsValid) {
+        alert('A senha deve ter no mínimo 6 caracteres');
+        return;
+      } else {
+        if(name === '' || email === '' || password === '') return;
+        // Define loadingAuth como true para indicar que o processo de cadastro está em andamento
+        setLoadingAuth(true); 
+    
+        // Aqui está chamando a função que você definiu no contexto de autenticação (AuthContext) para realizar o cadastro do usuário.
+        signUp(email, password, name);
+      }
+    }
 
-    // Aqui está chamando a função que você definiu no contexto de autenticação (AuthContext) para realizar o cadastro do usuário.
-    signUp(email, password, name);
+  }
 
+  function validatePassword(password) {
+
+    if(password.length < 6) {      
+      setPasswordIsValid(false);      
+    } else {      
+      setPasswordIsValid(true);
+    }
+
+    setPassword(password);
   }
 
   return (
@@ -61,7 +85,17 @@ export default function SignUpScreen() {
             placeholder="Digite sua senha"
             placeholderTextColor="#3a3a3a"
             value={password}
-            onChangeText={(text) => setPassword(text)}
+            onChangeText={(text) => validatePassword(text)}
+            secureTextEntry={true}
+          />
+        </AreaInput>
+
+        <AreaInput>
+          <Input 
+            placeholder="Confirme sua senha"
+            placeholderTextColor="#3a3a3a"
+            value={confirmPassword}
+            onChangeText={(text) => setConfirmPassword(text)}
             secureTextEntry={true}
           />
         </AreaInput>

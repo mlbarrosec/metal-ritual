@@ -183,3 +183,6 @@ react-native-safe-area-context
     ├── routes/
     └── config/
 
+Melhorias Versão 1.1
+ - Melhorias no cadastro, validação de senha
+ - melhoria de retry em falhas da api do spotify

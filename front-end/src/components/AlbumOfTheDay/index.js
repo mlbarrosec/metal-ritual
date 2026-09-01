@@ -38,50 +38,58 @@ export default function AlbumOfTheDay() {
         //clearAlbumOfTheDayFromStorage(); // Limpa o álbum do dia armazenado localmente para permitir a busca de um novo álbum        
     }, []);
 
-    async function getAlbum() {
+    async function getAlbum(retryCount = 0, tempExcludedAlbums = []) {
         // Essa função busca um álbum do dia baseado em um gênero específico. O gênero é definido no back-end e pode ser alterado conforme necessário. A função faz uma chamada à API para obter os dados do álbum e, em seguida, busca informações adicionais sobre o álbum no Spotify.
 
         // Gera um genero aletório baseado nos gêneros favoritos do usuário. Se o usuário não tiver gêneros favoritos, um gênero padrão será usado.
         
         const genreId = getRandomGenre(); 
         const genre = formatGenre(genreId); 
-        setApiCallError(false);
-        setLoading(true);
 
-        // Implementar uma lógica para buscar álbuns underground ou clássicos, dependendo da preferência do usuário. Atualmente, 
-        // a busca é feita apenas para álbuns clássicos.
-        const isUndergroundValue = isUnderGround; // Defina como true se você quiser buscar álbuns underground, ou false para álbuns clássicos
+        if (retryCount  === 0) {
+            setApiCallError(false);
+            setLoading(true);
+        }
         
-        const excludedAlbums = mountExcludedAlbumsList(listOfAlbumsFromUser); // Lista de álbuns a serem excluídos da busca, caso necessário
+        const isUndergroundValue = isUnderGround; 
+        // Defina como true se você quiser buscar álbuns underground, ou false para álbuns clássicos
+
+        const baseExcludedAlbums = mountExcludedAlbumsList(listOfAlbumsFromUser);        
+        const excludedAlbums = [...baseExcludedAlbums, ...tempExcludedAlbums]; 
+        // Lista de álbuns a serem excluídos da busca, caso necessário
+        // Albums já avaliados ou que falharam na busca no spotify serão adicionados a essa lista para evitar repetições
 
         try {
-            console.log(`search-album/${encodeURIComponent(genre)}`)
+            console.log(`search-album/${encodeURIComponent(genre)} (Tentativa: ${retryCount + 1})`);
 
             let payload = {
                 genre: genre,
-                isUnderground: isUndergroundValue,
+                isUnderground: JSON.parse(isUndergroundValue),
                 excludedAlbums: excludedAlbums
             }
             
             const albumData = await api2.post(`search-album`, payload);
-            searchAlbumInSpotify(albumData.data, genre); 
+            
+            searchAlbumInSpotify(albumData.data, genre, retryCount, excludedAlbums); 
 
-        } catch (error) {
-            console.error('Error fetching album:', error);
+        } catch (error) {            
             setApiCallError(true);
             setLoading(false);
+
+             if (error.response) {
+                // O servidor respondeu com um status fora do range 2xx
+                console.error('Error searching album in GROQ API - Response status:', error.response.status);
+                console.error('Error searching album in GROQ API - Response data:', error.response.data);               
+            } 
+           
         }
     }
 
-    function mountExcludedAlbumsList(listOfAlbumsFromUser) {
-        // Implementar a lógica para montar a lista de álbuns a serem excluídos da busca
-        return listOfAlbumsFromUser.map(album => {
-            return album.AlbumTitle + ' - ' + album.AlbumArtist;
-        });
-    }
-
     // Essa função busca informações detalhadas sobre o álbum no Spotify usando os dados obtidos da API. Ela faz uma chamada à API do Spotify para obter informações adicionais, como a imagem do álbum, o nome do artista e a data de lançamento. Os resultados são então armazenados no estado global do contexto do usuário.
-    async function searchAlbumInSpotify(albumData, genreOfTheDay) {
+    async function searchAlbumInSpotify(albumData, genreOfTheDay, retryCount, excludedAlbums) {
+
+        const MAX_RETRIES = 5; // Número máximo de tentativas de busca no Spotify
+
         try {
             const response = await api.get(`albums?title=${encodeURIComponent(albumData.album)}&artist=${encodeURIComponent(albumData.artist)}`);
 
@@ -93,12 +101,38 @@ export default function AlbumOfTheDay() {
             setAlbumOfTheDay(tmpAlbumOfTheDay);
             saveAlbumOfTheDayToStorage(tmpAlbumOfTheDay);
 
-        } catch (error) {
-            setApiCallError(true);
-            console.error('Error searching album in Spotify:', error);
-        } finally {
             setLoading(false);
-        }
+
+        } catch (error) {
+
+            if (retryCount < MAX_RETRIES) {
+                console.warn(`Álbum não encontrado no Spotify. Tentando um novo álbum... (${retryCount + 1}/${MAX_RETRIES})`);
+                
+                // Adiciona o álbum que falhou à lista de álbuns excluídos para evitar repetições nas próximas tentativas
+                const failedAlbumString = `${albumData.album} - ${albumData.artist}`;
+                const newExcludedAlbums = [...excludedAlbums, failedAlbumString];
+
+                return getAlbum(retryCount + 1, newExcludedAlbums);
+                // Chama a função novamente com o contador de tentativas incrementado e a lista de álbuns excluídos atualizada
+                // Sai da função para evitar que o erro seja tratado como uma falha final
+            }
+
+            setApiCallError(true);
+            setLoading(false);
+
+            if (error.response) {
+                // O servidor respondeu com um status fora do range 2xx
+                console.error('Error searching album in Spotify - Response status:', error.response.status);
+                console.error('Error searching album in Spotify - Response data:', error.response.data);               
+            } 
+        } 
+    }
+
+    function mountExcludedAlbumsList(listOfAlbumsFromUser) {
+        // Implementar a lógica para montar a lista de álbuns a serem excluídos da busca
+        return listOfAlbumsFromUser.map(album => {
+            return album.AlbumTitle + ' - ' + album.AlbumArtist;
+        });
     }
 
     // Essa função retorna um gênero aleatório da lista de gêneros favoritos do usuário. Se o usuário não tiver gêneros favoritos, ela retorna um gênero padrão.
@@ -195,7 +229,7 @@ export default function AlbumOfTheDay() {
                             <AlbumReleaseDate>Data de lançamento: {albumOfTheDay.release_date ? albumOfTheDay.release_date : 'Data não disponível'}</AlbumReleaseDate>
                         </>
                     ) : (
-                        <UnlockAlbumButton onPress={getAlbum}>
+                        <UnlockAlbumButton onPress={() => getAlbum()}>
                             {loading ? (
                                 <ActivityIndicator size="small" color="#fff" />
                             ) : (                                
