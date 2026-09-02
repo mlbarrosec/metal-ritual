@@ -11,6 +11,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import SignInScreen from "../pages/SignInScreen";
 import SignUpScreen from "../pages/SignUpScreen";
+import ForgotPassword from "../pages/ForgotPassword";
 
 const AuthStack = createNativeStackNavigator();
 
@@ -29,7 +30,12 @@ function AuthRoutes() {
         component={SignUpScreen} 
         options={{ headerShown: false }}    
       />
-      
+
+      <AuthStack.Screen 
+        name="ForgotPassword" 
+        component={ForgotPassword} 
+        options={{ headerShown: false }}    
+      />      
     </AuthStack.Navigator>
   );
 }

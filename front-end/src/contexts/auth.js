@@ -15,6 +15,7 @@ function AuthProvider({ children }) {
     const [loadingAuth, setLoadingAuth] = useState(false);
     const [userProfile, setUserProfile] = useState(null);
     const [ loginFailed, setLoginFailed ] = useState(false);
+    const [ errorRegisterStatus, setErrorRegisterStatus ] = useState(null);
 
     const navigation = useNavigation();
 
@@ -56,7 +57,8 @@ function AuthProvider({ children }) {
             setLoadingAuth(false);
             const errorCode = error.code;
             const errorMessage = error.message;
-            console.error('Erro ao cadastrar usuário:', errorCode, errorMessage);
+            setErrorRegisterStatus(errorCode);
+            errorTratament(errorCode);
         });
 
     }
@@ -102,10 +104,27 @@ function AuthProvider({ children }) {
         setLoginFailed(false);
     }
 
+    function errorTratament(errorCode) {
+        switch (errorCode) {
+            case 'auth/email-already-in-use':
+                setErrorRegisterStatus('E-mail já está em uso.');
+                break;
+            case 'auth/invalid-email':
+                setErrorRegisterStatus('E-mail inválido.');
+                break;
+            case 'auth/weak-password':
+                setErrorRegisterStatus('Senha fraca. A senha deve ter no mínimo 6 caracteres.');
+                break;
+            default:
+                setErrorRegisterStatus('Erro desconhecido.');
+                break;
+        }
+    }
+
     
     return (
         // !! converte o valor de user em booleano, ou seja, se user for null, !!user será false, caso contrário será true.
-        <AuthContext.Provider value={{isAuthenticated: !!user, user, loadingAuth, signUp, signIn, signOut, setLoadingAuth, userProfile, loginFailed , setLoginFailed}}>
+        <AuthContext.Provider value={{isAuthenticated: !!user, user, loadingAuth, signUp, signIn, signOut, setLoadingAuth, userProfile, loginFailed , setLoginFailed, errorRegisterStatus, setErrorRegisterStatus}}>
             {children}
         </AuthContext.Provider>
     );
