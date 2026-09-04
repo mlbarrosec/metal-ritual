@@ -48,7 +48,12 @@ export default function Home() {
             {albumOfTheDay && userFavGenres.length > 0 ? (
               <>
                 <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
-                <AlbumRatingSystem />              
+
+                {albumOfTheDay?.youtube_music_url && (
+                  <ListenLinkBox platform="Youtube" link={albumOfTheDay.youtube_music_url} />
+                )}
+
+                <AlbumRatingSystem /> 
               </>
             ): <></>}
 

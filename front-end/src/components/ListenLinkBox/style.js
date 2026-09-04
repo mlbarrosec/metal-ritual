@@ -4,6 +4,7 @@ export const ListenLinkBoxContainer = styled.View`
     width: 100%;
     align-items: center;
     justify-content: center;
+    margin-top: 8px;
 `;
 
 export const ListenLinkBoxButton = styled.TouchableOpacity`

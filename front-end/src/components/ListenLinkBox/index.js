@@ -1,3 +1,17 @@
+
+/**
+ * Componente ListenLinkBox
+ * 
+ * Renderiza um botão interativo que permite abrir um link para ouvir música em uma plataforma específica.
+ * Exibe o ícone e nome da plataforma (ex: Spotify) com um ícone de seta.
+ * 
+ * - Nome da plataforma de streaming (ex: "Spotify")
+ * - URL da plataforma para abrir
+ * 
+ *  Botão clicável que abre o link da plataforma
+ */
+
+
 import { ListenLinkBoxContainer, PlatformContainer, PlatformIcon, PlatformText, ListenLinkBoxButton } from './style';
 import { Linking, Alert } from 'react-native';
 
@@ -15,12 +29,7 @@ export default function ListenLinkBox({ platform, link }) {
    
     async function goToLink(url) {
         try {
-            const supported = await Linking.canOpenURL(url);
-            if (supported) {
-                await Linking.openURL(url);
-            } else {
-                Alert.alert(`Não é possível abrir o link: ${url}`);
-            }
+            await Linking.openURL(url);
         } catch (error) {
             Alert.alert(`Ocorreu um erro ao tentar abrir o link: ${url}`);
         }
@@ -40,16 +49,4 @@ export default function ListenLinkBox({ platform, link }) {
         </ListenLinkBoxContainer>
     );
 }
-
-/**
- * Componente ListenLinkBox
- * 
- * Renderiza um botão interativo que permite abrir um link para ouvir música em uma plataforma específica.
- * Exibe o ícone e nome da plataforma (ex: Spotify) com um ícone de seta.
- * 
- * - Nome da plataforma de streaming (ex: "Spotify")
- * - URL da plataforma para abrir
- * 
- *  Botão clicável que abre o link da plataforma
- */
 

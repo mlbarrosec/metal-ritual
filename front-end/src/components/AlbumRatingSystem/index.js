@@ -1,3 +1,13 @@
+/**
+ * Componente responsável pela avaliação do álbum do dia.
+ *
+ * Permite ao usuário atribuir uma nota de 1 a 5, exibida por meio de caveiras,
+ * e salva a avaliação localmente para recuperá-la durante o dia. A nota e os
+ * dados do álbum também são persistidos no Firestore. Após avaliar, o usuário
+ * pode abrir um modal com um cartão do ritual e compartilhar sua avaliação
+ * como imagem usando o recurso de compartilhamento do dispositivo.
+ */
+
 import React, { useState, useEffect, useContext, useRef } from 'react';
 import { AlbumRatingSystemContainer, RatingSystemTitle, SkullsRatingContainer, SkullEmpty, SkullButton, AlbumRattingHeaderContainer, RatingNumberText, ShareButton, ShareButtonText, ModalOverlay, ModalContainer } from './style';
 
@@ -5,10 +15,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UserContext } from '../../contexts/userContext';
 import { AuthContext } from '../../contexts/auth';
 
-import { collection, query, where, getDocs, doc, updateDoc, addDoc } from 'firebase/firestore';
+import {  doc, setDoc } from 'firebase/firestore';
 import { db } from '../../firebase/firebaseConnection';
 
-import { StyleSheet, Alert, Modal } from 'react-native';
+import { Alert, Modal } from 'react-native';
 
 import { Feather } from '@expo/vector-icons';
 
@@ -28,8 +38,9 @@ export default function AlbumRatingSystem() {
     const { user } = useContext(AuthContext);
     const { getListOfAlbumsFromUser } = useContext(UserContext);
 
-    const cardRef = useRef();
-    
+    const [isSaving, setIsSaving] = useState(false); // Estado para indicar se o salvamento está em andamento
+
+    const cardRef = useRef();    
 
     useEffect(() => {        
         fetchRating();
@@ -91,48 +102,48 @@ export default function AlbumRatingSystem() {
     }
 
     async function handleSetRating(newRating) {
+        if(isSaving) return; // Se já estiver salvando, não faz nada
+
         setRating(newRating);          
         await AsyncStorage.setItem('album-day-rating', newRating.toString()) 
-        saveAlbumDataInDatabase(newRating); // Salva os dados do álbum no Firestore, incluindo a avaliação do usuário        
-        // Salva os dados do álbum no Firestore, incluindo a avaliação do usuário  
-        setRatingSaved(true); // Indica que a avaliação foi salva      
+        
+        // Salva os dados do álbum no Firestore, incluindo a avaliação do usuário     
+        saveAlbumDataInDatabase(newRating);    
+
+        // Indica que a avaliação foi salva
+        setRatingSaved(true);       
     }
 
     async function saveAlbumDataInDatabase(newRating) {
-        // Esse salvamento só deve acorrer se não o album ainda não foi avaliado no dia. Se o usuário já avaliou, não deve salvar novamente e sim só alterar a propo de rating dele.
-        
+        // Indica que o salvamento começou
+        setIsSaving(true); 
+
+        // Esse salvamento só deve acorrer se não o album ainda não foi avaliado no dia. Se o usuário já avaliou, não deve salvar novamente e sim só alterar a propo de rating dele.        
         try {
-            const userAlbumRef = collection(db, 'users-albums', user.uid, 'my-albums');
 
             // Verifica se o álbum do dia já foi salvo no Firestore para o usuário. Se já existir, atualiza apenas a avaliação. 
-            // Caso contrário, cria um novo documento com os dados do álbum e a avaliação. 
-            const q = query (userAlbumRef, where('AlbumId', '==', albumOfTheDay.id));
-            const querySnapshot = await getDocs(q);
+            // Caso contrário, cria um novo documento com os dados do álbum e a avaliação.
+            const docRef = doc(db, 'users-albums', user.uid, 'my-albums', albumOfTheDay.id);
 
-            if (!querySnapshot.empty) {
-                const existingDoc = querySnapshot.docs[0];
-                const docRef = doc(db, 'users-albums', user.uid, 'my-albums', existingDoc.id);
-                await updateDoc(docRef, {
-                    AlbumRating: newRating,
-                });
-            } else {
-                await addDoc(userAlbumRef, {
-                    AlbumId: albumOfTheDay.id,
-                    AlbumTitle: albumOfTheDay.name,
-                    AlbumArtist: albumOfTheDay.artist[0].name,
-                    AlbumReleaseDate: albumOfTheDay.release_date,
-                    AlbumImage: albumOfTheDay.image,
-                    AlbumRating: newRating,
-                    AlbumGenre: capitalizeFirstLetter(albumOfTheDay.genre),
-                    AlbumListenLink: albumOfTheDay.spotify_url,
-                    AlbumInsertDate: new Date(),
-                });
-            }
+             await setDoc(docRef, {
+                AlbumId: albumOfTheDay.id,
+                AlbumTitle: albumOfTheDay.name,
+                AlbumArtist: albumOfTheDay.artist[0].name,
+                AlbumReleaseDate: albumOfTheDay.release_date,
+                AlbumImage: albumOfTheDay.image,
+                AlbumRating: newRating,
+                AlbumGenre: capitalizeFirstLetter(albumOfTheDay.genre),
+                AlbumListenLink: albumOfTheDay.spotify_url,
+                AlbumInsertDate: new Date(),
+            }, { merge: true }); // Isso garante que, se o documento já existir, ele será atualizado em vez de sobrescrito.
 
             await getListOfAlbumsFromUser();
 
         } catch (error) {
             console.error('Error saving album data in database:', error);
+        } finally {
+            // Indica que o salvamento terminou
+            setIsSaving(false); 
         }
     }
 
@@ -198,14 +209,3 @@ export default function AlbumRatingSystem() {
         </AlbumRatingSystemContainer>
     );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    width: 200,
-    height: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 16,
-    backgroundColor: '#1a1a1a',
-  }
-});
