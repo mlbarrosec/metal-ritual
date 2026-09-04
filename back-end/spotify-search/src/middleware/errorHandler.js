@@ -1,4 +1,4 @@
-module.exports = (err, req, res, next) => {
+export default (err, req, res, next) => {
     const statusCode = err.status || 500;
     const message = err.message || 'Ocorreu um erro interno no servidor';
     

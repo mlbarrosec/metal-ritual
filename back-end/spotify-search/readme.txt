@@ -36,4 +36,20 @@ Quando você faz o deploy direto pelo painel do Railway (conectado ao GitHub), o
  - Limpe o cache de Build: Vá em Settings do seu serviço, procure por Build e desative temporariamente o cache para a próxima compilação.
  
   - Verifique o Branch Alvo: Acesse Settings > Service e confirme se o branch configurado (ex: main) é o mesmo onde você submeteu o código.Reconecte o GitHub: Se o Railway parou de detectar seus commits novos, remova o vínculo do repositório em Settings e reconecte-o.
+
+Serviço de busca de album no youtube music
+
+ - https://ytmusicapi.readthedocs.io/
+
+O serviço de busca no YouTube Music utiliza a biblioteca `ytmusicapi` para consultar artistas, álbuns e músicas disponíveis na plataforma. Ele pode ser usado para localizar um álbum pelo nome ou artista e retornar informações como título, capa, descrição e faixas.
+
+Para utilizar a biblioteca, instale a dependência com:
+
+	pip install ytmusicapi
+
+Consulte a documentação oficial para configurar a autenticação e realizar buscas:
+
+	https://ytmusicapi.readthedocs.io/
+
+ 
 	

@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react';
-import { Platform, ActivityIndicator, Keyboard} from 'react-native';
+import { Platform, ActivityIndicator, Keyboard, Alert } from 'react-native';
 
 import { 
     Container, 
@@ -24,16 +24,28 @@ export default function SignInScreen() {
   const navigation = useNavigation();
   const [emailField, setEmailField] = useState('');
   const [passwordField, setPasswordField] = useState('');
+  const [isEmailValid, setIsEmailValid] = useState(false);
 
-  const { signIn, loadingAuth, setLoadingAuth, loginFailed, setLoginFailed} = useContext(AuthContext);
+  const { signIn, loadingAuth, setLoadingAuth, loginFailed, setLoginFailed } = useContext(AuthContext);
 
   function handleLogin() {
-    if (emailField === '' || passwordField === '') return;
+    if (emailField === '' || passwordField === '')  return;
+
+    validateEmail(emailField) ? setIsEmailValid(true) : setIsEmailValid(false);
+
+    if (!emailField) return;
 
     Keyboard.dismiss();
     setLoadingAuth(true);
     signIn(emailField, passwordField);
   };
+
+  function validateEmail(text) {
+    let email = text;
+    let regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+
+    return regex.test(email);
+  }
 
   return (
     <Page>
@@ -48,7 +60,8 @@ export default function SignInScreen() {
                 placeholder="Digite seu e-mail"
                 placeholderTextColor="#3a3a3a"
                 value={emailField}
-                onChangeText={(text) => { 
+                onChangeText={(text) => {    
+                  validateEmail(text) ? setIsEmailValid(true) : setIsEmailValid(false);               
                   setEmailField(text)
                   setLoginFailed(false)
                 }}
@@ -65,7 +78,7 @@ export default function SignInScreen() {
             />
         </AreaInput>
 
-        <SubmitButton activeOpacity={0.8} onPress={handleLogin} disabled={loadingAuth}>
+        <SubmitButton activeOpacity={0.8} onPress={() => handleLogin()} disabled={loadingAuth}>
             {loadingAuth ? (
               <ActivityIndicator style={{ padding: 10 }} size={20} color="#fff" />
             ) : (
@@ -77,8 +90,16 @@ export default function SignInScreen() {
           <ErrorServicesComponent errorMessage="Falha ao fazer login!" instructions="Verifique seu e-mail e senha." />
         )}
 
+        {isEmailValid === false && emailField !== '' && (
+          <ErrorServicesComponent errorMessage="E-mail inválido!" instructions="Por favor, insira um e-mail válido." />
+        )}
+
         <LinkButton onPress= { () => navigation.navigate('SignUpScreen') }>
             <LinkText>Criar uma conta!</LinkText>
+        </LinkButton>
+
+        <LinkButton onPress= { () => navigation.navigate('ForgotPassword') }>
+            <LinkText>Esqueci minha senha!</LinkText>
         </LinkButton>
 
       </Container>

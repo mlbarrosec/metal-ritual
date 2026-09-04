@@ -186,3 +186,6 @@ react-native-safe-area-context
 Melhorias Versão 1.1
  - Melhorias no cadastro, validação de senha
  - melhoria de retry em falhas da api do spotify
+ - reset de senha
+ - Melhorias no prompt de ia
+ - Validação de email cadastro e login

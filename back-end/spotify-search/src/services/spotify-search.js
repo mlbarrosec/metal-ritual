@@ -1,3 +1,22 @@
+/**
+ * Service responsável pela integração com a API do Spotify.
+ *
+ * Principais responsabilidades:
+ * - Obter e gerenciar o token de acesso (Client Credentials Flow),
+ *   reutilizando o token enquanto ele estiver válido e renovando-o
+ *   automaticamente quando expirar;
+ * - Realizar requisições autenticadas à API do Spotify (spotifyFetch);
+ * - Buscar álbuns por título e artista, formatando os dados retornados
+ *   (nome, data de lançamento, artista(s), imagem e link do Spotify);
+ * - Enriquecer os dados do álbum com informações do artista
+ *   (gêneros, imagem e link do Spotify);
+ * - Buscar o link correspondente do álbum no YouTube Music,
+ *   agregando essa informação ao resultado final;
+ * - Buscar artistas por nome/consulta;
+ * - Formatar datas de lançamento para o padrão brasileiro (dd/mm/aaaa).
+ */
+
+import { getAlbumLinkInYTMusic } from './youtube-music.js';
 // Rotas de token e busca de álbuns na API do Spotify
 const SPOTIFY_TOKEN_URL = 'https://accounts.spotify.com/api/token';
 const SPOTIFY_API_URL = 'https://api.spotify.com/v1';
@@ -61,6 +80,7 @@ async function getAccessToken() {
 
 }
 
+// função auxiliar para realizar requisições autenticadas à API do Spotify
 async function spotifyFetch (endpoint) {
     const token = await getAccessToken();
 
@@ -84,6 +104,7 @@ async function spotifyFetch (endpoint) {
     return response.json()
 }
 
+// função para buscar álbuns por título e artista, retornando dados formatados e enriquecidos
 async function searchAlbums(title, artist) {
 
     const query = `album:${title} artist:${artist}`;
@@ -124,11 +145,24 @@ async function searchAlbums(title, artist) {
        artist_genres: artistResponse.genres,
        artist_images: artistResponse.images[0]?.url || null
    }
-   
-   return albumData;
+
+   // Busca o link do álbum no YouTube Music usando o serviço de integração com o YouTube Music
+   // o await é usado para esperar a resposta da função getAlbumLinkInYTMusic antes de continuar a execução do código
+    try {
+        const ytMusicLink = await getAlbumLinkInYTMusic(albumData.name, albumData.artist[0].name);        
+        albumData = {
+            ...albumData,
+            youtube_music_url: ytMusicLink
+        };
+    } catch (error) {
+        console.error('Erro ao buscar o álbum no YouTube Music:', error);
+    }
+
+    return albumData;    
 
 }
 
+// função para buscar artistas por nome/consulta, retornando os dados do primeiro artista encontrado
 async function searchArtists(query) {
     const params = new URLSearchParams({
         q: query,
@@ -163,9 +197,9 @@ function formatDate(dateString) {
 
 }
 
-module.exports = {
+export {
     getAccessToken,
     spotifyFetch,
     searchAlbums,
     searchArtists
-}
+};

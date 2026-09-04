@@ -17,6 +17,8 @@ export const AlbumTitle = styled.Text`
   font-weight: bold;
   color: #fff;
   max-width: 250px;
+  text-align: center;
+  
 `;
 
 export const AlbumArtist = styled.Text`

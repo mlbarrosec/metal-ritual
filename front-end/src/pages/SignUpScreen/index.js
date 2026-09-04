@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import { useNavigation } from '@react-navigation/native';
-import { Platform, ActivityIndicator } from "react-native";
+import { Platform, ActivityIndicator, Alert } from "react-native";
 
 import { Page, Container, AreaInput, Input, SubmitButton, ButtonText, LinkButton, LinkText } from "../../globalStyles";
 import { PageTitle } from "./style";
@@ -8,29 +8,31 @@ import { PageTitle } from "./style";
 import Logo from "../../components/Logo";
 
 import { AuthContext } from "../../contexts/auth";
-
+import ErrorServicesComponent from "../../components/ErrorServicesComponent";
 
 export default function SignUpScreen() {
 
   const navigation = useNavigation();  
-  const {signUp, loadingAuth, setLoadingAuth} = useContext(AuthContext);
-
+  const {signUp, loadingAuth, setLoadingAuth, errorRegisterStatus, setErrorRegisterStatus } = useContext(AuthContext);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordIsValid, setPasswordIsValid] = useState(false);
+  const [isEmailValid, setIsEmailValid] = useState(false);
 
   async function handleSignUp () {
 
-    if(password !== confirmPassword) {
-      alert('As senhas não coincidem');
+    if(!isEmailValid) {     
       return;
-    } else {
-      
-      if (!passwordIsValid) {
-        alert('A senha deve ter no mínimo 6 caracteres');
+    }
+
+    if(password !== confirmPassword) {     
+      return;
+
+    } else {      
+      if (!passwordIsValid) {        
         return;
       } else {
         if(name === '' || email === '' || password === '') return;
@@ -55,6 +57,35 @@ export default function SignUpScreen() {
     setPassword(password);
   }
 
+  function validateEmail(text) {
+    let email = text;
+    let regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+
+    return regex.test(email);
+  }
+  
+  function getActiveError() {
+    if (errorRegisterStatus !== null) {
+      return { message: "Falha no cadastro!", instructions: `${errorRegisterStatus}` };
+    }
+
+    if(password !== confirmPassword && confirmPassword !== '') {
+      return { message: "As senhas não coincidem!", instructions: "Por favor, verifique sua senha." };
+    }
+
+    if(!passwordIsValid && password !== '') {
+      return { message: "Senha inválida!", instructions: "A senha deve ter no mínimo 6 caracteres." };
+    }
+
+    if(!isEmailValid && email !== '') {
+      return { message: "E-mail inválido!", instructions: "Por favor, insira um e-mail válido." };
+    }
+
+    return null;
+  }
+
+  const activeError = getActiveError();
+
   return (
     <Page>
       <Container behavior={Platform.OS === 'ios' ? 'padding' : ''} enabled>
@@ -67,7 +98,7 @@ export default function SignUpScreen() {
             placeholder="Digite seu nome"
             placeholderTextColor="#3a3a3a"
             value={name}
-            onChangeText={(text) => setName(text)}
+            onChangeText={(text) => { setName(text); setErrorRegisterStatus(null); }}
           />
         </AreaInput>
         
@@ -76,7 +107,11 @@ export default function SignUpScreen() {
             placeholder="Digite seu e-mail"
             placeholderTextColor="#3a3a3a"
             value={email}
-            onChangeText={(text) => setEmail(text)}
+            onChangeText={(text) => {
+              validateEmail(text) ? setIsEmailValid(true) : setIsEmailValid(false);
+              setEmail(text);
+              setErrorRegisterStatus(null);
+            }}
           />
         </AreaInput>
 
@@ -85,7 +120,7 @@ export default function SignUpScreen() {
             placeholder="Digite sua senha"
             placeholderTextColor="#3a3a3a"
             value={password}
-            onChangeText={(text) => validatePassword(text)}
+            onChangeText={(text) => { validatePassword(text); setErrorRegisterStatus(null); }}
             secureTextEntry={true}
           />
         </AreaInput>
@@ -95,7 +130,7 @@ export default function SignUpScreen() {
             placeholder="Confirme sua senha"
             placeholderTextColor="#3a3a3a"
             value={confirmPassword}
-            onChangeText={(text) => setConfirmPassword(text)}
+            onChangeText={(text) => { setConfirmPassword(text); setErrorRegisterStatus(null); } }
             secureTextEntry={true}
           />
         </AreaInput>
@@ -107,6 +142,13 @@ export default function SignUpScreen() {
             <ButtonText>Cadastrar</ButtonText>
           }
         </SubmitButton>
+
+        {activeError && (
+          <ErrorServicesComponent 
+            errorMessage={activeError.message} 
+            instructions={activeError.instructions} 
+          />
+        )}
 
         <LinkButton onPress={() => navigation.navigate('SignInScreen')}>
           <LinkText>Já possui uma conta? Faça login</LinkText>
