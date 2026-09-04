@@ -1,0 +1,79 @@
+// A camada de services concentra a lógica de negócio e integrações externas,
+// mantendo controllers e rotas focados apenas em receber requisições e enviar respostas.
+import { GoogleGenAI } from '@google/genai';
+import dotenv from 'dotenv';
+dotenv.config();
+
+// marked é uma biblioteca que converte Markdown em HTML, útil para exibir respostas formatadas do modelo Gemini.
+import { marked } from 'marked';
+
+// Instancia o cliente do Google Gemini com a chave de API do arquivo .env
+const googleAi = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+// Promise: objeto que representa um valor disponível no futuro (resolvido ou rejeitado); aqui pausa a execução por "ms" milissegundos antes de continuar.
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Função auxiliar para gerar conteúdo com o modelo Gemini, incluindo lógica de retry.
+async function callGeminiApi(modelName, prompt, maxRetries = 3) {
+  
+    // laço de tentativas para lidar com erros temporários (503, 429 ou "high demand") do modelo Gemini
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+
+        console.log(`Tentativa ${attempt} de ${maxRetries} para gerar conteúdo com o modelo ${modelName}.`);
+        try {
+
+            // Chama a API do Gemini para gerar conteúdo com o prompt fornecido
+            const response = await googleAi.models.generateContent({
+                model: modelName,
+                contents: prompt,
+            });
+            return response.text;
+            
+        } catch (error) {
+            // verifica se o erro é temporário (503, 429 ou "high demand") e se ainda há tentativas restantes
+            const hasTemporaryError = error?.status === 503 || error?.status === 429 || error?.message?.includes('high demand');
+
+            // verifica se é um erro temporário e se ainda há tentativas restantes
+            if (hasTemporaryError && attempt < maxRetries) {
+                // aguarda um tempo antes de tentar novamente (exponencial backoff)
+                // espera 2s na primeira tentativa, 4s na segunda, etc.                                
+                const waitTime = attempt * 2000;
+
+                // Lança um aviso no console sobre a tentativa falha e o tempo de espera antes da próxima tentativa
+                console.warn(`[Aviso] Modelo ocupado. Tentativa ${attempt} falhou. Tentando novamente em ${waitTime / 1000}s...`);
+                await sleep(waitTime);
+            } else {
+                // Se for outro tipo de erro ou acabaram as tentativas, repassa o erro
+                throw error; 
+            }
+        }
+        
+    }
+}
+
+// Função principal que busca informações de uma banda usando o modelo Gemini
+// essa função é chamada pelo controller, que por sua vez é acionado pela rota
+async function searchBandInfos(bandName) {
+
+    // prompt que será enviado ao modelo Gemini, solicitando informações específicas sobre a banda
+    let prompt = `Busque informações sobre a banda: ${bandName}. Forneça informações do ano de fundação, cidade e país, principais álbuns, e uma curiosidade sobre a banda.`;
+
+    // Chama a função de retry para lidar com possíveis erros temporários do modelo Gemini
+    try {
+        const result = await callGeminiApi('gemini-3-flash-preview', prompt, 5);
+        
+        // para saida em projetos html, converte o resultado em HTML usando a biblioteca marked
+        // const htmlResult = marked.parse(result); // Converte o resultado em HTML usando a biblioteca marked
+        // console.log("Resultado do Gemini (HTML):", htmlResult); // Loga o resultado em HTML para depuração
+        return result;
+        
+    } catch (error) {
+        console.error("Error in retry:", error.message);
+        throw new Error("Falha definitiva após todas tentativas " + error.message);
+    }    
+
+}
+
+export { searchBandInfos };
+
+

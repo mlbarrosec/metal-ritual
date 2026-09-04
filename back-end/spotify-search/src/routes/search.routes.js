@@ -1,6 +1,6 @@
-const express = require('express');
+import express from 'express';
 
-const { searchAlbums, searchArtists } = require('../services/spotify.services');
+import { searchAlbums, searchArtists } from '../services/spotify-search.js';
 
 const router = express.Router();
 
@@ -45,4 +45,4 @@ router.get('/artists', async (req, res, next) => {
     }
 });
 
-module.exports = router;
+export default router;
