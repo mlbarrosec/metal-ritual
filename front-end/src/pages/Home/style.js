@@ -13,6 +13,7 @@ export const HomeContainer = styled.View`
     background-color: #1a1a1a;
     flex: 1;
     justify-content: flex-start;
+    padding-bottom: 120px;
 `;
 
 export const HomePageContent = styled.View`

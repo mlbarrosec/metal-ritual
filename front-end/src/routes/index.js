@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useContext } from 'react';
-import { View, ActivityIndicator } from 'react-native';
 
 import AuthRoutes from './auth.routes';
 import AppRoutes from './app.route';

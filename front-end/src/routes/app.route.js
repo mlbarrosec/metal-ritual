@@ -1,8 +1,9 @@
 import React, { useContext } from 'react';
 import { createDrawerNavigator, 
     DrawerContentScrollView, 
-    DrawerItemList,
-    DrawerItem  } from '@react-navigation/drawer';
+    DrawerItemList } from '@react-navigation/drawer';
+
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import Home from '../pages/Home';
 import MyGenres from '../pages/MyGenres';
@@ -10,10 +11,12 @@ import MyRituals from '../pages/MyRituals';
 
 import { AuthContext } from '../contexts/auth';
 
-import { DrawerContainer, DrawerImage, DrawerSubtitle} from '../globalStyles';
+import { DrawerContainer, DrawerMinLogo, DrawerSubtitle, DrawerImageTitle, LogoutButton, LogoutButtonText } from '../globalStyles';
+import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
+import { StyleSheet, View, Image, ImageBackground } from 'react-native';
+
 
 const Drawer = createDrawerNavigator();
-
 
 /**
  * CustomDrawerContent - Substitui o conteúdo padrão do menu lateral.
@@ -25,25 +28,112 @@ function CustomDrawerContent(props) {
     const { userProfile, signOut } = useContext(AuthContext);
     return (
         // DrawerContentScrollView: container com scroll que mantém o comportamento nativo do drawer
-        <DrawerContentScrollView {...props}>
-           
-            <DrawerContainer>
-                <DrawerImage source={require('../assets/imgs/skull-circle-icon.png')} />
-            </DrawerContainer>
-            <DrawerSubtitle>Bem-vindo, {userProfile?.name}</DrawerSubtitle>
+        <View style={{ flex: 1, flexDirection: 'column' }}>
+            <ImageBackground source={require('../assets/imgs/drawner-background.png')} style={{ flex: 1 }} imageStyle={{ opacity: 0.3 }}>
 
-            {/* DrawerItemList renderiza automaticamente todas as Drawer.Screen cadastradas no Navigator.
-                O spread {...props} é obrigatório: passa o estado de navegação atual para que o item
-                da rota ativa fique destacado e os links funcionem corretamente. */}               
-            <DrawerItemList {...props} />
+                <DrawerContentScrollView 
+                    {...props}
+                    contentContainerStyle={{ paddingTop: 16}}
+                    >
+                
+                    <DrawerContainer>
+                        <DrawerImageTitle source={require('../assets/imgs/metal_ritual_title.png')} />
+                    </DrawerContainer>
+                    <DrawerSubtitle>Bem-vindo, {userProfile?.name}</DrawerSubtitle>
 
-            {/* DrawerItem sem rota associada — executa função diretamente ao ser pressionado */}
-            <DrawerItem
-                label="Sair"
-                onPress={ () => signOut() }
-                labelStyle={{ color: '#fff', fontWeight: 'bold', fontSize: 16, marginBottom: 10 }}
+                    {/* DrawerItemList renderiza automaticamente todas as Drawer.Screen cadastradas no Navigator.
+                        O spread {...props} é obrigatório: passa o estado de navegação atual para que o item
+                        da rota ativa fique destacado e os links funcionem corretamente. */}               
+                    <DrawerItemList {...props} />
+                    
+                </DrawerContentScrollView>
+            </ImageBackground>
+
+            {/* Botão de logout personalizado */}
+            <LogoutButton onPress={ () => signOut() }>
+                    <MaterialIcons name="logout" color={'#fff'} size={24} />
+                    <LogoutButtonText>Sair</LogoutButtonText>
+            </LogoutButton>
+
+        </View>
+    );
+}
+const Tab = createBottomTabNavigator();
+
+function MyBottomTab () {
+    return (
+        <Tab.Navigator            
+            screenOptions={{
+                headerShown: false,
+                tabBarActiveTintColor: '#e60909',
+                tabBarInactiveTintColor: '#888888',
+                tabBarShowLabel: true,
+                tabBarStyle: {
+                    position: 'absolute',
+                    backgroundColor: '#181818',
+                    borderTopWidth: 0,
+                    bottom: 16,
+                    marginLeft: 16,
+                    marginRight: 16,
+                    elevation: 0,
+                    borderRadius: 30,
+                    height: 70,
+                    paddingTop: 6,         
+                    borderWidth: 2,
+                    borderColor: '#333333',   
+                    shadowColor: '#000',
+                    shadowOffset: { width: 8, height: 2 },
+                    shadowOpacity: 0.3,
+                    shadowRadius: 8,
+                    elevation: 1,
+                },
+                tabBarLabelStyle: {
+                    fontSize: 12,
+                    fontFamily: 'Georgia',
+                    fontWeight: 'bold',
+                    marginTop: 5,
+                },
+            }}
+        >
+            <Tab.Screen 
+                name="Álbum" 
+                component={Home} 
+                options={{
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="disc" color={color} size={28} />
+                    )
+                }}
             />
-        </DrawerContentScrollView>
+
+             <Tab.Screen 
+                name="Rituais" 
+                component={MyRituals} 
+                options={{
+                    tabBarIcon: ({ focused }) => (
+                        <View style= {[styles.customCenterButtom, focused && styles.customCenterButtomActive]}>
+                            
+                            <Image 
+                                source={focused ? require('../assets/imgs/metal_ritual_logo_red.png') : require('../assets/imgs/metal_ritual_logo.png')}
+                                style={{ width: 45, height: 45 }}
+                                resizeMode="contain"
+                            />
+                        </View>
+                    )
+                }}
+            />
+
+
+            <Tab.Screen 
+                name="Gêneros" 
+                component={MyGenres} 
+                options={{
+                    tabBarIcon: ({ color, size }) => (
+                        <MaterialCommunityIcons name="guitar-electric" color={color} size={28} />
+                    )
+                }}
+            />
+           
+        </Tab.Navigator>
     );
 }
 
@@ -56,6 +146,7 @@ export default function AppRoutes() {
                 drawerStyle: {
                     backgroundColor: '#1E1E1E', 
                     width: '80%',  
+                    paddingBottom: 8,
                 },
                 drawerLabelStyle: {
                     fontSize: 16,
@@ -76,13 +167,44 @@ export default function AppRoutes() {
                 
             }}
         >            
-            <Drawer.Screen name="Álbum de Hoje" component={Home} />
-            <Drawer.Screen name="Meus Gêneros" component={MyGenres} />
-            <Drawer.Screen name="Meus Rituais" component={MyRituals} />
+            <Drawer.Screen name="Álbum do dia" component={MyBottomTab} 
+            options={{ 
+                headerShown: false,
+                drawerIcon: ({ color, size }) => (
+                    <Ionicons name="disc" color={'#fff'} size={24} />
+                )
+            }} />            
         </Drawer.Navigator>
     );
 };
 
+const styles = StyleSheet.create({
+    customCenterButtom: {
+        top: -20,
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: 70,
+        height: 70,
+        borderRadius: 35,
+        backgroundColor: '#181818',
+        borderWidth: 2,
+        borderColor: '#333333',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.5,
+        shadowRadius: 3,
+        elevation: 5,
+    },
+    customCenterButtomActive: {
+        backgroundColor: '#1a1a1a',
+        borderColor: '#df1313',
+        shadowColor: '#FF33333',
+        shadowOffset: { width: 0, height: 0 },
+        shadowOpacity: 0.8,
+        shadowRadius: 6,
+        elevation: 10,
+    },    
+});
 
 /**
  * DRAWER NAVIGATION (Navegação do tipo Gaveta)

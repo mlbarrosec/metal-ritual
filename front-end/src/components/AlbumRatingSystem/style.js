@@ -80,10 +80,18 @@ export const ModalOverlay = styled.TouchableOpacity`
 `;
 
 export const ModalContainer = styled.View`
-    height: 67%;
+    height: 55%;
     align-items: center;
     background-color: #242424;
     padding: 16px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
+`;
+
+export const ModalBar = styled.View`
+    width: 30px;
+    height: 5px;
+    background-color: #3a3a3a;
+    border-radius: 4px;
+    margin-bottom: 8px;
 `;

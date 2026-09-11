@@ -9,7 +9,7 @@ import PagesTitle from '../../components/PagesTitle';
 
 import { UserContext } from '../../contexts/userContext';
 
-import { ScrollView } from 'react-native';
+import { ScrollView, ImageBackground } from 'react-native';
 
 export default function Home() {
 
@@ -26,6 +26,7 @@ export default function Home() {
 
   return (
     <HomeContainer>
+      
         <PageHeader title="Metal Ritual" /> 
 
         <HomePageContent>
@@ -48,7 +49,12 @@ export default function Home() {
             {albumOfTheDay && userFavGenres.length > 0 ? (
               <>
                 <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
-                <AlbumRatingSystem />              
+
+                {albumOfTheDay?.youtube_music_url && (
+                  <ListenLinkBox platform="Youtube" link={albumOfTheDay.youtube_music_url} />
+                )}
+
+                <AlbumRatingSystem /> 
               </>
             ): <></>}
 

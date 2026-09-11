@@ -20,6 +20,12 @@ export const AlbumCardImage = styled.Image`
   border-radius: 8px;
 `;
 
+export const DeletedAlbumImage = styled.Image`
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+`;
+
 export const AlbumCardInfo = styled.View`
     flex: 1;
     flex-direction: column;
@@ -110,3 +116,83 @@ export const ButtonLink = styled.TouchableOpacity`
     align-items: flex-end;
 `;
 
+export const OptionsMenuContainer = styled.View`    
+    justify-content: flex-start;
+    align-items: flex-end;
+    margin-left: 16px;
+    height: 100%;
+    width: 30px;
+`;
+
+export const OptionsMenuButton = styled.TouchableOpacity`
+    width: 30px;
+    height: 30px;
+`;
+
+export const ModalBar = styled.View`
+    width: 30px;
+    height: 5px;
+    background-color: #3a3a3a;
+    border-radius: 4px;
+    margin-bottom: 4px;
+`;
+
+export const ModalOverlay = styled.TouchableOpacity`
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.6); 
+    justify-content: flex-end;
+`;
+
+export const ModalContainer = styled.View`
+    height: 55%;
+    align-items: center;
+    background-color: #242424;
+    padding: 16px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+`;
+
+export const OptionsCardContainer = styled.View`
+    width: 100%;
+    flex-direction: column;
+    flex: 1;
+    align-items: center;
+`;
+
+export const OptionsModalTitle = styled.Text`
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 16px;
+`;
+
+export const OptionButtom = styled.TouchableOpacity`
+    width: 100%;
+    padding: 12px;
+    background-color: #3a3a3a;
+    border-radius: 8px;
+    margin-bottom: 8px;    
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+`;
+
+export const OptionText = styled.Text`
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+`;
+
+export const DeletedAlbumName = styled.Text`
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+`;
+
+export const DeletedAlbumArtist = styled.Text`
+    color: #ffffff;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 4px;
+`;
