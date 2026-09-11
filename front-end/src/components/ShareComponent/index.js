@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { AlbumCoverImage, AlbumInfoText, AlbumTitleText, ShareContainer, ShareLogo, AppName } from './style';
+import { AlbumCoverImage, AlbumInfoText, AlbumTitleText, ShareContainer, AppName } from './style';
 import ViewShot from 'react-native-view-shot';
 
 import SkullsRating from '../SkullsRating';

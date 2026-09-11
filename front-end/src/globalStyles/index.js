@@ -56,22 +56,45 @@ export const Input = styled.TextInput`
 
 // drawer Navigation styles
 
-export const DrawerContainer = styled.View`
-    flex: 1;
+export const DrawerContainer = styled.View`    
     justify-content: center;
     align-items: center;
-    padding-top: 30px;
 `;
 
-export const DrawerImage = styled.Image`
-    justify-content: center;
-    align-items: center;
+export const DrawerMinLogo = styled.Image`
+    width: 45px;
+    height: 45px;
+    resize-mode: contain;
+    margin-top: 8px;
     margin-bottom: 8px;
+`;
+
+export const DrawerImageTitle = styled.Image`    
+    width: 250px;
+    height: 80px;
+    resize-mode: contain;
+    margin-bottom: 0px;
 `;
 
 export const DrawerSubtitle = styled.Text`
     color: #fff;
     font-size: 16px;
     margin-bottom: 20px;
+    text-align: center;
+`;
+
+export const LogoutButton = styled.TouchableOpacity`
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    background-color: #333333;
+    padding: 10px;
+    border-radius: 8px;
+`;
+
+export const LogoutButtonText = styled.Text`
+    color: #fff;
+    font-size: 16px;
     text-align: center;
 `;

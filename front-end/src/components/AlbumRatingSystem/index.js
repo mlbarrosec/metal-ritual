@@ -9,7 +9,7 @@
  */
 
 import React, { useState, useEffect, useContext, useRef } from 'react';
-import { AlbumRatingSystemContainer, RatingSystemTitle, SkullsRatingContainer, SkullEmpty, SkullButton, AlbumRattingHeaderContainer, RatingNumberText, ShareButton, ShareButtonText, ModalOverlay, ModalContainer } from './style';
+import { AlbumRatingSystemContainer, RatingSystemTitle, SkullsRatingContainer, SkullEmpty, SkullButton, AlbumRattingHeaderContainer, RatingNumberText, ShareButton, ShareButtonText, ModalOverlay, ModalContainer, ModalBar } from './style';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UserContext } from '../../contexts/userContext';
@@ -134,6 +134,7 @@ export default function AlbumRatingSystem() {
                 AlbumRating: newRating,
                 AlbumGenre: capitalizeFirstLetter(albumOfTheDay.genre),
                 AlbumListenLink: albumOfTheDay.spotify_url,
+                AlbumYoutubeLink: albumOfTheDay.youtube_music_url,
                 AlbumInsertDate: new Date(),
             }, { merge: true }); // Isso garante que, se o documento já existir, ele será atualizado em vez de sobrescrito.
 
@@ -189,6 +190,7 @@ export default function AlbumRatingSystem() {
             >
                 <ModalOverlay onPress={() => setIsModalVisible(false)}>
                     <ModalContainer onStartShouldSetResponder={() => true}>
+                        <ModalBar />
                         <ShareComponent
                             ref={cardRef}
                             albumTitle={albumOfTheDay.name}

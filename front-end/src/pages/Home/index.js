@@ -9,7 +9,7 @@ import PagesTitle from '../../components/PagesTitle';
 
 import { UserContext } from '../../contexts/userContext';
 
-import { ScrollView } from 'react-native';
+import { ScrollView, ImageBackground } from 'react-native';
 
 export default function Home() {
 
@@ -26,6 +26,7 @@ export default function Home() {
 
   return (
     <HomeContainer>
+      
         <PageHeader title="Metal Ritual" /> 
 
         <HomePageContent>

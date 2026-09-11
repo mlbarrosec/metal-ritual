@@ -4,6 +4,7 @@ export const MyGenresContainer = styled.View`
   flex: 1;
   background-color: #1A1A1A;
   align-items: center;
+  padding-bottom: 120px;
 `;
 
 export const PageTitle = styled.Text`
