@@ -193,7 +193,7 @@ export default function AlbumCard({ album }) {
 
                         <ImageBackground
                             source={require('../../assets/imgs/modal-background.png')}
-                            style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}
+                            style={{ width: '101%', flex: 1, alignItems: 'center', justifyContent: 'center' }}
                             imageStyle={{ opacity: 0.8 }}
                         >
                             <ModalBar />
@@ -249,7 +249,7 @@ export default function AlbumCard({ album }) {
                     <ModalContainer onStartShouldSetResponder={() => true}>
                         <ImageBackground
                             source={require('../../assets/imgs/modal-background.png')}
-                            style={{ width:'100%', flex: 1, alignItems: 'center', justifyContent: 'center' }}
+                            style={{ width:'101%', flex: 1, alignItems: 'center', justifyContent: 'center' }}
                             imageStyle={{ opacity: 0.8 }}
                         >
                         

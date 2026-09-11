@@ -147,7 +147,7 @@ export const ModalContainer = styled.View`
     height: 55%;
     align-items: center;
     background-color: #242424;
-    padding: 16px;
+    padding-top: 16px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
 `;
@@ -155,6 +155,7 @@ export const ModalContainer = styled.View`
 export const OptionsCardContainer = styled.View`
     width: 100%;
     flex-direction: column;
+    padding: 16px;
     flex: 1;
     align-items: center;
 `;
@@ -164,6 +165,7 @@ export const OptionsModalTitle = styled.Text`
     font-size: 16px;
     font-weight: bold;
     margin-bottom: 16px;
+    margin-top: 16px;
 `;
 
 export const OptionButtom = styled.TouchableOpacity`

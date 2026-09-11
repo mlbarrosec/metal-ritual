@@ -192,3 +192,8 @@ Melhorias Versão 1.0.1
 
  Melhoria Varsão 1.0.2
  - Correção do problema de salvamento de albuns duplicados
+ - Ajustes na interface do usuário para melhor experiência visual
+ - Bottom Menu personalizado com ícone central destacado
+ - Modais para compartilhamento e links na lista de albums
+ - Exclusão de álbuns da lista
+ - Adicão de youtube music
