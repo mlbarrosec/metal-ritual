@@ -66,32 +66,31 @@ function MyBottomTab () {
             screenOptions={{
                 headerShown: false,
                 tabBarActiveTintColor: '#e60909',
-                tabBarInactiveTintColor: '#888888',
+                tabBarInactiveTintColor: '#ffffff',
                 tabBarShowLabel: true,
                 tabBarStyle: {
                     position: 'absolute',
-                    backgroundColor: '#181818',
-                    borderTopWidth: 0,
+                    backgroundColor: '#0a0a0a', // Mais escuro para dar contraste com a tela
                     bottom: 16,
                     marginLeft: 16,
                     marginRight: 16,
-                    elevation: 0,
                     borderRadius: 30,
                     height: 70,
-                    paddingTop: 6,         
+                    paddingBottom: 10,
+                    paddingTop: 8,     
                     borderWidth: 2,
-                    borderColor: '#333333',   
-                    shadowColor: '#000',
-                    shadowOffset: { width: 8, height: 2 },
-                    shadowOpacity: 0.3,
-                    shadowRadius: 8,
-                    elevation: 1,
+                    borderColor: '#e60909', // Borda vermelha fina
+                    
+                    shadowColor: '#e60909', 
+                    shadowOffset: { width: 0, height: 0 }, // Sombra espalhada para todos os lados
+                    shadowOpacity: 0.6, // Suave para não ficar brega
+                    shadowRadius: 2,
+                    elevation: 3, // Para Android
                 },
                 tabBarLabelStyle: {
                     fontSize: 12,
-                    fontFamily: 'Georgia',
                     fontWeight: 'bold',
-                    marginTop: 5,
+                    marginTop: 2,
                 },
             }}
         >
@@ -109,11 +108,15 @@ function MyBottomTab () {
                 name="Rituais" 
                 component={MyRituals} 
                 options={{
+                    tabBarLabelStyle: {
+                        fontSize: 12,
+                        fontWeight: 'bold',
+                    },
                     tabBarIcon: ({ focused }) => (
                         <View style= {[styles.customCenterButtom, focused && styles.customCenterButtomActive]}>
                             
                             <Image 
-                                source={focused ? require('../assets/imgs/metal_ritual_logo_red.png') : require('../assets/imgs/metal_ritual_logo.png')}
+                                source={require('../assets/imgs/metal_ritual_logo.png')}
                                 style={{ width: 45, height: 45 }}
                                 resizeMode="contain"
                             />
@@ -188,12 +191,12 @@ const styles = StyleSheet.create({
         borderRadius: 35,
         backgroundColor: '#181818',
         borderWidth: 2,
-        borderColor: '#333333',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.5,
-        shadowRadius: 3,
-        elevation: 5,
+        borderColor: '#ffffff', // Borda combinando com o tema
+        shadowColor: '#e60909', // Glow no botão central também
+        shadowOffset: { width: 0, height: 0 },
+        shadowOpacity: 0.6,
+        shadowRadius: 10,
+        elevation: 8,
     },
     customCenterButtomActive: {
         backgroundColor: '#1a1a1a',

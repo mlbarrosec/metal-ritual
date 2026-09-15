@@ -183,6 +183,12 @@ react-native-safe-area-context
     ├── routes/
     └── config/
 
+- Comandos para fazer novo Build para PRD
+
+   - Atualizar versões no app.json
+
+  - eas build --platform android --profile production
+
 Melhorias Versão 1.0.1
  - Melhorias no cadastro, validação de senha
  - melhoria de retry em falhas da api do spotify

@@ -12,6 +12,7 @@ export const AlbumCardContainer = styled.View`
   align-items: center;
   justify-content: space-between;
   min-height: 120px;
+  padding: 0 8px;
 `;
 
 export const AlbumCardImage = styled.Image`
@@ -144,7 +145,7 @@ export const ModalOverlay = styled.TouchableOpacity`
 `;
 
 export const ModalContainer = styled.View`
-    height: 55%;
+    height: 62%;
     align-items: center;
     background-color: #242424;
     padding-top: 16px;
