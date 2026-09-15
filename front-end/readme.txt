@@ -183,6 +183,12 @@ react-native-safe-area-context
     ├── routes/
     └── config/
 
+- Comandos para fazer novo Build para PRD
+
+   - Atualizar versões no app.json
+
+  - eas build --platform android --profile production
+
 Melhorias Versão 1.0.1
  - Melhorias no cadastro, validação de senha
  - melhoria de retry em falhas da api do spotify
@@ -192,3 +198,8 @@ Melhorias Versão 1.0.1
 
  Melhoria Varsão 1.0.2
  - Correção do problema de salvamento de albuns duplicados
+ - Ajustes na interface do usuário para melhor experiência visual
+ - Bottom Menu personalizado com ícone central destacado
+ - Modais para compartilhamento e links na lista de albums
+ - Exclusão de álbuns da lista
+ - Adicão de youtube music
