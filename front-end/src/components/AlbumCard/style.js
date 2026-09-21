@@ -5,14 +5,13 @@ export const AlbumCardContainer = styled.View`
   flex-direction: row;
   background-color: #242424;
   border: 1px solid  #3A3A3A;
-  width: 100%;
-  padding: 8px;
+  width: 100%;  
   margin-bottom: 4px;
   border-radius: 8px;
   align-items: center;
   justify-content: space-between;
-  min-height: 120px;
-  padding: 0 8px;
+  min-height: 125px;
+  padding: 8px;
 `;
 
 export const AlbumCardImage = styled.Image`
@@ -35,11 +34,15 @@ export const AlbumCardInfo = styled.View`
     align-items: flex-start;
 `;
 
-export const AlbumCardName = styled.Text`
+export const AlbumCardName = styled.Text.attrs({
+  numberOfLines: 2,
+  ellipsizeMode: 'tail',
+})`
     color: #FFFFFF;
     font-size: 14px;
     font-weight: bold;
-    font-family: 'Roboto';
+    
+    /* NÃO coloque nada de webkit, display ou overflow aqui dentro */
 `;
 
 export const ArtistName = styled.Text`
@@ -145,7 +148,7 @@ export const ModalOverlay = styled.TouchableOpacity`
 `;
 
 export const ModalContainer = styled.View`
-    height: 62%;
+    height: 60%;
     align-items: center;
     background-color: #242424;
     padding-top: 16px;

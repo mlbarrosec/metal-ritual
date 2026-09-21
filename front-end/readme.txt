@@ -155,6 +155,20 @@ Para Compartilhamento expo Sharing
 
 _______________________________________________________________________
 
+Login Com google:
+- react-native-google-signin
+  - Permite login com conta Google no React Native
+  - npx expo install @react-native-google-signin/google-signin
+
+  npx expo install @react-native-google-signin/google-signin
+
+ rodar no modo dev
+ npx expo start --dev-client
+
+ Comando para pegar as chaves SH1, Na pasta Android:
+
+  .\gradlew signingReport
+
 react-native-safe-area-context
   - Garante que a aplicação fique dentro da area segura no celular
 
@@ -203,3 +217,12 @@ Melhorias Versão 1.0.1
  - Modais para compartilhamento e links na lista de albums
  - Exclusão de álbuns da lista
  - Adicão de youtube music
+
+ Melhoria Versão 1.0.3
+ - Ajustes e melhorias no menu inferior
+
+Melhorias Versão 1.0.4
+- Login com Google
+- Adição da foto do usuário no menu lateral
+- Exclusão de conta pelo menu lateral
+- Adição de novos gêneros musicais no cadastro

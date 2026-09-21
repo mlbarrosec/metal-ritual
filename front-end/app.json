@@ -2,7 +2,7 @@
   "expo": {
     "name": "Metal Ritual",
     "slug": "metal-ritual",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -10,8 +10,8 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.metalritual.myapp", 
-      "versionCode": 3,
+      "package": "com.metalritual.myapp",      
+      "versionCode": 4,
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
@@ -28,7 +28,8 @@
     },
     "owner": "mlbarrosec",
     "plugins": [
-      "expo-sharing"
+      "expo-sharing",
+      "@react-native-google-signin/google-signin"
     ]
   }
 }

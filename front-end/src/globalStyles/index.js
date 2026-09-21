@@ -71,7 +71,7 @@ export const DrawerMinLogo = styled.Image`
 
 export const DrawerImageTitle = styled.Image`    
     width: 250px;
-    height: 80px;
+    height: 40px;
     resize-mode: contain;
     margin-bottom: 0px;
 `;
@@ -91,10 +91,29 @@ export const LogoutButton = styled.TouchableOpacity`
     background-color: #333333;
     padding: 10px;
     border-radius: 8px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
 `;
 
 export const LogoutButtonText = styled.Text`
     color: #fff;
     font-size: 16px;
     text-align: center;
+`;
+
+export const DrawerUserPhotoContainer = styled.View`
+    justify-content: center;
+    align-items: center;
+    margin: 8px 0;
+    background-color: #ffffff;
+    border-radius: 40px;
+    width: 60px;
+    height: 60px;
+`;
+
+export const DrawerUserPhoto = styled.Image`
+    width: 50px;
+    height: 50px;
+    border-radius: 40px;
 `;

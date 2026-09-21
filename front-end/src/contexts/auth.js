@@ -2,20 +2,28 @@ import React, { createContext, useState, useEffect } from "react";
 import { useNavigation } from "@react-navigation/native";
 
 import { db, auth } from "../firebase/firebaseConnection";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc, getDoc } from "firebase/firestore";
+
+import { GoogleSignin } from "@react-native-google-signin/google-signin";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithCredential, deleteUser, reauthenticateWithCredential } from "firebase/auth";
+
+import { doc, setDoc, getDoc, deleteDoc } from "firebase/firestore";
 import { onAuthStateChanged } from "firebase/auth";
 
 export const AuthContext = createContext();
+
+GoogleSignin.configure({
+    webClientId: '838280511734-8r1k0p58fei1dmuesvj5rh38mdc9nar6.apps.googleusercontent.com', // Substitua pelo seu Web Client ID do Google
+});
 
 function AuthProvider({ children }) {
 
     // Aqui você pode adicionar o estado do usuário e funções de autenticação, como login e logout, se necessário.
     const [user, setUser] = useState(null);
     const [loadingAuth, setLoadingAuth] = useState(false);
+    const [loadingGoogleAuth, setLoadingGoogleAuth] = useState(false);
     const [userProfile, setUserProfile] = useState(null);
-    const [ loginFailed, setLoginFailed ] = useState(false);
-    const [ errorRegisterStatus, setErrorRegisterStatus ] = useState(null);
+    const [loginFailed, setLoginFailed] = useState(false);
+    const [errorRegisterStatus, setErrorRegisterStatus] = useState(null);
 
     const navigation = useNavigation();
 
@@ -46,6 +54,7 @@ function AuthProvider({ children }) {
                 createdAt: new Date(),
                 genres: [],
                 isUnderGround: false,
+                userPhoto: null
             });
             setLoadingAuth(false);
             // Atualiza o estado do usuário com os dados recém-criados, logado
@@ -60,6 +69,131 @@ function AuthProvider({ children }) {
             setErrorRegisterStatus(errorCode);
             errorTratament(errorCode);
         });
+
+    }
+
+    // Faz login com o Google usando o Google Sign-In e autentica no Firebase Auth
+    async function loginWithGoogle() {
+        try {
+            await GoogleSignin.hasPlayServices();
+
+            const userInfo = await GoogleSignin.signIn();
+            const idtoken = userInfo.data.idToken;
+
+            // Verifica se o token de ID do Google foi obtido corretamente
+            if(!idtoken) {
+               console.error('Token Id não encontrado');
+               setLoadingGoogleAuth(false);
+               return;
+            }
+
+            // Autentica o usuário no Firebase Auth com o token do Google
+            const googleCredential = GoogleAuthProvider.credential(idtoken);
+            const userCredential = await signInWithCredential(auth, googleCredential);
+            const loggedUser = userCredential.user;
+
+            // Criação e adição de dados do usuário no banco firestore
+            // Verifica se o documento do usuário já existe no Firestore
+            const userDocRef = doc(db, "users-profile", loggedUser.uid);
+            const userDoc = await getDoc(userDocRef);
+
+            // Se o documento do usuário não existir, cria um novo com os dados do Google.
+            if (!userDoc.exists()) {
+                await setDoc(userDocRef, {
+                    uid: loggedUser.uid,
+                    email: loggedUser.email,
+                    name: loggedUser.displayName || 'Usuário',
+                    createdAt: new Date(),
+                    genres: [],
+                    isUnderGround: false,
+                    userPhoto: loggedUser.photoURL || null
+                });
+            } else {
+                // Se o documento do usuário já existir, atualiza a foto do usuário apenas se houver uma nova foto do Google.
+                if(loggedUser.photoURL !== null ) {
+                    await setDoc(userDocRef, {                    
+                        userPhoto: loggedUser.photoURL
+                    }, { merge: true });
+                }
+            }
+
+            // Atualiza o estado do usuário com os dados do Firestore
+            setUser({ uid: loggedUser.uid, email: loggedUser.email });
+            await getDataUserProfile(loggedUser.uid);
+            setLoadingGoogleAuth(false);
+
+        } catch (error) {
+            console.error('Erro ao fazer login com Google:', error);
+        }
+    }   
+
+    async function removeAccount() {
+        setLoadingAuth(true);
+
+        // Obtém o usuário atual do Firebase Auth
+        const currentUser = auth.currentUser;
+        
+        // Verifica se há um usuário autenticado antes de tentar remover a conta
+        if(!currentUser) {
+            console.error('Nenhum usuário autenticado encontrado');
+            setLoadingAuth(false);
+            return;
+        }
+
+        const userUid = currentUser.uid;
+        const userCollections = ["users-profile", "user-albums"]
+
+        // Remove os documentos do usuário em cada coleção especificada
+        for (const collection of userCollections) {
+            const userDocRef = doc(db, collection, userUid);            
+            await deleteDoc(userDocRef);
+        }
+
+        // Remove o usuário do Firebase Auth após deletar seus documentos no Firestore.
+        const deleteAuthUser = async (userDelete) => {
+            try {
+                // Tenta deletar o usuário do Firebase Auth.
+                await deleteUser(userDelete);
+            } catch (authError) {
+                if(authError.code === 'auth/requires-recent-login') {
+                    console.error('Sessão antiga detectada. tentando re-autenticar....');
+
+                    // Verifica se o usuário é um usuário do Google para tentar re-autenticação.
+                    const isGooogleUser = userDelete.providerData.some(provider => provider.providerId === 'google.com');
+
+                    if(isGooogleUser) {
+                        // Lógica para re-autenticar o usuário do Google
+                        await GoogleSignin.hasPlayServices();
+                        const userInfo = await GoogleSignin.signIn();
+                        const idToken = userInfo.data.idToken;
+                        const credential = GoogleAuthProvider.credential(idToken);
+                        await reauthenticateWithCredential(userDelete, credential);
+                        // Tenta deletar o usuário novamente após a re-autenticação.
+                        await deleteUser(userDelete);
+                        console.log('Usuário re-autenticado e deletado com sucesso.');
+                    } else {
+                        // mostrar aviso na tela
+                        throw new Error('Por segurança, saia da sua conta, faça login novamente e tente excluir a conta.');
+                    }
+                } else {
+                    // mostrar na tela um aviso de erro ao deletar o usuário do Firebase Auth.
+                    console.error('Erro ao deletar usuário do Firebase Auth:', authError);
+                }
+            }
+        };
+
+        // Chama a função para deletar o usuário do Firebase Auth após remover seus documentos no Firestore.
+        await deleteAuthUser(currentUser);
+
+        // Tenta deslogar o usuário do Google após deletar a conta.
+        try {
+            await GoogleSignin.signOut();
+        } catch(error) {}
+
+        setUser(null);
+        setUserProfile(null);
+        setLoginFailed(false);
+        setLoadingAuth(false);
 
     }
 
@@ -88,8 +222,6 @@ function AuthProvider({ children }) {
             const userDoc = await getDoc(userDocRef);
             if (userDoc.exists()) {
                 setUserProfile(userDoc.data());
-            } else {
-                console.log('No such document!');
             }
         } catch (error) {
             console.error('Erro ao buscar perfil do usuário:', error);
@@ -124,7 +256,7 @@ function AuthProvider({ children }) {
     
     return (
         // !! converte o valor de user em booleano, ou seja, se user for null, !!user será false, caso contrário será true.
-        <AuthContext.Provider value={{isAuthenticated: !!user, user, loadingAuth, signUp, signIn, signOut, setLoadingAuth, userProfile, loginFailed , setLoginFailed, errorRegisterStatus, setErrorRegisterStatus}}>
+        <AuthContext.Provider value={{isAuthenticated: !!user, user, loadingAuth, signUp, signIn, signOut, setLoadingAuth, userProfile, loginFailed , setLoginFailed, errorRegisterStatus, setErrorRegisterStatus, loginWithGoogle, loadingGoogleAuth, setLoadingGoogleAuth, removeAccount}}>
             {children}
         </AuthContext.Provider>
     );

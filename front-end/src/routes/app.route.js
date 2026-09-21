@@ -11,9 +11,9 @@ import MyRituals from '../pages/MyRituals';
 
 import { AuthContext } from '../contexts/auth';
 
-import { DrawerContainer, DrawerMinLogo, DrawerSubtitle, DrawerImageTitle, LogoutButton, LogoutButtonText } from '../globalStyles';
+import { DrawerContainer, DrawerSubtitle, DrawerImageTitle, LogoutButton, LogoutButtonText, DrawerUserPhotoContainer, DrawerUserPhoto } from '../globalStyles';
 import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
-import { StyleSheet, View, Image, ImageBackground } from 'react-native';
+import { StyleSheet, View, Image, ImageBackground, ActivityIndicator } from 'react-native';
 
 
 const Drawer = createDrawerNavigator();
@@ -25,7 +25,7 @@ const Drawer = createDrawerNavigator();
  */
 
 function CustomDrawerContent(props) {
-    const { userProfile, signOut } = useContext(AuthContext);
+    const { userProfile, signOut, removeAccount, loadingAuth } = useContext(AuthContext);
     return (
         // DrawerContentScrollView: container com scroll que mantém o comportamento nativo do drawer
         <View style={{ flex: 1, flexDirection: 'column' }}>
@@ -38,7 +38,13 @@ function CustomDrawerContent(props) {
                 
                     <DrawerContainer>
                         <DrawerImageTitle source={require('../assets/imgs/metal_ritual_title.png')} />
+                        {userProfile?.userPhoto && 
+                            <DrawerUserPhotoContainer>
+                                <DrawerUserPhoto source={{ uri: userProfile.userPhoto }} />
+                            </DrawerUserPhotoContainer>
+                        }
                     </DrawerContainer>
+
                     <DrawerSubtitle>Bem-vindo, {userProfile?.name}</DrawerSubtitle>
 
                     {/* DrawerItemList renderiza automaticamente todas as Drawer.Screen cadastradas no Navigator.
@@ -53,6 +59,18 @@ function CustomDrawerContent(props) {
             <LogoutButton onPress={ () => signOut() }>
                     <MaterialIcons name="logout" color={'#fff'} size={24} />
                     <LogoutButtonText>Sair</LogoutButtonText>
+            </LogoutButton>
+
+            <LogoutButton onPress={removeAccount}>
+                {loadingAuth ? (
+                    <ActivityIndicator size="small" color="#fff" style={{ marginRight: 8 }} />
+                ) : (
+                    <>
+                        <MaterialIcons name="delete" color={'#fff'} size={24} />
+                        <LogoutButtonText>Remover Conta</LogoutButtonText>
+                    </>
+                )}
+                
             </LogoutButton>
 
         </View>

@@ -44,7 +44,7 @@ export const TagButton = styled.TouchableOpacity`
 `;
 
 export const TagButtonText = styled.Text`
-    font-size: 14px;
+    font-size: 13px;
     color: ${props => props.isSelected ? '#ffffff' : '#F75F5B'};
     font-weight: bold;
 `;

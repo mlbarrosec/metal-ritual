@@ -5,6 +5,13 @@ export const AlbumContainer = styled.View`
   align-items: center;
 `;
 
+export const NoAlbumContainer = styled.View`
+   width: 250px;
+  height: 250px;
+  justify-content: center;
+  align-items: center;
+`;
+
 export const AlbumImage = styled.Image`
   width: 200px;
   height: 200px;

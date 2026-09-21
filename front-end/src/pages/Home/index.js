@@ -13,7 +13,7 @@ import { ScrollView, ImageBackground } from 'react-native';
 
 export default function Home() {
 
-  const { albumOfTheDay, userFavGenres } = useContext(UserContext);
+  const { albumOfTheDay, userFavGenres, isAlbumOfTheDayLoading } = useContext(UserContext);
 
   function normalizeGenreName(genre) {
     var normalizedGenre = genre.replace(/-/g, ' '); 
@@ -60,7 +60,7 @@ export default function Home() {
 
             {/* {userFavGenres.length > 0 && <MyGenresListTags />} */}
 
-            {!albumOfTheDay &&
+            {userFavGenres.length > 0 && !albumOfTheDay && !isAlbumOfTheDayLoading &&
               <MessageContainer>
                 <HomePageMessage>Desacelere! 
                 </HomePageMessage> 

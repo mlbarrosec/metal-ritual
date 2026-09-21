@@ -26,6 +26,18 @@ export default function PickFavGenre() {
             "name": "Thrash Metal"
         },
         {
+            "id": "hard-core",
+            "name": "Hardcore"
+        },
+        {
+            "id": "punk-rock",
+            "name": "Punk Rock"
+        },
+        {
+            "id":"grind-core",
+            "name": "Grind Core"
+        },
+        {
             "id": "metalcore",
             "name": "Metalcore"
         },
