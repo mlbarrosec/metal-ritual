@@ -1,5 +1,5 @@
 import React, { createContext, useState, useEffect } from "react";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, Alert } from "@react-navigation/native";
 
 import { db, auth } from "../firebase/firebaseConnection";
 
@@ -78,13 +78,14 @@ function AuthProvider({ children }) {
             await GoogleSignin.hasPlayServices();
 
             const userInfo = await GoogleSignin.signIn();
-            const idtoken = userInfo.data.idToken;
 
             // Verifica se o token de ID do Google foi obtido corretamente
-            if(!idtoken) {
-               console.error('Token Id não encontrado');
-               setLoadingGoogleAuth(false);
-               return;
+            const idtoken = userInfo?.data?.idToken || userInfo?.idToken;
+
+            if (!idtoken) {
+                Alert.alert('Erro', 'O Google não retornou o Token de identificação.');
+                setLoadingAuth(false);
+                return;
             }
 
             // Autentica o usuário no Firebase Auth com o token do Google
@@ -170,14 +171,17 @@ function AuthProvider({ children }) {
                         await reauthenticateWithCredential(userDelete, credential);
                         // Tenta deletar o usuário novamente após a re-autenticação.
                         await deleteUser(userDelete);
-                        console.log('Usuário re-autenticado e deletado com sucesso.');
+                        setLoadingAuth(false);
                     } else {
                         // mostrar aviso na tela
-                        throw new Error('Por segurança, saia da sua conta, faça login novamente e tente excluir a conta.');
+                        setLoadingAuth(false);
+                        Alert.alert('Erro', 'Por segurança, saia da sua conta, faça login novamente e tente excluir a conta.');
                     }
                 } else {
                     // mostrar na tela um aviso de erro ao deletar o usuário do Firebase Auth.
                     console.error('Erro ao deletar usuário do Firebase Auth:', authError);
+                    setLoadingAuth(false);
+                    
                 }
             }
         };
