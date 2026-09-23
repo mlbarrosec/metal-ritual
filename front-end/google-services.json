@@ -22,19 +22,19 @@
           }
         },
         {
+          "client_id": "838280511734-dmevo98v4maemurccu3glft9c2ae533u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.metalritual.myapp",
+            "certificate_hash": "55092d82e321999911611d75bb0169996239d712"
+          }
+        },
+        {
           "client_id": "838280511734-g4hfm836u4snp5g5q37assifg8638a2m.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.metalritual.myapp",
             "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
-        {
-          "client_id": "838280511734-qhtns15dqdab1risp2cugk4rvsar90de.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.metalritual.myapp",
-            "certificate_hash": "8417c994185f71b0a0f7b7d482572b8f55219afa"
           }
         },
         {
