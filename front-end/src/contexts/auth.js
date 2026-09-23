@@ -1,5 +1,7 @@
 import React, { createContext, useState, useEffect } from "react";
-import { useNavigation, Alert } from "@react-navigation/native";
+import { useNavigation} from "@react-navigation/native";
+
+import { Alert } from "react-native";
 
 import { db, auth } from "../firebase/firebaseConnection";
 
@@ -124,7 +126,18 @@ function AuthProvider({ children }) {
             setLoadingGoogleAuth(false);
 
         } catch (error) {
+            setLoadingAuth(false);
+            setLoadingGoogleAuth(false);
             console.error('Erro ao fazer login com Google:', error);
+            
+            // ====================================================================
+            // ALERTA 2: QUALQUER ERRO DO GOOGLE OU DO FIREBASE
+            // ====================================================================
+            Alert.alert(
+                'Erro no Login Google', 
+                `Código: ${error.code}\nMensagem: ${error.message}`
+            );
+
         }
     }   
 
