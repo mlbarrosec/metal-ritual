@@ -3,13 +3,13 @@ import { HomeContainer, HomePageContent, AlbumOfTheDay, GenreName, MessageContai
 import PageHeader from '../../components/PageHeader';
 import AlbumOfTheDayComponent from '../../components/AlbumOfTheDay';
 import ListenLinkBox from '../../components/ListenLinkBox';
-import MyGenresListTags from '../../components/MyGenresListTags';
 import AlbumRatingSystem from '../../components/AlbumRatingSystem';
 import PagesTitle from '../../components/PagesTitle';
 
 import { UserContext } from '../../contexts/userContext';
 
-import { ScrollView, ImageBackground } from 'react-native';
+import { ScrollView } from 'react-native';
+import { ImageBackground } from 'expo-image';
 
 export default function Home() {
 
@@ -25,59 +25,61 @@ export default function Home() {
   }
 
   return (
-    <HomeContainer>
-      
-        <PageHeader title="Metal Ritual" /> 
+    <ImageBackground 
+          source={require('../../assets/imgs/bg-texture.png')}
+          contentFit="cover"
+          style={{ flex: 1, width: '100%' }}
+        >
+      <HomeContainer>          
+          <PageHeader title="Metal Ritual" /> 
 
-        <HomePageContent>
+          <HomePageContent>          
+              <ScrollView>
+              
+                <AlbumOfTheDay>
+                  <PagesTitle title="Ritual do Dia" />
 
-          <ScrollView>
-          
-            <AlbumOfTheDay>
-              <PagesTitle title="Ritual do Dia" />
+                  { albumOfTheDay && 
+                    <GenreName>
+                      {normalizeGenreName(albumOfTheDay.genre)}
+                    </GenreName> 
+                  }
 
-              { albumOfTheDay && 
-                <GenreName>
-                  {normalizeGenreName(albumOfTheDay.genre)}
-                </GenreName> 
-              }
+                  <AlbumOfTheDayComponent />
 
-              <AlbumOfTheDayComponent />
+                </AlbumOfTheDay>
 
-            </AlbumOfTheDay>
+                {albumOfTheDay && userFavGenres.length > 0 ? (
+                  <>
+                    <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
 
-            {albumOfTheDay && userFavGenres.length > 0 ? (
-              <>
-                <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
+                    {albumOfTheDay?.youtube_music_url && (
+                      <ListenLinkBox platform="Youtube" link={albumOfTheDay.youtube_music_url} />
+                    )}
 
-                {albumOfTheDay?.youtube_music_url && (
-                  <ListenLinkBox platform="Youtube" link={albumOfTheDay.youtube_music_url} />
-                )}
+                    <AlbumRatingSystem /> 
+                  </>
+                ): <></>}
 
-                <AlbumRatingSystem /> 
-              </>
-            ): <></>}
+                {/* {userFavGenres.length > 0 && <MyGenresListTags />} */}
 
-            {/* {userFavGenres.length > 0 && <MyGenresListTags />} */}
-
-            {userFavGenres.length > 0 && !albumOfTheDay && !isAlbumOfTheDayLoading &&
-              <MessageContainer>
-                <HomePageMessage>Desacelere! 
-                </HomePageMessage> 
-                <HomePageMessage>
-                    Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim
-                </HomePageMessage>
-                <HomePageMessage>
-                  Como nos velhos tempos.
-                </HomePageMessage>
-              </MessageContainer>
-            }
-          
-          </ScrollView>
-
-        </HomePageContent>
-      
-    </HomeContainer>
+                {userFavGenres.length > 0 && !albumOfTheDay && !isAlbumOfTheDayLoading &&
+                  <MessageContainer>
+                    <HomePageMessage>Desacelere! 
+                    </HomePageMessage> 
+                    <HomePageMessage>
+                        Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim
+                    </HomePageMessage>
+                    <HomePageMessage>
+                      Como nos velhos tempos.
+                    </HomePageMessage>
+                  </MessageContainer>
+                }
+              
+              </ScrollView>
+          </HomePageContent>        
+      </HomeContainer>
+    </ImageBackground>
   );
 }
 

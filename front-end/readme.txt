@@ -171,6 +171,13 @@ Login Com google:
 
 react-native-safe-area-context
   - Garante que a aplicação fique dentro da area segura no celular
+  
+_____________________________________________________________________
+Splash Screen
+
+expo-splash-screen
+  - Permite personalizar a tela de splash do aplicativo
+  - npx expo install expo-splash-screen
 
  Estrutura do projeto:
 
@@ -226,3 +233,9 @@ Melhorias Versão 1.0.4
 - Adição da foto do usuário no menu lateral
 - Exclusão de conta pelo menu lateral
 - Adição de novos gêneros musicais no cadastro
+
+Melhorias Versão 1.0.8
+ - Login com Google funcional
+
+Melhorias Versão 1.0.9
+ - Ajustes no splash screen

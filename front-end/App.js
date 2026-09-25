@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
@@ -8,16 +8,35 @@ import AuthProvider from './src/contexts/auth';
 import UserProvider from './src/contexts/userContext';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
+import * as SplashScreen from 'expo-splash-screen';
+
+SplashScreen.preventAutoHideAsync();
+
 export default function App() {
+
+  useEffect(() => {
+
+    async function hideSplash() {
+      try {
+
+      } catch (error) {
+        console.log(error);
+      } finally {
+        await SplashScreen.hideAsync();
+      }
+    }
+
+    hideSplash();
+  }, []);
+
+
   return (
     <NavigationContainer>      
       <AuthProvider>
         <UserProvider>
           <SafeAreaProvider>
-            <StatusBar backgroundColor="#1a1a1a" barStyle="dark-content"></StatusBar>
-            <SafeAreaView style={{ flex: 1 }}>              
-              <Routes />
-            </SafeAreaView>
+            <StatusBar backgroundColor="#1a1a1a" barStyle="light-content"></StatusBar>                        
+              <Routes />            
           </SafeAreaProvider>
         </UserProvider>
       </AuthProvider>
