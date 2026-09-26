@@ -18,12 +18,12 @@ export const TitleLine = styled.View`
     flex: 1;
     height: 1px;
     width: 50px;
-    background-color: #bebebe;
+    background-color: #C62828;
     margin-left: 10px;
     margin-right: 10px;
 `;
 
 export const PageTitle = styled.Text`
-    font-size: 20px;
+    font-size: 16px;
     color: #f6f6f6;
 `;

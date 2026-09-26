@@ -33,7 +33,7 @@ function CustomDrawerContent(props) {
 
                 <DrawerContentScrollView 
                     {...props}
-                    contentContainerStyle={{ paddingTop: 16}}
+                    contentContainerStyle={{ paddingTop: 48}}
                     >
                 
                     <DrawerContainer>
@@ -83,27 +83,21 @@ function MyBottomTab () {
         <Tab.Navigator            
             screenOptions={{
                 headerShown: false,
-                tabBarActiveTintColor: '#e60909',
-                tabBarInactiveTintColor: '#ffffff',
+                tabBarActiveTintColor: '#E53935',
+                tabBarInactiveTintColor: '#64748B',
                 tabBarShowLabel: true,
                 tabBarStyle: {
                     position: 'absolute',
-                    backgroundColor: '#0a0a0a', // Mais escuro para dar contraste com a tela
-                    bottom: 16,
+                    backgroundColor: 'rgba(18, 14, 21, 0.8)', // 80% de opacidade
+                    bottom: 0,
                     marginLeft: 16,
                     marginRight: 16,
-                    borderRadius: 30,
+                    borderRadius: 24,
                     height: 70,
                     paddingBottom: 10,
                     paddingTop: 8,     
-                    borderWidth: 2,
-                    borderColor: '#e60909', // Borda vermelha fina
-                    
-                    shadowColor: '#e60909', 
-                    shadowOffset: { width: 0, height: 0 }, // Sombra espalhada para todos os lados
-                    shadowOpacity: 0.6, // Suave para não ficar brega
-                    shadowRadius: 2,
-                    elevation: 3, // Para Android
+                    borderWidth: 1.5,
+                    borderColor: '#E53935',
                 },
                 tabBarLabelStyle: {
                     fontSize: 12,
@@ -210,7 +204,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#181818',
         borderWidth: 2,
         borderColor: '#ffffff', // Borda combinando com o tema
-        shadowColor: '#e60909', // Glow no botão central também
+        shadowColor: '#E53935', // Glow no botão central também
         shadowOffset: { width: 0, height: 0 },
         shadowOpacity: 0.6,
         shadowRadius: 10,
@@ -218,8 +212,8 @@ const styles = StyleSheet.create({
     },
     customCenterButtomActive: {
         backgroundColor: '#1a1a1a',
-        borderColor: '#df1313',
-        shadowColor: '#FF33333',
+        borderColor: '#E53935',
+        shadowColor: '#E53935',
         shadowOffset: { width: 0, height: 0 },
         shadowOpacity: 0.8,
         shadowRadius: 6,

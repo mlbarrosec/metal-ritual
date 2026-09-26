@@ -34,11 +34,12 @@ export default function Home() {
           <PageHeader title="Metal Ritual" /> 
 
           <HomePageContent>          
-              <ScrollView>
+              <ScrollView
+                contentContainerStyle={{ paddingBottom: 120 }}
+                showsVerticalScrollIndicator={false}
+              >
               
                 <AlbumOfTheDay>
-                  <PagesTitle title="Ritual do Dia" />
-
                   { albumOfTheDay && 
                     <GenreName>
                       {normalizeGenreName(albumOfTheDay.genre)}
@@ -65,14 +66,11 @@ export default function Home() {
 
                 {userFavGenres.length > 0 && !albumOfTheDay && !isAlbumOfTheDayLoading &&
                   <MessageContainer>
-                    <HomePageMessage>Desacelere! 
+                    <HomePageMessage color="#C62828" uppercase={true} fontSize={30}>DESACELERE! 
                     </HomePageMessage> 
-                    <HomePageMessage>
-                        Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim
-                    </HomePageMessage>
-                    <HomePageMessage>
-                      Como nos velhos tempos.
-                    </HomePageMessage>
+                    <HomePageMessage color="#94A3B8" uppercase={false} fontSize={14}>
+                        Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim como nos velhos tempos.
+                    </HomePageMessage>                    
                   </MessageContainer>
                 }
               

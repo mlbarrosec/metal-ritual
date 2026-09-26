@@ -12,7 +12,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 export const HomeContainer = styled.View`
     flex: 1;
     justify-content: flex-start;
-    margin-top: 36px;
+    margin-top: 56px;
+    background-color: #1a1a1a;
 `;
 
 export const HomePageContent = styled.View`
@@ -38,21 +39,21 @@ export const AlbumOfTheDay = styled.View`
     justify-content: center;
     align-items: center;
     margin-top: 8px;
-    margin-bottom: 16px;
 `;
 
 export const MessageContainer = styled.View`
     flex: 1;
     width: 100%;
-    margin-top: 16px;    
+    margin-top: 8px;    
     align-items: center;
     padding: 0 16px;
 `;
 
 export const HomePageMessage = styled.Text`
     margin-bottom: 8px;
-    font-size: 22px;
+    font-size: ${props => props.fontSize || 22}px;
     text-align: center;
-    color: #fff;
+    color: ${props => props.color || '#fff'};
     font-weight: bold;
+    text-transform: ${props => props.uppercase ? 'uppercase' : 'none'};
 `;

@@ -4,17 +4,18 @@ import { AlbumContainer,
     AlbumTitle, 
     AlbumArtist, 
     AlbumReleaseDate, 
-    UnlockAlbumButton, 
+    UnlockAlbumContainer, 
     ButtonIconContainer, 
     ButtonText,
     MessageText,
     ButtonMessage,
     ButtonMessageText,
-    NoAlbumContainer } from './style';
+    NoAlbumContainer,
+    UnlockRitualButton,
+    UnlockRitualButtonText
+} from './style';
 
-import Logo from '../Logo';
-
-import { ActivityIndicator, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, Image } from 'react-native';
 
 import { api, api2 } from '../../services/api';
 import { UserContext } from '../../contexts/userContext';
@@ -24,7 +25,8 @@ import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import ErrorServicesComponent from '../ErrorServicesComponent';
-import { Feather } from '@expo/vector-icons';
+import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import PagesTitle from '../PagesTitle';
 
 export default function AlbumOfTheDay() {    
     const [loading, setLoading] = useState(false);
@@ -175,54 +177,62 @@ export default function AlbumOfTheDay() {
         );
     } else {
         return (
-            <AlbumContainer>            
-                {!userFavGenres || userFavGenres.length === 0 ? (
-                    <>
-                        <MessageText>Adicione seus gêneros de metal favoritos para desbloquear o álbum do dia!</MessageText>
-                        <ButtonMessage>
-                            <ButtonMessageText onPress={() => navigation.navigate('Gêneros')}>Escolher meus gêneros</ButtonMessageText>
-                        </ButtonMessage>
-                    </>
-                ) : (
-                    <>
-                        {albumOfTheDay ? (
-                            <>
-                                <AlbumImage source={{ uri: albumOfTheDay.image }} />
-                                <AlbumTitle>{albumOfTheDay.name ? albumOfTheDay.name : 'Nome não disponível'}</AlbumTitle>
-                                <AlbumArtist>{albumOfTheDay.artist && albumOfTheDay.artist.length > 0 ? albumOfTheDay.artist[0].name : 'Artista não disponível'}</AlbumArtist>
-    
-                                {/* formatar essa data para BR */}
-                                <AlbumReleaseDate>Data de lançamento: {albumOfTheDay.release_date ? albumOfTheDay.release_date : 'Data não disponível'}</AlbumReleaseDate>
-                            </>
-                        ) : (
-                            <UnlockAlbumButton onPress={() => getAlbum()}>
-                                {loading ? (
-                                    <ActivityIndicator size="small" color="#fff" />
-                                ) : (                                
-                                    <ButtonIconContainer>
-                                        <Logo size="medium" />
-                                    </ButtonIconContainer>
-                                )}
-                                {loading ? (
-                                    <ButtonText>Desbloqueando...</ButtonText>
-                                ) : (
-                                    <>
-                                        <Feather name="arrow-up-circle" size={24} color="#fff" style={{ marginTop: 8 }} />
-                                        <ButtonText>Pressione para começar o ritual!</ButtonText>
-                                    </>
-                                )}
-                            </UnlockAlbumButton>
-                        )}
-    
-                        {apiCallError && (
-                            <ErrorServicesComponent errorMessage="Falha ao carregar o álbum do dia!" instructions="Tente novamente mais tarde." />
-                        )}
-                    </>
-                
+            <>
+                <AlbumContainer>     
+                    <PagesTitle title="RITUAL DO DIA" /> 
+
+                    {!userFavGenres || userFavGenres.length === 0 ? (
+                        <>
+                            <MessageText>Adicione seus gêneros de metal favoritos para desbloquear o álbum do dia!</MessageText>
+                            <ButtonMessage>
+                                <ButtonMessageText onPress={() => navigation.navigate('Gêneros')}>Escolher meus gêneros</ButtonMessageText>
+                            </ButtonMessage>
+                        </>
+                    ) : (
+                        <>
+                            {albumOfTheDay ? (
+                                <>
+                                    <AlbumImage source={{ uri: albumOfTheDay.image }} />
+                                    <AlbumTitle>{albumOfTheDay.name ? albumOfTheDay.name : 'Nome não disponível'}</AlbumTitle>
+                                    <AlbumArtist>{albumOfTheDay.artist && albumOfTheDay.artist.length > 0 ? albumOfTheDay.artist[0].name : 'Artista não disponível'}</AlbumArtist>
+        
+                                    {/* formatar essa data para BR */}
+                                    <AlbumReleaseDate>Data de lançamento: {albumOfTheDay.release_date ? albumOfTheDay.release_date : 'Data não disponível'}</AlbumReleaseDate>
+                                </>
+                            ) : (
+                                <>
+                                    <UnlockAlbumContainer>
+                                        {loading ? (
+                                            <ActivityIndicator size="small" color="#fff" />
+                                        ) : (                                
+                                            <ButtonIconContainer>
+                                                <Image source={require('../../assets/imgs/skull-frame.png')} />
+                                            </ButtonIconContainer>
+                                        )}
+                                        {loading && (
+                                            <ButtonText>Desbloqueando...</ButtonText>
+                                        )}
+                                    </UnlockAlbumContainer>
+                                    
+                                </>
+                            )}
+        
+                            {apiCallError && (
+                                <ErrorServicesComponent errorMessage="Falha ao carregar o álbum do dia!" instructions="Tente novamente mais tarde." />
+                            )}
+                        </>
                     
+                        
+                    )}
+                </AlbumContainer>
+
+                {!albumOfTheDay && ( 
+                    <UnlockRitualButton onPress={() => getAlbum()}>
+                        <Feather name="play" size={24} color="#fff" style={{ marginTop: 8 }} />
+                        <UnlockRitualButtonText>REALIZAR RITUAL</UnlockRitualButtonText>
+                    </UnlockRitualButton>
                 )}
-            </AlbumContainer>
-    
+            </>
             
         );
     }
