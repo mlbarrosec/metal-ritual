@@ -4,14 +4,16 @@ import PageHeader from '../../components/PageHeader';
 import AlbumOfTheDayComponent from '../../components/AlbumOfTheDay';
 import ListenLinkBox from '../../components/ListenLinkBox';
 import AlbumRatingSystem from '../../components/AlbumRatingSystem';
-import PagesTitle from '../../components/PagesTitle';
 
 import { UserContext } from '../../contexts/userContext';
 
 import { ScrollView } from 'react-native';
 import { ImageBackground } from 'expo-image';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 export default function Home() {
+  const insets = useSafeAreaInsets();
 
   const { albumOfTheDay, userFavGenres, isAlbumOfTheDayLoading } = useContext(UserContext);
 
@@ -28,14 +30,14 @@ export default function Home() {
     <ImageBackground 
           source={require('../../assets/imgs/bg-texture.png')}
           contentFit="cover"
-          style={{ flex: 1, width: '100%' }}
+          style={{ flex: 1, width: '100%', backgroundColor: '#1a1a1a' }}
         >
       <HomeContainer>          
           <PageHeader title="Metal Ritual" /> 
 
           <HomePageContent>          
               <ScrollView
-                contentContainerStyle={{ paddingBottom: 120 }}
+                contentContainerStyle={{ paddingBottom: insets.bottom + 100 }}
                 showsVerticalScrollIndicator={false}
               >
               

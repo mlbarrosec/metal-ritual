@@ -15,6 +15,8 @@ import { DrawerContainer, DrawerSubtitle, DrawerImageTitle, LogoutButton, Logout
 import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import { StyleSheet, View, Image, ImageBackground, ActivityIndicator } from 'react-native';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 
 const Drawer = createDrawerNavigator();
 
@@ -79,6 +81,9 @@ function CustomDrawerContent(props) {
 const Tab = createBottomTabNavigator();
 
 function MyBottomTab () {
+
+    const insets = useSafeAreaInsets();
+
     return (
         <Tab.Navigator            
             screenOptions={{
@@ -89,7 +94,7 @@ function MyBottomTab () {
                 tabBarStyle: {
                     position: 'absolute',
                     backgroundColor: 'rgba(18, 14, 21, 0.8)', // 80% de opacidade
-                    bottom: 0,
+                    bottom: insets.bottom,
                     marginLeft: 16,
                     marginRight: 16,
                     borderRadius: 24,
