@@ -2,9 +2,8 @@ import styled from 'styled-components/native';
 
 export const MyGenresContainer = styled.View`
   flex: 1;
-  background-color: #1A1A1A;
   align-items: center;
-  padding-bottom: 120px;
+  margin-top: 56px;
 `;
 
 export const PageTitle = styled.Text`

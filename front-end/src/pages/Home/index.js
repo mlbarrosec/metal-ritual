@@ -1,19 +1,21 @@
 import React, { useContext } from 'react';
-import { HomeContainer, HomePageContent, AlbumOfTheDay, GenreName, MessageContainer, HomePageMessage } from './style';
+import { HomeContainer, HomePageContent, AlbumOfTheDay, GenreName, MessageContainer, HomePageMessage, HomePageSubMessage } from './style';
 import PageHeader from '../../components/PageHeader';
 import AlbumOfTheDayComponent from '../../components/AlbumOfTheDay';
 import ListenLinkBox from '../../components/ListenLinkBox';
-import MyGenresListTags from '../../components/MyGenresListTags';
 import AlbumRatingSystem from '../../components/AlbumRatingSystem';
-import PagesTitle from '../../components/PagesTitle';
 
 import { UserContext } from '../../contexts/userContext';
 
-import { ScrollView, ImageBackground } from 'react-native';
+import { ScrollView } from 'react-native';
+import { ImageBackground } from 'expo-image';
+
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function Home() {
+  const insets = useSafeAreaInsets();
 
-  const { albumOfTheDay, userFavGenres } = useContext(UserContext);
+  const { albumOfTheDay, userFavGenres, isAlbumOfTheDayLoading } = useContext(UserContext);
 
   function normalizeGenreName(genre) {
     var normalizedGenre = genre.replace(/-/g, ' '); 
@@ -25,59 +27,59 @@ export default function Home() {
   }
 
   return (
-    <HomeContainer>
-      
-        <PageHeader title="Metal Ritual" /> 
+    <ImageBackground 
+          source={require('../../assets/imgs/bg-texture.png')}
+          contentFit="cover"
+          style={{ flex: 1, width: '100%', backgroundColor: '#1a1a1a' }}
+        >
+      <HomeContainer>          
+          <PageHeader title="METAL RITUAL" /> 
 
-        <HomePageContent>
+          <HomePageContent>          
+              <ScrollView
+                contentContainerStyle={{ paddingBottom: insets.bottom + 110 }}
+                showsVerticalScrollIndicator={false}
+              >
+              
+                <AlbumOfTheDay>
+                  { albumOfTheDay && 
+                    <GenreName>
+                      {normalizeGenreName(albumOfTheDay.genre)}
+                    </GenreName> 
+                  }
 
-          <ScrollView>
-          
-            <AlbumOfTheDay>
-              <PagesTitle title="Ritual do Dia" />
+                  <AlbumOfTheDayComponent />
 
-              { albumOfTheDay && 
-                <GenreName>
-                  {normalizeGenreName(albumOfTheDay.genre)}
-                </GenreName> 
-              }
+                </AlbumOfTheDay>
 
-              <AlbumOfTheDayComponent />
+                {albumOfTheDay && userFavGenres.length > 0 ? (
+                  <>
+                    <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
 
-            </AlbumOfTheDay>
+                    {albumOfTheDay?.youtube_music_url && (
+                      <ListenLinkBox platform="Youtube" link={albumOfTheDay.youtube_music_url} />
+                    )}
 
-            {albumOfTheDay && userFavGenres.length > 0 ? (
-              <>
-                <ListenLinkBox platform="Spotify" link={albumOfTheDay?.spotify_url} />
+                    <AlbumRatingSystem /> 
+                  </>
+                ): <></>}
 
-                {albumOfTheDay?.youtube_music_url && (
-                  <ListenLinkBox platform="Youtube" link={albumOfTheDay.youtube_music_url} />
-                )}
+                {/* {userFavGenres.length > 0 && <MyGenresListTags />} */}
 
-                <AlbumRatingSystem /> 
-              </>
-            ): <></>}
-
-            {/* {userFavGenres.length > 0 && <MyGenresListTags />} */}
-
-            {!albumOfTheDay &&
-              <MessageContainer>
-                <HomePageMessage>Desacelere! 
-                </HomePageMessage> 
-                <HomePageMessage>
-                    Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim
-                </HomePageMessage>
-                <HomePageMessage>
-                  Como nos velhos tempos.
-                </HomePageMessage>
-              </MessageContainer>
-            }
-          
-          </ScrollView>
-
-        </HomePageContent>
-      
-    </HomeContainer>
+                {userFavGenres.length > 0 && !albumOfTheDay && !isAlbumOfTheDayLoading &&
+                  <MessageContainer>
+                    <HomePageMessage color="#E53935" uppercase={true} fontSize={30}>DESACELERE! 
+                    </HomePageMessage> 
+                    <HomePageSubMessage>
+                        Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim como nos velhos tempos.
+                    </HomePageSubMessage>                    
+                  </MessageContainer>
+                }
+              
+              </ScrollView>
+          </HomePageContent>        
+      </HomeContainer>
+    </ImageBackground>
   );
 }
 

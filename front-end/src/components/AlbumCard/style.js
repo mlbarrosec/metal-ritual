@@ -3,16 +3,15 @@ import styled from 'styled-components/native';
 export const AlbumCardContainer = styled.View`
   flex: 1;
   flex-direction: row;
-  background-color: #242424;
-  border: 1px solid  #3A3A3A;
-  width: 100%;
-  padding: 8px;
+  background-color: rgba(18, 14, 21, 0.8);
+  border: 1.5px solid  rgba(198, 40, 40, 0.2);
+  width: 100%;  
   margin-bottom: 4px;
   border-radius: 8px;
   align-items: center;
   justify-content: space-between;
-  min-height: 120px;
-  padding: 0 8px;
+  min-height: 125px;
+  padding: 8px;
 `;
 
 export const AlbumCardImage = styled.Image`
@@ -35,34 +34,37 @@ export const AlbumCardInfo = styled.View`
     align-items: flex-start;
 `;
 
-export const AlbumCardName = styled.Text`
+export const AlbumCardName = styled.Text.attrs({
+  numberOfLines: 2,
+  ellipsizeMode: 'tail',
+})`
     color: #FFFFFF;
     font-size: 14px;
     font-weight: bold;
-    font-family: 'Roboto';
+    
+    /* NÃO coloque nada de webkit, display ou overflow aqui dentro */
 `;
 
 export const ArtistName = styled.Text`
-    color: #a5a5a5;
+    color: #94A3B8;
     font-size: 12px;
     font-style: italic;
     margin-bottom: 4px;
 `;
 
 export const TagGenre = styled.View`
-    background-color: #280B0A;
-    border-radius: 15px;
+    background-color: #C62828;
+    border-radius: 16px;
     padding: 5px 10px;
     justify-content: center;
-    align-items: center;
-    border: 2px solid #F75F5B;  
-    align-self: flex-start;
+    align-items: center;     
+    align-self: flex-start;    
 `;
 
 export const TagGenreText = styled.Text`
-    color:  #F75F5B;
+    color:  #ffffff;
     font-size: 12px;
-    font-weight: bold;
+    font-family: 'Unbounded';
 `; 
 
 export const ReleaseDateContainer = styled.View`
@@ -71,7 +73,7 @@ export const ReleaseDateContainer = styled.View`
 `;
 
 export const ReleaseDateText = styled.Text`
-    color: #a5a5a5;
+    color: #94A3B8;
     font-size: 12px;
     margin-left: 4px;
 `;
@@ -107,7 +109,7 @@ export const ButonLinkContainer = styled.View`
     justify-content: center;
     align-items: center;
     margin-left: 8px;
-    background-color: #3a3a3a;
+    background-color: #94A3B8;
     height: 100%;
     border-radius: 8px;    
 `;
@@ -133,7 +135,7 @@ export const OptionsMenuButton = styled.TouchableOpacity`
 export const ModalBar = styled.View`
     width: 30px;
     height: 5px;
-    background-color: #3a3a3a;
+    background-color: #94A3B8;
     border-radius: 4px;
     margin-bottom: 4px;
 `;
@@ -145,7 +147,7 @@ export const ModalOverlay = styled.TouchableOpacity`
 `;
 
 export const ModalContainer = styled.View`
-    height: 62%;
+    height: 60%;
     align-items: center;
     background-color: #242424;
     padding-top: 16px;

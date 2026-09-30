@@ -1,0 +1,63 @@
+{
+  "project_info": {
+    "project_number": "838280511734",
+    "project_id": "metal-ritual",
+    "storage_bucket": "metal-ritual.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:838280511734:android:c1737a85d1ff16324c6cd7",
+        "android_client_info": {
+          "package_name": "com.metalritual.myapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "838280511734-4vcl8lai3jroui95cr0c0m7vt4ph6nmt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.metalritual.myapp",
+            "certificate_hash": "49790eca5857ee41eb03fa0c80d50cc730ea6335"
+          }
+        },
+        {
+          "client_id": "838280511734-dmevo98v4maemurccu3glft9c2ae533u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.metalritual.myapp",
+            "certificate_hash": "55092d82e321999911611d75bb0169996239d712"
+          }
+        },
+        {
+          "client_id": "838280511734-g4hfm836u4snp5g5q37assifg8638a2m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.metalritual.myapp",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "838280511734-8r1k0p58fei1dmuesvj5rh38mdc9nar6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDI6HFCykYTx1acv5oDGWZsGb84Hb5gxDw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "838280511734-8r1k0p58fei1dmuesvj5rh38mdc9nar6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

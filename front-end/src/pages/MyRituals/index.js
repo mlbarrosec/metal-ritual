@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { MyRitualsContainer, MyRitualsContent } from './style';
-import { ScrollView } from 'react-native';
 
 import { UserContext } from '../../contexts/userContext';
 
@@ -8,10 +7,15 @@ import PagesTitle from '../../components/PagesTitle';
 import PageHeader from '../../components/PageHeader';
 import MyRitualsResume from '../../components/MyRitualsResume';
 import MyRitualsList from '../../components/MyRitualsList';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ImageBackground } from 'expo-image';
+
+// Página "Meus Rituais" que exibe os rituais realizados pelo usuário, incluindo resumo e lista detalhada.
 export default function MyRituals() {
     const { listOfAlbumsFromUser } = useContext(UserContext);
     const [ rituals, setRituals ] = useState([]);
+    const insets = useSafeAreaInsets();
 
     useEffect(() => {
         // Ao entrar na página, atualiza a lista de rituais com os álbuns do usuário
@@ -34,14 +38,20 @@ export default function MyRituals() {
     }
 
     return ( 
-        <MyRitualsContainer>
-                <PageHeader title="Meus Rituais" />
+        <ImageBackground
+            source={require('../../assets/imgs/bg-texture.png')}
+            contentFit="cover"
+            style={{ flex: 1, width: '100%', backgroundColor: '#1a1a1a' }}
+        >
+            <MyRitualsContainer style={{ paddingBottom: insets.bottom + 110 }}>
+                <PageHeader title="MEUS RITUAIS" />
                 <MyRitualsContent>
-                    <PagesTitle title="Rituais Realizados" />
+                    <PagesTitle title="RITUAIS REALIZADOS" />
                     <MyRitualsResume totalRituals={rituals.length} ratingMedia={calculeRatingMedia()} />
                     <MyRitualsList listOfRituals={rituals} />
                 </MyRitualsContent>
-        </MyRitualsContainer>
+            </MyRitualsContainer>
+        </ImageBackground>
     );
 }
 

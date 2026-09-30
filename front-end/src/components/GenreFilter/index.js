@@ -67,11 +67,7 @@ export default function GenreFilter({ setGenreFilter }) {
         {
             "id": "industrial-metal",
             "name": "Industrial Metal"
-        },
-        {
-            "id": "melodic-death-metal",
-            "name": "Melodic Death Metal"
-        },
+        },        
         {
             "id": "gothic-metal",
             "name": "Gothic Metal"
@@ -132,7 +128,7 @@ export default function GenreFilter({ setGenreFilter }) {
     return (
         <GenreFilterContainer>
             <GenreFilterButton onPress={() => setModalVisible(true)}>
-                <Feather name="filter" size={16} color="#F75F5B" style={{ marginRight: 8 }} />
+                <Feather name="filter" size={16} color="#FFFFFF" style={{ marginRight: 8 }} />
                 <GenreFilterButtonText>Filtrar</GenreFilterButtonText>                
             </GenreFilterButton>
 

@@ -1,6 +1,4 @@
 import React from 'react';
-import { Page, Container, } from '../../globalStyles';
-
 import Logo from '../../components/Logo';
 import { TitlePage, SubTitleMsg, PageInitialScreen } from './style';
 

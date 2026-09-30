@@ -4,8 +4,6 @@ import { MyTagsGenreContainer, TagGenresContainer, TagGenresText, MyTagsGenreTit
 import { UserContext } from '../../contexts/userContext';
 import {useNavigation} from '@react-navigation/native';
 
-import NavigateIconButton from '../NavigateIconButton';
-
 export default function MyGenresListTags() {
     const { userFavGenres } = useContext(UserContext);
     const navigation = useNavigation();

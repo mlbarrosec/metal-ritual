@@ -3,18 +3,23 @@ import { AuthContext } from "./auth";
 import { doc, getDoc, updateDoc, collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "../firebase/firebaseConnection";
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 export const UserContext = createContext();
 
 // Implentar a verificação de album diariamente, e atualizar o album do dia, e também funções para atualizar essas informações, caso necessário.
 
 function UserProvider({ children }) {
 
+    const isFirstLoadRef = useRef(true);
     const { user } = useContext(AuthContext);
     const [albumOfTheDay, setAlbumOfTheDay] = useState(null);
-    const [ userFavGenres, setUserFavGenres] = useState([]);
-    const isFirstLoadRef = useRef(true);
+    const [userFavGenres, setUserFavGenres] = useState([]);    
     const [listOfAlbumsFromUser, setListOfAlbumsFromUser] = useState([]);
-    const [ isUnderGround, setIsUnderGround] = useState(false);
+    const [isUnderGround, setIsUnderGround] = useState(false);
+    const [isAlbumOfTheDayLoading, setIsAlbumOfTheDayLoading] = useState(true);
+
+    const [isInitializing, setIsInitializing] = useState(true); 
     
     // useEffect 1 (carregamento/inicialização):
     // Sempre que o usuário muda (login, logout ou troca de conta), marcamos como "primeira carga"
@@ -26,6 +31,8 @@ function UserProvider({ children }) {
             getUserFavGenres();
             getListOfAlbumsFromUser();
             getIsUnderGroundStatus();
+            //clearAlbumOfTheDayFromStorage();
+            loadAlbumOfTheDayFromStorage();
         }       
     }, [user]);
    
@@ -60,6 +67,7 @@ function UserProvider({ children }) {
                     return
                 } else {
                     console.log('Dados do usuário não encontrados!');
+                    return;
                 }            
 
             } catch (error) {
@@ -142,8 +150,42 @@ function UserProvider({ children }) {
         }
     }
 
+    // Essa função carrega o álbum do dia armazenado localmente no AsyncStorage. Ela verifica se existe um álbum salvo para o dia atual comparando as datas. Se a data armazenada corresponder à data de hoje, o álbum é recuperado e restaurado no estado global do contexto. Caso contrário, os dados antigos são removidos do armazenamento para garantir que um novo álbum seja buscado no próximo dia.
+    async function loadAlbumOfTheDayFromStorage() {
+        setIsInitializing(true);
+        try {
+
+            const saveData = await AsyncStorage.getItem('album-of-the-day-date');
+            const today = new Date().toDateString();
+
+            if (saveData === today) {
+                const albumData = await AsyncStorage.getItem('album-of-the-day');
+                if (albumData) {
+                    setAlbumOfTheDay(JSON.parse(albumData));
+                }
+            } else {
+                await clearAlbumOfTheDayFromStorage();
+            }
+            
+        } catch (error) {
+            setIsAlbumOfTheDayLoading(false);
+            console.error('Error loading album of the day from storage:', error);
+        } finally {
+            setIsAlbumOfTheDayLoading(false);
+            setTimeout(() => setIsInitializing(false), 5000);            
+        }
+    }
+    
+    async function clearAlbumOfTheDayFromStorage() {
+        await AsyncStorage.multiRemove(['album-of-the-day', 'album-of-the-day-date']);
+        const storedRating = await AsyncStorage.getItem('album-day-rating');
+        if (storedRating) {
+            await AsyncStorage.removeItem('album-day-rating');
+        }
+    }
+
     return (
-        <UserContext.Provider value={{ albumOfTheDay, setAlbumOfTheDay, userFavGenres, setUserFavGenres, listOfAlbumsFromUser, getListOfAlbumsFromUser, isUnderGround, setIsUnderGround, updateIsUnderGroundStatus }}>
+        <UserContext.Provider value={{ albumOfTheDay, setAlbumOfTheDay, userFavGenres, setUserFavGenres, listOfAlbumsFromUser, getListOfAlbumsFromUser, isUnderGround, setIsUnderGround, updateIsUnderGroundStatus, isInitializing, setIsInitializing, isAlbumOfTheDayLoading }}>
             {children}
         </UserContext.Provider>
     );

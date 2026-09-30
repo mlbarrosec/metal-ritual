@@ -2,20 +2,31 @@
   "expo": {
     "name": "Metal Ritual",
     "slug": "metal-ritual",
-    "version": "1.0.2",
+    "version": "1.0.9",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1A1A1A"
+    },
     "android": {
-      "package": "com.metalritual.myapp", 
-      "versionCode": 3,
+      "package": "com.metalritual.myapp",
+      "versionCode": 10,
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "splash": {
+        "image": "./assets/splash-icon.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#1A1A1A"
       }
     },
     "web": {
@@ -28,7 +39,18 @@
     },
     "owner": "mlbarrosec",
     "plugins": [
-      "expo-sharing"
+      "expo-sharing",
+      "@react-native-google-signin/google-signin",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1A1A1A",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ],
+      "expo-image",
+      "expo-font"
     ]
   }
 }

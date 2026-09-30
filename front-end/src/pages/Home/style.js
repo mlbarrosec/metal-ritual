@@ -10,10 +10,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 // `;
 
 export const HomeContainer = styled.View`
-    background-color: #1a1a1a;
     flex: 1;
     justify-content: flex-start;
-    padding-bottom: 120px;
+    margin-top: 56px;
 `;
 
 export const HomePageContent = styled.View`
@@ -39,21 +38,28 @@ export const AlbumOfTheDay = styled.View`
     justify-content: center;
     align-items: center;
     margin-top: 8px;
-    margin-bottom: 16px;
 `;
 
 export const MessageContainer = styled.View`
     flex: 1;
     width: 100%;
-    margin-top: 16px;    
+    margin-top: 8px;    
     align-items: center;
     padding: 0 16px;
 `;
 
 export const HomePageMessage = styled.Text`
     margin-bottom: 8px;
-    font-size: 22px;
+    font-size: ${props => props.fontSize || 22}px;
     text-align: center;
-    color: #fff;
-    font-weight: bold;
+    color: ${props => props.color || '#fff'};    
+    text-transform: ${props => props.uppercase ? 'uppercase' : 'none'};
+    font-family: 'Unbounded-Bold';
+`;
+
+export const HomePageSubMessage = styled.Text`
+    font-size: ${props => props.fontSize || 14}px;
+    text-align: center;
+    color: #94A3B8;
+    font-size: 14px;
 `;

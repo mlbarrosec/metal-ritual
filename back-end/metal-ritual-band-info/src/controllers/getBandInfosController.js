@@ -7,7 +7,7 @@ import { searchBandInfos } from "../services/geminiService.js";
 // tratam erros e retornam códigos HTTP adequados, mantendo a rota separada da
 // lógica de negócio.
 
-async function getGeminiAlbum(req, res) {
+async function getGeminiArtistInfo(req, res) {
     const { bandName } = req.body; 
     try {
         
@@ -31,5 +31,5 @@ async function getGeminiAlbum(req, res) {
     }
 }
 
-export { getGeminiAlbum };
+export { getGeminiArtistInfo };
 

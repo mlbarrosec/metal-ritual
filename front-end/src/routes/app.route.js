@@ -11,9 +11,11 @@ import MyRituals from '../pages/MyRituals';
 
 import { AuthContext } from '../contexts/auth';
 
-import { DrawerContainer, DrawerMinLogo, DrawerSubtitle, DrawerImageTitle, LogoutButton, LogoutButtonText } from '../globalStyles';
+import { DrawerContainer, DrawerSubtitle, DrawerImageTitle, LogoutButton, LogoutButtonText, DrawerUserPhotoContainer, DrawerUserPhoto } from '../globalStyles';
 import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
-import { StyleSheet, View, Image, ImageBackground } from 'react-native';
+import { StyleSheet, View, Image, ImageBackground, ActivityIndicator } from 'react-native';
+
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 const Drawer = createDrawerNavigator();
@@ -25,20 +27,29 @@ const Drawer = createDrawerNavigator();
  */
 
 function CustomDrawerContent(props) {
-    const { userProfile, signOut } = useContext(AuthContext);
+    const { userProfile, signOut, removeAccount, loadingAuth } = useContext(AuthContext);
+
+    const insets = useSafeAreaInsets();
+
     return (
         // DrawerContentScrollView: container com scroll que mantém o comportamento nativo do drawer
-        <View style={{ flex: 1, flexDirection: 'column' }}>
+        <View style={{ flex: 1, flexDirection: 'column' , paddingBottom: insets.bottom }}>
             <ImageBackground source={require('../assets/imgs/drawner-background.png')} style={{ flex: 1 }} imageStyle={{ opacity: 0.3 }}>
 
                 <DrawerContentScrollView 
                     {...props}
-                    contentContainerStyle={{ paddingTop: 16}}
+                    contentContainerStyle={{ paddingTop: 48}}
                     >
                 
                     <DrawerContainer>
                         <DrawerImageTitle source={require('../assets/imgs/metal_ritual_title.png')} />
+                        {userProfile?.userPhoto && 
+                            <DrawerUserPhotoContainer>
+                                <DrawerUserPhoto source={{ uri: userProfile.userPhoto }} />
+                            </DrawerUserPhotoContainer>
+                        }
                     </DrawerContainer>
+
                     <DrawerSubtitle>Bem-vindo, {userProfile?.name}</DrawerSubtitle>
 
                     {/* DrawerItemList renderiza automaticamente todas as Drawer.Screen cadastradas no Navigator.
@@ -55,37 +66,46 @@ function CustomDrawerContent(props) {
                     <LogoutButtonText>Sair</LogoutButtonText>
             </LogoutButton>
 
+            <LogoutButton onPress={removeAccount}>
+                {loadingAuth ? (
+                    <ActivityIndicator size="small" color="#fff" style={{ marginRight: 8 }} />
+                ) : (
+                    <>
+                        <MaterialIcons name="delete" color={'#fff'} size={24} />
+                        <LogoutButtonText>Remover Conta</LogoutButtonText>
+                    </>
+                )}
+                
+            </LogoutButton>
+
         </View>
     );
 }
 const Tab = createBottomTabNavigator();
 
 function MyBottomTab () {
+
+    const insets = useSafeAreaInsets();
+
     return (
         <Tab.Navigator            
             screenOptions={{
                 headerShown: false,
-                tabBarActiveTintColor: '#e60909',
-                tabBarInactiveTintColor: '#ffffff',
+                tabBarActiveTintColor: '#E53935',
+                tabBarInactiveTintColor: '#64748B',
                 tabBarShowLabel: true,
                 tabBarStyle: {
                     position: 'absolute',
-                    backgroundColor: '#0a0a0a', // Mais escuro para dar contraste com a tela
-                    bottom: 16,
+                    backgroundColor: 'rgba(18, 14, 21, 0.8)', // 80% de opacidade
+                    bottom: insets.bottom,
                     marginLeft: 16,
                     marginRight: 16,
-                    borderRadius: 30,
+                    borderRadius: 24,
                     height: 70,
                     paddingBottom: 10,
                     paddingTop: 8,     
-                    borderWidth: 2,
-                    borderColor: '#e60909', // Borda vermelha fina
-                    
-                    shadowColor: '#e60909', 
-                    shadowOffset: { width: 0, height: 0 }, // Sombra espalhada para todos os lados
-                    shadowOpacity: 0.6, // Suave para não ficar brega
-                    shadowRadius: 2,
-                    elevation: 3, // Para Android
+                    borderWidth: 1.5,
+                    borderColor: '#E53935',
                 },
                 tabBarLabelStyle: {
                     fontSize: 12,
@@ -152,10 +172,9 @@ export default function AppRoutes() {
                     paddingBottom: 8,
                 },
                 drawerLabelStyle: {
-                    fontSize: 16,
-                    fontWeight: 'bold',
+                    fontSize: 14,                    
                     color: '#fff',
-                    // fontFamily: 'MinhaFonte', // se usar fonte customizada via expo-font
+                    fontFamily: 'Unbounded',
                 },
                 drawerItemStyle: {
                     borderRadius: 8,
@@ -191,8 +210,8 @@ const styles = StyleSheet.create({
         borderRadius: 35,
         backgroundColor: '#181818',
         borderWidth: 2,
-        borderColor: '#ffffff', // Borda combinando com o tema
-        shadowColor: '#e60909', // Glow no botão central também
+        borderColor: '#ffffff',
+        shadowColor: '#E53935',
         shadowOffset: { width: 0, height: 0 },
         shadowOpacity: 0.6,
         shadowRadius: 10,
@@ -200,8 +219,8 @@ const styles = StyleSheet.create({
     },
     customCenterButtomActive: {
         backgroundColor: '#1a1a1a',
-        borderColor: '#df1313',
-        shadowColor: '#FF33333',
+        borderColor: '#E53935',
+        shadowColor: '#E53935',
         shadowOffset: { width: 0, height: 0 },
         shadowOpacity: 0.8,
         shadowRadius: 6,

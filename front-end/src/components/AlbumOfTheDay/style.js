@@ -3,6 +3,19 @@ import styled from 'styled-components/native';
 export const AlbumContainer = styled.View`
   margin-top: 8px;
   align-items: center;
+  width: 95%;
+  margin-bottom: 16px;
+  border: 1.5px solid rgba(198, 40, 40, 0.4);
+  border-radius: 28px;
+  background-color: rgba(18, 14, 21, 0.8);
+  padding: 24px;
+`;
+
+export const NoAlbumContainer = styled.View`
+  width: 250px;
+  height: 250px;
+  justify-content: center;
+  align-items: center;
 `;
 
 export const AlbumImage = styled.Image`
@@ -33,13 +46,14 @@ export const AlbumReleaseDate = styled.Text`
   font-style: italic;
 `;
 
-export const UnlockAlbumButton = styled.TouchableOpacity`
-  width: 250px;
-  height: 250px;
-  border-radius: 20px;
+export const UnlockAlbumContainer = styled.View`
+  width: 210px;
+  height: 210px;
+  border-radius: 24px;
   justify-content: center;
   align-items: center;
-  background-color: #1a1a1a;
+  background-color: #010101;
+  border: 2.5px solid #C62828;
   flex-direction: column;
   padding-top: 8px;
   padding-bottom: 8px;
@@ -90,4 +104,23 @@ export const ButtonMessageText = styled.Text`
   color: #fff;
   font-size: 16px;
   font-weight: bold;
+`;
+
+export const UnlockRitualButton = styled.TouchableOpacity`
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 95%;
+  background-color: #C62828;
+  border-radius: 16px;
+  height: 60px;
+`;
+
+export const UnlockRitualButtonText = styled.Text`
+  color: #fff;
+  font-size: 16px;
+  font-family: 'Unbounded-Bold';
+  text-transform: uppercase;  
+  line-height: 16px;
 `;

@@ -1,15 +1,17 @@
 import React, { useState, useContext } from 'react';
-import { Platform, ActivityIndicator, Keyboard, Alert } from 'react-native';
+import { Platform, ActivityIndicator, Keyboard } from 'react-native';
 
 import { 
-    Container, 
-    Page,
-    AreaInput, 
-    Input, 
-    SubmitButton, 
-    ButtonText, 
-    LinkText, 
-    LinkButton } from '../../globalStyles';
+  Container, 
+  Page,
+  AreaInput, 
+  Input, 
+  SubmitButton, 
+  ButtonText, 
+  LinkText, 
+  LinkButton } from '../../globalStyles';
+
+import { LoginButtonContainer, LoginGoogleButton, LoginGoogleButtonText, GoogleIcon } from './style';
 
 import { PageTitle } from './style';
 
@@ -26,7 +28,7 @@ export default function SignInScreen() {
   const [passwordField, setPasswordField] = useState('');
   const [isEmailValid, setIsEmailValid] = useState(false);
 
-  const { signIn, loadingAuth, setLoadingAuth, loginFailed, setLoginFailed } = useContext(AuthContext);
+  const { signIn, loadingAuth, setLoadingAuth, loginFailed, setLoginFailed , loginWithGoogle, setLoadingGoogleAuth, loadingGoogleAuth } = useContext(AuthContext);
 
   function handleLogin() {
     if (emailField === '' || passwordField === '')  return;
@@ -39,6 +41,11 @@ export default function SignInScreen() {
     setLoadingAuth(true);
     signIn(emailField, passwordField);
   };
+
+  function handleLoginWithGoogle() {
+    setLoadingGoogleAuth(true);
+    loginWithGoogle();
+  }
 
   function validateEmail(text) {
     let email = text;
@@ -86,6 +93,10 @@ export default function SignInScreen() {
             )}
         </SubmitButton>
 
+        <LinkButton onPress= { () => navigation.navigate('ForgotPassword') }>
+            <LinkText>Esqueci minha senha!</LinkText>
+        </LinkButton>
+
         {loginFailed && (
           <ErrorServicesComponent errorMessage="Falha ao fazer login!" instructions="Verifique seu e-mail e senha." />
         )}
@@ -96,11 +107,21 @@ export default function SignInScreen() {
 
         <LinkButton onPress= { () => navigation.navigate('SignUpScreen') }>
             <LinkText>Criar uma conta!</LinkText>
-        </LinkButton>
+        </LinkButton>        
 
-        <LinkButton onPress= { () => navigation.navigate('ForgotPassword') }>
-            <LinkText>Esqueci minha senha!</LinkText>
-        </LinkButton>
+        <LoginButtonContainer>
+            
+              <LoginGoogleButton activeOpacity={0.8} onPress={handleLoginWithGoogle}>
+                { loadingGoogleAuth ? (
+                  <ActivityIndicator style={{ padding: 10 }} size={20} color="#fff" />
+                ) : (
+                  <>
+                    <GoogleIcon source={require('../../assets/imgs/google-icon.png')} />
+                    <LoginGoogleButtonText>Login com Google</LoginGoogleButtonText>
+                  </>
+                )}                  
+              </LoginGoogleButton>
+        </LoginButtonContainer>
 
       </Container>
     </Page>

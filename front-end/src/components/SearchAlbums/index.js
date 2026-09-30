@@ -5,10 +5,10 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 export default function SearchAlbums({ value, onChangeText }) {
     return (
         <SearchAlbumsContainer>
-            <Ionicons name="search" size={20} color="#888" />
+            <Ionicons name="search" size={20} color="#94A3B8" />
             <SearchField
                 placeholder="Buscar rituais..."
-                placeholderTextColor="#888"
+                placeholderTextColor="#94A3B8"
                 value={value}
                 onChangeText={onChangeText}
                 autoCorrect={false}
@@ -19,7 +19,7 @@ export default function SearchAlbums({ value, onChangeText }) {
                 <Ionicons
                     name="close-circle"
                     size={20}
-                    color="#888"
+                    color="#94A3B8"
                     style={{ marginLeft: 8 }}
                     onPress={() => onChangeText('')}
                 />

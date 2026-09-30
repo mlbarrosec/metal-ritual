@@ -11,17 +11,16 @@ export const SortedByContainer = styled.View`
 
 export const SortButton = styled.TouchableOpacity`
     flex-direction: row;
-    background-color: #242424;
-    padding: 8px;
-    border-radius: 5px;
+    background-color: ${props => props.selected ? '#ffffff' : '#C62828'};
+    padding: 8px 4px;
+    border-radius: 8px;
     align-items: center;
     justify-content: center;
-    border: 2px solid #3a3a3a;
-    border-radius: 8px;
 `;
 
 export const SortedByButtonText = styled.Text`
-    color: ${props => props.selected ? '#F75F5B' : '#fff'};
+    color: ${props => props.selected ? '#E53935' : '#fff'};
     font-size: 12px;
-    font-weight: bold;
+    font-family: 'Unbounded';  
+    line-height: 12px;
 `;

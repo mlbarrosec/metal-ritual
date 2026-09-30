@@ -2,12 +2,12 @@
 // para os controllers; regras de negócio devem permanecer no controller.
 import express from 'express';
 
-import { getGeminiAlbum } from '../controllers/getBandInfosController.js';
+import { getGeminiArtistInfo } from '../controllers/getBandInfosController.js';
 
 const router = express.Router();
 
 
-router.post('/', getGeminiAlbum);
+router.post('/', getGeminiArtistInfo);
 
 export default router;
   

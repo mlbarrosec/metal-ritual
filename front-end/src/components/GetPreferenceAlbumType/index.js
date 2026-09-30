@@ -15,8 +15,8 @@ export default function GetPreferenceAlbumType() {
     return (
         <AlbumTypeContainer>
             <AlbumTypeTitle>Escolha seu tipo de Álbum</AlbumTypeTitle>
-            <AlbumTypeSubtitle>Essa escolha vai influenciar as recomendações de álbuns de metal que você receberá. </AlbumTypeSubtitle>
-            <AlbumTypeSubtitle>Você prefere?</AlbumTypeSubtitle>
+            <AlbumTypeSubtitle color="#94A3B8">Essa escolha vai influenciar as recomendações de álbuns de metal que você receberá. </AlbumTypeSubtitle>
+            <AlbumTypeSubtitle color="#E53935" fontWeight="bold">VOCÊ PREFERE?</AlbumTypeSubtitle>
 
             <AlbumChoiseContainer>                
                 <AlbumTypeButton

@@ -190,46 +190,39 @@ export default function AlbumCard({ album }) {
                 
                 <ModalOverlay onPress={() => setModalVisible(false)}>
                     <ModalContainer onStartShouldSetResponder={() => true}>
-
-                        <ImageBackground
-                            source={require('../../assets/imgs/modal-background.png')}
-                            style={{ width: '101%', flex: 1, alignItems: 'center', justifyContent: 'center' }}
-                            imageStyle={{ opacity: 0.8 }}
-                        >
-                            <ModalBar />
                         
-                            <OptionsModalTitle>
-                                O que você deseja fazer com esse Ritual?
-                            </OptionsModalTitle>
+                        <ModalBar />
+                    
+                        <OptionsModalTitle>
+                            O que você deseja fazer com esse Ritual?
+                        </OptionsModalTitle>
 
-                            <OptionsCardContainer>
-                                <OptionButtom onPress={handleShare}>
-                                    <OptionText>Compartilhar</OptionText>
-                                    <Feather name="share-2" size={24} color="#FFFFFF" />
+                        <OptionsCardContainer>
+                            <OptionButtom onPress={handleShare}>
+                                <OptionText>Compartilhar</OptionText>
+                                <Feather name="share-2" size={24} color="#FFFFFF" />
+                            </OptionButtom>
+
+                            {album.AlbumListenLink && (
+                                <OptionButtom onPress={() => goToLink(album.AlbumListenLink)}>
+                                    <OptionText>Ouvir no Spotify</OptionText>
+                                    <FontAwesome name="spotify" size={24} color="#FFFFFF" />
                                 </OptionButtom>
+                            )}
 
-                                {album.AlbumListenLink && (
-                                    <OptionButtom onPress={() => goToLink(album.AlbumListenLink)}>
-                                        <OptionText>Ouvir no Spotify</OptionText>
-                                        <FontAwesome name="spotify" size={24} color="#FFFFFF" />
-                                    </OptionButtom>
-                                )}
-
-                                {album.AlbumYoutubeLink && (
-                                    <OptionButtom onPress={() => goToLink(album.AlbumYoutubeLink)}>
-                                        <OptionText>Ouvir no YouTube Music</OptionText>
-                                        <FontAwesome name="youtube-play" size={24} color="#FFFFFF" />
-                                    </OptionButtom>
-                                )}
-
-                                <OptionButtom onPress={() => excluirRitual(album)}>
-                                    <OptionText>Excluir Ritual</OptionText>
-                                    <Feather name="trash-2" size={24} color="#FFFFFF" />
+                            {album.AlbumYoutubeLink && (
+                                <OptionButtom onPress={() => goToLink(album.AlbumYoutubeLink)}>
+                                    <OptionText>Ouvir no YouTube Music</OptionText>
+                                    <FontAwesome name="youtube-play" size={24} color="#FFFFFF" />
                                 </OptionButtom>
-                                
-                            </OptionsCardContainer>
+                            )}
+
+                            <OptionButtom onPress={() => excluirRitual(album)}>
+                                <OptionText>Excluir Ritual</OptionText>
+                                <Feather name="trash-2" size={24} color="#FFFFFF" />
+                            </OptionButtom>
                             
-                        </ImageBackground>
+                        </OptionsCardContainer>
 
                     </ModalContainer>
                 </ModalOverlay>

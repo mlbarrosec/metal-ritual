@@ -26,7 +26,19 @@ export default function PickFavGenre() {
             "name": "Thrash Metal"
         },
         {
-            "id": "metalcore",
+            "id": "hard-core",
+            "name": "Hardcore"
+        },
+        {
+            "id": "punk-rock",
+            "name": "Punk Rock"
+        },
+        {
+            "id":"grind-core",
+            "name": "Grind Core"
+        },
+        {
+            "id": "metal-core",
             "name": "Metalcore"
         },
         {
@@ -37,14 +49,7 @@ export default function PickFavGenre() {
             "id": "nu-metal",
             "name": "Nu Metal"
         },
-        {
-            "id": "progressive-metal",
-            "name": "Progressive Metal"
-        },
-        {
-            "id": "alternative-metal",
-            "name": "Alternative Metal"
-        },
+        
         {
             "id": "doom-metal",
             "name": "Doom Metal"
@@ -52,23 +57,11 @@ export default function PickFavGenre() {
         {
             "id": "groove-metal",
             "name": "Groove Metal"
-        },
-        {
-            "id": "symphonic-metal",
-            "name": "Symphonic Metal"
-        },
+        },        
         {
             "id": "deathcore",
             "name": "Deathcore"
-        },
-        {
-            "id": "industrial-metal",
-            "name": "Industrial Metal"
-        },
-        {
-            "id": "melodic-death-metal",
-            "name": "Melodic Death Metal"
-        },
+        },        
         {
             "id": "gothic-metal",
             "name": "Gothic Metal"
@@ -108,10 +101,28 @@ export default function PickFavGenre() {
         {
             "id": "medieval-metal",
             "name": "Medieval Metal"
-        }
+        },
+        {
+            "id": "progressive-metal",
+            "name": "Progressive Metal"
+        },
+        {
+            "id": "alternative-metal",
+            "name": "Alternative Metal"
+        },
+        {
+            "id": "symphonic-metal",
+            "name": "Symphonic Metal"
+        },
+        {
+            "id": "industrial-metal",
+            "name": "Industrial Metal"
+        },
     ]
 
     function handleGenreSelection(genre) {
+        console.log("Selected genre:", genre);
+        console.log("Current user favorite genres:", userFavGenres);
         if (userFavGenres.includes(genre.id)) {
             setUserFavGenres(userFavGenres.filter(id => id !== genre.id));
         } else {
