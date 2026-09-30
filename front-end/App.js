@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 
 import { StatusBar, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
@@ -24,30 +24,28 @@ export default function App() {
 
   // callback esperando as fontes carregarem antes de esconder a tela de splash
   // useCallback é usado para criar uma função memoizada que será chamada quando o layout da raiz for montado.
-  const onLayoutRootView = useCallback(async () => {    
-    if(fontsLoaded || fontError) {      
-      await SplashScreen.hideAsync();
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, fontError])
+  }, [fontsLoaded, fontError]);
 
   if (!fontsLoaded && !fontError) {
-    return null; // Render nothing while fonts are loading
+    return null;
   }
 
 
-  return (
-    <View style={{ flex: 1 }} onReady={onLayoutRootView}>
-      <NavigationContainer>      
-        <AuthProvider>
-          <UserProvider>
-            <SafeAreaProvider>
-              <StatusBar backgroundColor="#1a1a1a" barStyle="light-content"></StatusBar>                        
-                <Routes />            
-            </SafeAreaProvider>
-          </UserProvider>
-        </AuthProvider>
-      </NavigationContainer>
-    </View>
+  return (    
+    <NavigationContainer>      
+      <AuthProvider>
+        <UserProvider>
+          <SafeAreaProvider>
+            <StatusBar backgroundColor="#1a1a1a" barStyle="light-content"></StatusBar>                        
+              <Routes />            
+          </SafeAreaProvider>
+        </UserProvider>
+      </AuthProvider>
+    </NavigationContainer>    
   );
 }
 

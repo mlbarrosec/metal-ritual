@@ -226,9 +226,12 @@ _____________________________________________________________________
 
 - Comandos para fazer novo Build para PRD
 
-   - Atualizar versões no app.json
-
+  - Atualizar versões no app.json
   - eas build --platform android --profile production
+
+_____________________________________________________________________
+
+Versões, melhorias e atualizações
 
 Melhorias Versão 1.0.1
  - Melhorias no cadastro, validação de senha
@@ -259,3 +262,9 @@ Melhorias Versão 1.0.8
 
 Melhorias Versão 1.0.9
  - Ajustes no splash screen
+
+Melhorias Versão 1.1.0
+- Novo layout
+- Melhorias na interface do usuário
+- Ajustes Bugs encontrados
+- Nova splash screen
