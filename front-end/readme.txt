@@ -173,11 +173,31 @@ react-native-safe-area-context
   - Garante que a aplicação fique dentro da area segura no celular
   
 _____________________________________________________________________
+
 Splash Screen
 
 expo-splash-screen
   - Permite personalizar a tela de splash do aplicativo
   - npx expo install expo-splash-screen
+
+_____________________________________________________________________
+
+Fonts
+ expo font
+ - npx expo install expo-font
+_____________________________________________________________________
+
+Cores Projeto:
+- Primária: #E53935
+- Secundária: #3A3A3A
+- Fundo Cards: rgba(18, 14, 21, 0.8)
+- Stroke: rgba(198, 40, 40, 0.2)
+- Texto: #e6e6e6
+
+- Botões background: #C62828;
+- Texto dos botões: #ffffff;
+- Texto cinza: #94A3B8;
+_____________________________________________________________________
 
  Estrutura do projeto:
 

@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { HomeContainer, HomePageContent, AlbumOfTheDay, GenreName, MessageContainer, HomePageMessage } from './style';
+import { HomeContainer, HomePageContent, AlbumOfTheDay, GenreName, MessageContainer, HomePageMessage, HomePageSubMessage } from './style';
 import PageHeader from '../../components/PageHeader';
 import AlbumOfTheDayComponent from '../../components/AlbumOfTheDay';
 import ListenLinkBox from '../../components/ListenLinkBox';
@@ -33,11 +33,11 @@ export default function Home() {
           style={{ flex: 1, width: '100%', backgroundColor: '#1a1a1a' }}
         >
       <HomeContainer>          
-          <PageHeader title="Metal Ritual" /> 
+          <PageHeader title="METAL RITUAL" /> 
 
           <HomePageContent>          
               <ScrollView
-                contentContainerStyle={{ paddingBottom: insets.bottom + 100 }}
+                contentContainerStyle={{ paddingBottom: insets.bottom + 110 }}
                 showsVerticalScrollIndicator={false}
               >
               
@@ -68,11 +68,11 @@ export default function Home() {
 
                 {userFavGenres.length > 0 && !albumOfTheDay && !isAlbumOfTheDayLoading &&
                   <MessageContainer>
-                    <HomePageMessage color="#C62828" uppercase={true} fontSize={30}>DESACELERE! 
+                    <HomePageMessage color="#E53935" uppercase={true} fontSize={30}>DESACELERE! 
                     </HomePageMessage> 
-                    <HomePageMessage color="#94A3B8" uppercase={false} fontSize={14}>
+                    <HomePageSubMessage>
                         Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim como nos velhos tempos.
-                    </HomePageMessage>                    
+                    </HomePageSubMessage>                    
                   </MessageContainer>
                 }
               

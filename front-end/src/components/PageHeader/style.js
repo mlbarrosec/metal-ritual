@@ -13,17 +13,17 @@ export const Container = styled.View`
 export const Title = styled.Text`
     font-size: 25px;
     color: #fff;
-    font-weight: bold;
     text-align: center;
+    font-family: 'Unbounded-Bold';
 `;
 
 export const IconHeader = styled.Image`    
 `;
 
 export const ButtonMenu = styled.TouchableOpacity`
-     position: absolute;
+    position: absolute;
     left: 15px;
     top: 50%;
-    margin-top: -18px; /* centraliza verticalmente considerando altura do botão (~36px) */
+    margin-top: -13px;
     z-index: 10;
 `;

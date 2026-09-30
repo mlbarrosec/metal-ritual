@@ -28,9 +28,12 @@ const Drawer = createDrawerNavigator();
 
 function CustomDrawerContent(props) {
     const { userProfile, signOut, removeAccount, loadingAuth } = useContext(AuthContext);
+
+    const insets = useSafeAreaInsets();
+
     return (
         // DrawerContentScrollView: container com scroll que mantém o comportamento nativo do drawer
-        <View style={{ flex: 1, flexDirection: 'column' }}>
+        <View style={{ flex: 1, flexDirection: 'column' , paddingBottom: insets.bottom }}>
             <ImageBackground source={require('../assets/imgs/drawner-background.png')} style={{ flex: 1 }} imageStyle={{ opacity: 0.3 }}>
 
                 <DrawerContentScrollView 
@@ -169,10 +172,9 @@ export default function AppRoutes() {
                     paddingBottom: 8,
                 },
                 drawerLabelStyle: {
-                    fontSize: 16,
-                    fontWeight: 'bold',
+                    fontSize: 14,                    
                     color: '#fff',
-                    // fontFamily: 'MinhaFonte', // se usar fonte customizada via expo-font
+                    fontFamily: 'Unbounded',
                 },
                 drawerItemStyle: {
                     borderRadius: 8,
@@ -208,8 +210,8 @@ const styles = StyleSheet.create({
         borderRadius: 35,
         backgroundColor: '#181818',
         borderWidth: 2,
-        borderColor: '#ffffff', // Borda combinando com o tema
-        shadowColor: '#E53935', // Glow no botão central também
+        borderColor: '#ffffff',
+        shadowColor: '#E53935',
         shadowOffset: { width: 0, height: 0 },
         shadowOpacity: 0.6,
         shadowRadius: 10,

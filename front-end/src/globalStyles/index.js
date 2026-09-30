@@ -7,7 +7,7 @@ export const Page = styled.View`
 
 export const Container = styled.KeyboardAvoidingView`
     flex: 1;
-    margin-top: 48px;
+    margin-top: 56px;
     align-items: center;
 `;
 
@@ -25,7 +25,7 @@ export const ButtonText = styled.Text`
     color: #ffffff;
     font-size: 17px;
     text-align: center;
-    font-weight: bold;
+    font-family: 'Unbounded-Bold';
 `;
 
 export const LinkButton = styled.TouchableOpacity`
@@ -98,8 +98,9 @@ export const LogoutButton = styled.TouchableOpacity`
 
 export const LogoutButtonText = styled.Text`
     color: #fff;
-    font-size: 16px;
+    font-size: 14px;
     text-align: center;
+    font-family: 'Unbounded';
 `;
 
 export const DrawerUserPhotoContainer = styled.View`

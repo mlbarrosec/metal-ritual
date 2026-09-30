@@ -52,7 +52,14 @@ export const HomePageMessage = styled.Text`
     margin-bottom: 8px;
     font-size: ${props => props.fontSize || 22}px;
     text-align: center;
-    color: ${props => props.color || '#fff'};
-    font-weight: bold;
+    color: ${props => props.color || '#fff'};    
     text-transform: ${props => props.uppercase ? 'uppercase' : 'none'};
+    font-family: 'Unbounded-Bold';
+`;
+
+export const HomePageSubMessage = styled.Text`
+    font-size: ${props => props.fontSize || 14}px;
+    text-align: center;
+    color: #94A3B8;
+    font-size: 14px;
 `;

@@ -120,7 +120,7 @@ export const UnlockRitualButton = styled.TouchableOpacity`
 export const UnlockRitualButtonText = styled.Text`
   color: #fff;
   font-size: 16px;
-  font-weight: bold;
-  text-align: center;
+  font-family: 'Unbounded-Bold';
   text-transform: uppercase;  
+  line-height: 16px;
 `;

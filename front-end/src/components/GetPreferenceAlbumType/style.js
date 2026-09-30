@@ -3,45 +3,49 @@ import styled from 'styled-components/native';
 export const AlbumTypeContainer = styled.View`
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: 16px;
+    margin-bottom: 32px;
+    background-color: rgba(18, 14, 21, 0.8);
+    border: 1.5px solid rgba(198, 40, 40, 0.2);
+    padding: 20px;
+    border-radius: 24px;
 `;
 
 export const AlbumTypeTitle = styled.Text`
-    font-size: 24px;
+    font-size: 18px;
     font-weight: bold;
     margin-bottom: 8px;
     color: #ffffff;
 `;
 
 export const AlbumTypeSubtitle = styled.Text`
-    font-size: 16px;
-    color: #ffffff;
+    font-size: 14px;
+    color: ${props => props.color || '#FFFFFF'};
     margin-bottom: 8px;
+    font-weight: ${props => props.fontWeight || 'normal'};
 `;
 
 export const AlbumChoiseContainer = styled.View`
     flex-direction: row;
     align-items: center;
-    justify-content: center;
     margin-top: 8px;
     width: 100%;
+    background-color: rgba(18, 14, 21, 0.8);
+    border-radius: 24px;
+    border: 1.5px solid rgba(198, 40, 40, 0.2);
+    overflow: hidden;
 `;
 
 export const AlbumTypeButton = styled.TouchableOpacity`
-    background-color: ${props => props.isSelected ? '#F75F5B' : '#280B0A'};
+    flex: 1;
+    background-color: ${props => props.isSelected ? '#C62828' : 'transparent'};
     padding: 10px 15px;
-    border-radius: 20px;
-    margin-right: 4px;
-    margin-left: 4px;
-    margin-bottom: 10px;
-    flex-basis: calc(50% - 5px);
     align-items: center;
-    justify-content: center;
-    border: 2px solid ${props => props.isSelected ? '#ffffff' : '#F75F5B'};
+    justify-content: center;   
+    border-radius: 24px;
 `;
 
 export const AlbumTypeButtonText = styled.Text`
     font-size: 14px;
-    color: ${props => props.isSelected ? '#ffffff' : '#F75F5B'};
-    font-weight: bold;
+    color: #ffffff;
+    font-family: 'Unbounded';
 `;

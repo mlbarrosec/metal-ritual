@@ -226,9 +226,9 @@ export default function AlbumOfTheDay() {
                     )}
                 </AlbumContainer>
 
-                {!albumOfTheDay && ( 
+                {!albumOfTheDay && userFavGenres.length > 0 && ( 
                     <UnlockRitualButton onPress={() => getAlbum()}>
-                        <Feather name="play" size={24} color="#fff" style={{ marginTop: 8 }} />
+                        <Feather name="play" size={24} color="#fff"  />
                         <UnlockRitualButtonText>REALIZAR RITUAL</UnlockRitualButtonText>
                     </UnlockRitualButton>
                 )}

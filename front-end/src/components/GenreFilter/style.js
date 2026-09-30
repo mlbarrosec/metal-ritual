@@ -9,19 +9,18 @@ export const GenreFilterContainer = styled.View`
 
 export const GenreFilterButton = styled.TouchableOpacity`
     flex-direction: row;
-    background-color: #280B0A;
-    padding: 10px;
-    border-radius: 5px;
+    background-color: #C62828;
+    padding: 10px;    
     align-items: center;
     justify-content: center;
-    border: 2px solid #F75F5B;
-    border-radius: 8px;
+    border-radius: 16px;
 `;
 
 export const GenreFilterButtonText = styled.Text`
-    color: #F75F5B;
+    color: #FFFFFF;
     font-size: 14px;
-    font-weight: bold;
+    font-family: 'Unbounded';
+    text-transform: uppercase;
 `;
 
 export const ModalOverlay = styled.TouchableOpacity`
@@ -47,26 +46,23 @@ export const TagsChoiseContainer = styled.View`
     flex-wrap: wrap;   
     align-items: center;
     justify-content: center;
+    gap: 12px;
 `;
 
 
 export const TagButton = styled.TouchableOpacity`
-    background-color: ${props => props.isSelected ? '#F75F5B' : '#280B0A'};
-    padding: 8px 12px;
-    border-radius: 20px;
-    margin-right: 10px;
-    margin-bottom: 10px;
-    flex-basis: calc(50% - 5px);
+    background-color: ${props => props.isSelected ? '#C62828' : 'rgba(18, 14, 21, 0.8)'};
+    padding: 12px 8px; 
+    border-radius: 16px;
     align-items: center;
     justify-content: center;
-    border: 2px solid ${props => props.isSelected ? '#ffffff' : '#F75F5B'};
-    
+    border: 2px solid ${props => props.isSelected ? 'transparent' : 'rgba(198, 40, 40, 0.2)'};   
 `;
 
 export const TagButtonText = styled.Text`
-    font-size: 12px;
-    color: ${props => props.isSelected ? '#ffffff' : '#F75F5B'};
-    font-weight: bold;
+    font-size: 11px;
+    color: #ffffff;
+    font-family: 'Unbounded';
 `;
 
 export const ModalButtonFilter = styled.TouchableOpacity`

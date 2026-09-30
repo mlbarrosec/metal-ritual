@@ -1,13 +1,13 @@
 import styled from "styled-components/native";
 
 export const MyRitualsResumeContainer = styled.View`    
-    background-color: #242424;
+    background: rgba(18, 14, 21, 0.8);
     border-radius: 10px;
     padding: 16px;
     width: 90%;
     margin-bottom: 16px;
     flex-direction: row;
-    border: 1px solid #3A3A3A;
+    border: 1.5px solid rgba(198, 40, 40, 0.4);
     align-items: center;
     justify-content: space-between;
 `;
@@ -24,7 +24,7 @@ export const TotalRitualsContainer = styled.View`
 export const TotalRitualsNumber = styled.Text`
     font-size: 24px;
     font-weight: bold;
-    color: #F75F5B;
+    color: #E53935;
 `;
 
 export const TotalRitualsText = styled.Text`
@@ -63,7 +63,7 @@ export const MediaNumericContainer = styled.View`
 
 export const MediaNumericText = styled.Text`
     font-size: 16px;
-    color: #F75F5B;
+    color: #E53935;
     font-weight: bold;
 `;
 
