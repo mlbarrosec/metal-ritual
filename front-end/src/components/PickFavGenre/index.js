@@ -153,13 +153,7 @@ export default function PickFavGenre() {
                     </TagButton>
                 ))}
 
-            </TagsChoiseContainer>     
-
-            {/* <NavigateIconButton
-                iconStyle="home"
-                navigationRoute="Álbum de Hoje"
-                ButtonText="Álbum de Hoje"
-            /> */}
+            </TagsChoiseContainer>
         </PickFavGenreContainer>
   );
 }

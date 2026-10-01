@@ -21,7 +21,7 @@ export default function MyGenres() {
         >
             <MyGenresContainer>
                 <PageHeader title="MEUS GÊNEROS" />
-                <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, alignItems: 'center', paddingBottom: insets.bottom + 110, marginTop: 16 }}>
+                <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, alignItems: 'center', paddingBottom: insets.bottom + 130, marginTop: 16 }}>
                     <PagesTitle title="MINHAS PREFERÊNCIAS" />
                     <PickFavGenre />
                 </ScrollView>

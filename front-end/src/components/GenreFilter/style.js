@@ -3,7 +3,6 @@ import styled from 'styled-components/native';
 export const GenreFilterContainer = styled.View`
     align-items: flex-end;
     justify-content: center;
-    margin-left: 8px;
     height: 40px;
 `;
 
@@ -14,11 +13,12 @@ export const GenreFilterButton = styled.TouchableOpacity`
     align-items: center;
     justify-content: center;
     border-radius: 16px;
+    min-width: 60px;
 `;
 
 export const GenreFilterButtonText = styled.Text`
     color: #FFFFFF;
-    font-size: 14px;
+    font-size: 12px;
     font-family: 'Unbounded';
     text-transform: uppercase;
 `;
@@ -30,13 +30,13 @@ export const ModalOverlay = styled.TouchableOpacity`
 `;
 
 export const ModalContainer = styled.View`
-    height: 75%;
+    height: 80%;
     align-items: center;
     background-color: #242424;
     padding: 16px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
-    padding-bottom: 32px;
+    padding-bottom: 52px;
 `;
 
 export const TagsChoiseContainer = styled.View`
@@ -46,7 +46,7 @@ export const TagsChoiseContainer = styled.View`
     flex-wrap: wrap;   
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 8px;
 `;
 
 

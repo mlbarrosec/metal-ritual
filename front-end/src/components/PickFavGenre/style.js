@@ -2,8 +2,8 @@ import styled from 'styled-components/native';
 
 export const PickFavGenreContainer = styled.View`
   flex: 1;    
-  align-items: flex-start;
-  width: 95%;
+  align-items: center;
+  width: 98%;
 `;
 
 export const ComponentTitle = styled.Text`
@@ -19,10 +19,9 @@ export const ComponentSubTitle = styled.Text`
 `;
 
 export const TagsChoiseContainer = styled.View`
-    width: 96%;
-    margin-top: 20px;
-    flex-direction: row;
-    flex-wrap: wrap;   
+  margin-top: 20px;
+  flex-direction: row;
+  flex-wrap: wrap;   
 `;
 
 export const TagButton = styled.TouchableOpacity`

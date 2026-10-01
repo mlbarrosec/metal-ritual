@@ -268,3 +268,6 @@ Melhorias Versão 1.1.0
 - Melhorias na interface do usuário
 - Ajustes Bugs encontrados
 - Nova splash screen
+
+Melhorias Versão 1.1.1
+- Recompilação de versão
