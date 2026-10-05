@@ -12,8 +12,12 @@ import { ImageBackground } from 'expo-image';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useTranslation } from 'react-i18next';
+
+// Page Home: Tela inicial do aplicativo, exibindo o álbum do dia, links de escuta e sistema de avaliação.
 export default function Home() {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   const { albumOfTheDay, userFavGenres, isAlbumOfTheDayLoading } = useContext(UserContext);
 
@@ -33,7 +37,7 @@ export default function Home() {
           style={{ flex: 1, width: '100%', backgroundColor: '#1a1a1a' }}
         >
       <HomeContainer>          
-          <PageHeader title="METAL RITUAL" /> 
+          <PageHeader title={t('translations.homeScreen.homeTitle')} /> 
 
           <HomePageContent>          
               <ScrollView
@@ -68,10 +72,9 @@ export default function Home() {
 
                 {userFavGenres.length > 0 && !albumOfTheDay && !isAlbumOfTheDayLoading &&
                   <MessageContainer>
-                    <HomePageMessage color="#E53935" uppercase={true} fontSize={30}>DESACELERE! 
-                    </HomePageMessage> 
+                    <HomePageMessage color="#E53935" uppercase={true} fontSize={30}>{t('translations.homeScreen.mainMessage')}</HomePageMessage>                    
                     <HomePageSubMessage>
-                        Deixe o mundo lá fora por alguns minutos e ouça um álbum do começo ao fim como nos velhos tempos.
+                        {t('translations.homeScreen.subMessage')}
                     </HomePageSubMessage>                    
                   </MessageContainer>
                 }

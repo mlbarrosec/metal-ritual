@@ -8,15 +8,17 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Home from '../pages/Home';
 import MyGenres from '../pages/MyGenres';
 import MyRituals from '../pages/MyRituals';
+import SuportScreen from '../pages/SuportScreen';
 
 import { AuthContext } from '../contexts/auth';
 
 import { DrawerContainer, DrawerSubtitle, DrawerImageTitle, LogoutButton, LogoutButtonText, DrawerUserPhotoContainer, DrawerUserPhoto } from '../globalStyles';
-import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons, MaterialIcons, FontAwesome } from '@expo/vector-icons';
 import { StyleSheet, View, Image, ImageBackground, ActivityIndicator } from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useTranslation } from 'react-i18next';
 
 const Drawer = createDrawerNavigator();
 
@@ -28,6 +30,7 @@ const Drawer = createDrawerNavigator();
 
 function CustomDrawerContent(props) {
     const { userProfile, signOut, removeAccount, loadingAuth } = useContext(AuthContext);
+    const { t } = useTranslation();
 
     const insets = useSafeAreaInsets();
 
@@ -50,7 +53,7 @@ function CustomDrawerContent(props) {
                         }
                     </DrawerContainer>
 
-                    <DrawerSubtitle>Bem-vindo, {userProfile?.name}</DrawerSubtitle>
+                    <DrawerSubtitle>{t('translations.navigation.greetingText')}, {userProfile?.name}</DrawerSubtitle>
 
                     {/* DrawerItemList renderiza automaticamente todas as Drawer.Screen cadastradas no Navigator.
                         O spread {...props} é obrigatório: passa o estado de navegação atual para que o item
@@ -63,7 +66,7 @@ function CustomDrawerContent(props) {
             {/* Botão de logout personalizado */}
             <LogoutButton onPress={ () => signOut() }>
                     <MaterialIcons name="logout" color={'#fff'} size={24} />
-                    <LogoutButtonText>Sair</LogoutButtonText>
+                    <LogoutButtonText>{t('translations.navigation.exitButtonText')}</LogoutButtonText>
             </LogoutButton>
 
             <LogoutButton onPress={removeAccount}>
@@ -72,7 +75,7 @@ function CustomDrawerContent(props) {
                 ) : (
                     <>
                         <MaterialIcons name="delete" color={'#fff'} size={24} />
-                        <LogoutButtonText>Remover Conta</LogoutButtonText>
+                        <LogoutButtonText>{t('translations.navigation.removeAccountButtonText')}</LogoutButtonText>
                     </>
                 )}
                 
@@ -83,9 +86,12 @@ function CustomDrawerContent(props) {
 }
 const Tab = createBottomTabNavigator();
 
+// Função MyBottomTab - Cria a estrutura de navegação do tipo bottom tab (abas inferiores)
 function MyBottomTab () {
 
     const insets = useSafeAreaInsets();
+
+    const { t } = useTranslation();
 
     return (
         <Tab.Navigator            
@@ -96,7 +102,7 @@ function MyBottomTab () {
                 tabBarShowLabel: true,
                 tabBarStyle: {
                     position: 'absolute',
-                    backgroundColor: 'rgba(18, 14, 21, 0.8)', // 80% de opacidade
+                    backgroundColor: 'rgba(18, 14, 21, 0.8)',
                     bottom: insets.bottom,
                     marginLeft: 16,
                     marginRight: 16,
@@ -115,7 +121,7 @@ function MyBottomTab () {
             }}
         >
             <Tab.Screen 
-                name="Álbum" 
+                name={t('translations.navigation.tabNames.album')} 
                 component={Home} 
                 options={{
                     tabBarIcon: ({ color, size }) => (
@@ -125,7 +131,7 @@ function MyBottomTab () {
             />
 
              <Tab.Screen 
-                name="Rituais" 
+                name={t('translations.navigation.tabNames.rituals')} 
                 component={MyRituals} 
                 options={{
                     tabBarLabelStyle: {
@@ -147,7 +153,7 @@ function MyBottomTab () {
 
 
             <Tab.Screen 
-                name="Gêneros" 
+                name={t('translations.navigation.tabNames.genres')} 
                 component={MyGenres} 
                 options={{
                     tabBarIcon: ({ color, size }) => (
@@ -160,7 +166,9 @@ function MyBottomTab () {
     );
 }
 
+// drawer navigator: cria a estrutura de navegação do tipo drawer (menu lateral)
 export default function AppRoutes() {
+    const { t } = useTranslation();
     return (
         <Drawer.Navigator
             drawerContent={(props) => <CustomDrawerContent {...props} />}
@@ -182,20 +190,30 @@ export default function AppRoutes() {
                     marginVertical: 4,
                 },
                 
-                drawerActiveBackgroundColor: '#333333',
+                drawerActiveBackgroundColor: 'rgba(51, 51, 51, 0.8)',
                 drawerActiveTintColor: '#fff',
                 drawerInactiveTintColor: '#121212',
-                drawerInactiveBackgroundColor: '#333333',
+                drawerInactiveBackgroundColor: 'rgba(51, 51, 51, 0.8)',
                 
             }}
         >            
-            <Drawer.Screen name="Álbum do dia" component={MyBottomTab} 
-            options={{ 
-                headerShown: false,
-                drawerIcon: ({ color, size }) => (
-                    <Ionicons name="disc" color={'#fff'} size={24} />
-                )
-            }} />            
+            <Drawer.Screen name={t('translations.navigation.albumOfTheDayText')} 
+            component={MyBottomTab} 
+                options={{ 
+                    headerShown: false,
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="disc" color={'#fff'} size={22} />
+                    )
+                }} />
+
+            <Drawer.Screen name={t('translations.navigation.suportText')} 
+            component={SuportScreen} 
+                options={{ 
+                    headerShown: false,
+                    drawerIcon: ({ color, size }) => (
+                        <FontAwesome name="paypal" color={'#fff'} size={22} />
+                    )
+                }} />   
         </Drawer.Navigator>
     );
 };
@@ -248,6 +266,5 @@ const styles = StyleSheet.create({
  * - Drawer.Screen: Define cada tela que pode ser acessada pelo menu
  *   (name: identificador único, component: componente a renderizar)
  */
-
 
 

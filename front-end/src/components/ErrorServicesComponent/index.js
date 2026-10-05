@@ -1,6 +1,7 @@
 import { ErrorServicesContainer, ErrorServicesText } from './style';
 import { Feather } from '@expo/vector-icons';
 
+// Componente para exibir mensagens de erro e instruções relacionadas a serviços
 export default function ErrorServicesComponent({ errorMessage, instructions }) {
     return (
         <ErrorServicesContainer>

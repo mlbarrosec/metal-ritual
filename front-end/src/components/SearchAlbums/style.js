@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 
 export const SearchAlbumsContainer = styled.View`
-    min-width: 260px;
+    min-width: 240px;
     height: 40px;
     border: 1px solid #3A3A3A;
     border-radius: 10px;

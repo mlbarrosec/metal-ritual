@@ -12,6 +12,8 @@ import * as SplashScreen from 'expo-splash-screen';
 
 import {  useFonts } from 'expo-font';
 
+import './src/i18n'; // importa a configuração do i18next para internacionalização
+
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {

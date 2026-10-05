@@ -176,15 +176,32 @@ _____________________________________________________________________
 
 Splash Screen
 
-expo-splash-screen
-  - Permite personalizar a tela de splash do aplicativo
-  - npx expo install expo-splash-screen
 
+expo-splash-screen
+  - A splash screen é a tela exibida enquanto o aplicativo é iniciado e seus recursos são carregados, oferecendo uma transição visual antes da primeira tela.
+  - A biblioteca expo-splash-screen permite configurar e personalizar essa tela no Expo/React Native, controlar sua exibição e ocultá-la quando o aplicativo estiver pronto.
+  - npx expo install expo-splash-screen
 _____________________________________________________________________
 
 Fonts
- expo font
- - npx expo install expo-font
+ Expo font
+ 
+  - Permite adicionar e carregar fontes personalizadas no aplicativo Expo/React Native.
+  - npx expo install expo-font
+_____________________________________________________________________
+
+
+Localização de idioma
+  Expo Localization
+
+  Biblioteca da Expo para acessar o idioma e a região do dispositivo, permitindo adaptar textos, datas e formatação da aplicação conforme a localização do usuário.
+  - npx expo install expo-localization
+
+  
+  - **i18next:** biblioteca de internacionalização responsável por gerenciar traduções, idiomas e recursos de texto da aplicação, permitindo alternar o idioma e organizar as mensagens traduzidas.
+  - **react-i18next:** integração do i18next com React e React Native, disponibilizando hooks e componentes para utilizar as traduções diretamente nas telas e nos componentes.
+  
+  - npm install i18next react-i18next
 _____________________________________________________________________
 
 Cores Projeto:
@@ -231,6 +248,13 @@ _____________________________________________________________________
 
 _____________________________________________________________________
 
+Links doações:
+
+ BRL: https://www.paypal.com/donate/?business=6KN5GGJHU7BN2&no_recurring=0&item_name=Apoie+o+projeto%21+Toda+contribui%C3%A7%C3%A3o+paga+os+servidores+e+mant%C3%A9m+o+app+sem+an%C3%BAncios.+Muito+obrigado+pelo+apoio%21+%F0%9F%A4%98&currency_code=BRL
+
+USD: https://www.paypal.com/donate/?business=6KN5GGJHU7BN2&no_recurring=0&item_name=Support+the+project%21+Every+contribution+pays+for+the+servers+and+keeps+the+app+ad-free.+Thanks+a+lot+for+the+support%21+%F0%9F%A4%98&currency_code=USD
+____________________________________________________________________
+
 Versões, melhorias e atualizações
 
 Melhorias Versão 1.0.1
@@ -271,3 +295,9 @@ Melhorias Versão 1.1.0
 
 Melhorias Versão 1.1.1
 - Recompilação de versão
+
+Melhorias Versão 1.1.2
+- Localização de linguagem ( Inglês e Portugues)
+- Página para doação paypal
+- 
+ 

@@ -26,4 +26,5 @@ export const TitleLine = styled.View`
 export const PageTitle = styled.Text`
     font-size: 16px;
     color: #f6f6f6;
+    text-transform: uppercase;
 `;

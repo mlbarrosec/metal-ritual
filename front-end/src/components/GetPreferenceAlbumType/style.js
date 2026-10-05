@@ -22,6 +22,7 @@ export const AlbumTypeSubtitle = styled.Text`
     color: ${props => props.color || '#FFFFFF'};
     margin-bottom: 8px;
     font-weight: ${props => props.fontWeight || 'normal'};
+    text-transform: ${props => props.upperCase ? 'uppercase' : 'none'};
 `;
 
 export const AlbumChoiseContainer = styled.View`

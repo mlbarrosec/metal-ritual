@@ -12,4 +12,7 @@ export const ErrorServicesText = styled.Text`
     color: #F75F5B;
     font-size: 14px;
     font-weight: bold;
+    width: 250px;
+    text-align: center;
+    margin-top: 5px;
 `;

@@ -44,6 +44,7 @@ import { db } from '../../firebase/firebaseConnection';
 import { AuthContext } from '../../contexts/auth';
 import { UserContext } from '../../contexts/userContext';
 import { doc, deleteDoc } from 'firebase/firestore';
+import { useTranslation } from 'react-i18next';
 
 // Essa função tenta abrir uma URL externa (como Spotify ou YouTube) usando o navegador ou app compatível
 // informando que o link não pode ser aberto, e também trata erros inesperados com uma mensagem ao usuário.
@@ -65,6 +66,8 @@ export default function AlbumCard({ album }) {
     const { getListOfAlbumsFromUser } = useContext(UserContext)
     const [ deleteModal, setDeleteModal] = useState(false);
     const [ albumDeleted, setAlbumDeleted] = useState(null);
+
+    const { t } = useTranslation();
 
     const showCardOption = () => {        
         setModalVisible(true);
@@ -149,19 +152,19 @@ export default function AlbumCard({ album }) {
             <AlbumCardImage source={{ uri: album ? album.AlbumImage : null }} />
 
             <AlbumCardInfo>
-                <AlbumCardName>{album ? album.AlbumTitle : 'Nome desconhecido'}</AlbumCardName>
-                <ArtistName>{album ? album.AlbumArtist: 'Artista desconhecido'}</ArtistName>
+                <AlbumCardName>{album ? album.AlbumTitle : t('translations.ritualsScreen.noAlbumNameMessage')}</AlbumCardName>
+                <ArtistName>{album ? album.AlbumArtist: t('translations.ritualsScreen.noArtistMessage')}</ArtistName>
                 
                 <TagGenre>
                     <TagGenreText >
-                        {album ? album.AlbumGenre : 'Gênero desconhecido'}
+                        {album ? album.AlbumGenre : t('translations.ritualsScreen.noGenreMessage')}
                     </TagGenreText>
                 </TagGenre>
                 
                 <ReleaseDateContainer>
                     <Feather name="calendar" size={16} color="#a5a5a5" />
                     <ReleaseDateText>
-                        {album ? album.AlbumReleaseDate : 'Data desconhecida'}
+                        {album ? album.AlbumReleaseDate : t('translations.ritualsScreen.noReleaseDateMessage')}
                     </ReleaseDateText>
                 </ReleaseDateContainer>
             </AlbumCardInfo>
@@ -194,31 +197,31 @@ export default function AlbumCard({ album }) {
                         <ModalBar />
                     
                         <OptionsModalTitle>
-                            O que você deseja fazer com esse Ritual?
+                            {t('translations.ritualsScreen.albumCardModalTitle')}
                         </OptionsModalTitle>
 
                         <OptionsCardContainer>
                             <OptionButtom onPress={handleShare}>
-                                <OptionText>Compartilhar</OptionText>
+                                <OptionText>{t('translations.ritualsScreen.shareModalButtonText')}</OptionText>
                                 <Feather name="share-2" size={24} color="#FFFFFF" />
                             </OptionButtom>
 
                             {album.AlbumListenLink && (
                                 <OptionButtom onPress={() => goToLink(album.AlbumListenLink)}>
-                                    <OptionText>Ouvir no Spotify</OptionText>
+                                    <OptionText>{t('translations.ritualsScreen.listenToText')} Spotify</OptionText>
                                     <FontAwesome name="spotify" size={24} color="#FFFFFF" />
                                 </OptionButtom>
                             )}
 
                             {album.AlbumYoutubeLink && (
                                 <OptionButtom onPress={() => goToLink(album.AlbumYoutubeLink)}>
-                                    <OptionText>Ouvir no YouTube Music</OptionText>
+                                    <OptionText>{t('translations.ritualsScreen.listenToText')} YouTube Music</OptionText>
                                     <FontAwesome name="youtube-play" size={24} color="#FFFFFF" />
                                 </OptionButtom>
                             )}
 
                             <OptionButtom onPress={() => excluirRitual(album)}>
-                                <OptionText>Excluir Ritual</OptionText>
+                                <OptionText>{t('translations.ritualsScreen.deleteRitualButtonText')}</OptionText>
                                 <Feather name="trash-2" size={24} color="#FFFFFF" />
                             </OptionButtom>
                             

@@ -6,10 +6,12 @@ import { Feather } from '@expo/vector-icons';
 import { Modal } from 'react-native';
 
 import PagesTitle from '../PagesTitle';
+import { useTranslation } from 'react-i18next';
 
 export default function GenreFilter({ setGenreFilter }) {
     const [modalVisible, setModalVisible] = useState(false);
     const [selectedGenres, setSelectedGenres] = useState([]);
+    const { t } = useTranslation();
 
     const avaiableGenres = [
         {
@@ -129,7 +131,7 @@ export default function GenreFilter({ setGenreFilter }) {
         <GenreFilterContainer>
             <GenreFilterButton onPress={() => setModalVisible(true)}>
                 <Feather name="filter" size={16} color="#FFFFFF" style={{ marginRight: 8 }} />
-                <GenreFilterButtonText>Filtrar</GenreFilterButtonText>                
+                <GenreFilterButtonText>{t('translations.ritualsScreen.filterButtonText')}</GenreFilterButtonText>                
             </GenreFilterButton>
 
             <Modal
@@ -140,7 +142,7 @@ export default function GenreFilter({ setGenreFilter }) {
             >
                 <ModalOverlay onPress={() => setModalVisible(false)}>
                     <ModalContainer>
-                        <PagesTitle title="Filtrar por Gênero" />
+                        <PagesTitle title={t('translations.ritualsScreen.filterModalTitle')} />
 
                         <TagsChoiseContainer>
                             {avaiableGenres.map((genre) => (
@@ -159,7 +161,7 @@ export default function GenreFilter({ setGenreFilter }) {
 
                         <ModalButtonFilter onPress={() => setModalVisible(false)}>
                             <Feather name="check" size={16} color="#ffffff" style={{ marginRight: 8 }} />
-                            <ModalButtonFilterText>Aplicar Filtro</ModalButtonFilterText>
+                            <ModalButtonFilterText>{t('translations.ritualsScreen.applyFilterButtonText')}</ModalButtonFilterText>
                         </ModalButtonFilter>
 
                     </ModalContainer>                     
