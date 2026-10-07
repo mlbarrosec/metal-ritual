@@ -5,6 +5,8 @@ import { SupportContainer, SupportScreenDescription, SupportScreenTitle, Support
 import { ImageBackground } from 'expo-image';
 import { Image, Linking, Alert } from 'react-native';
 
+import BuyMeACoffeeButton from '../../components/BuyMeACoffeeButton';
+
 export default function SuportScreen() {
     const { t, i18n } = useTranslation();
 
@@ -43,6 +45,8 @@ export default function SuportScreen() {
                     <Image source={require('../../assets/imgs/paypal-icon.png')} style={{ width: 24, height: 24 }} />
                     <SupportButtonText>{t('translations.suportScreen.donateButtonText')}</SupportButtonText>
                 </SupportButton>
+
+                <BuyMeACoffeeButton />
 
                 <SupportScreenDescription>
                     {t('translations.suportScreen.thanksDonateMessage')}

@@ -22,6 +22,7 @@ export default function App() {
     'Unbounded': require('./src/assets/fonts/Unbounded-Regular.ttf'),
     'Unbounded-Bold': require('./src/assets/fonts/Unbounded-Bold.ttf'),
     'Unbounded-Italic': require('./src/assets/fonts/Unbounded-Light.ttf'),
+    'Cookie-Regular': require('./src/assets/fonts/Cookie-Regular.ttf')
   })
 
   // callback esperando as fontes carregarem antes de esconder a tela de splash

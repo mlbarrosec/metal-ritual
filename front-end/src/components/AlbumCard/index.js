@@ -63,8 +63,7 @@ export default function AlbumCard({ album }) {
     const [modalVisible, setModalVisible] = useState(false);
     const [isCapturing, setIsCapturing] = useState(false);
     const { user } = useContext(AuthContext);
-    const { getListOfAlbumsFromUser } = useContext(UserContext)
-    const [ deleteModal, setDeleteModal] = useState(false);
+    const { getListOfAlbumsFromUser } = useContext(UserContext)    
     const [ albumDeleted, setAlbumDeleted] = useState(null);
 
     const { t } = useTranslation();
@@ -133,7 +132,6 @@ export default function AlbumCard({ album }) {
             }
             setAlbumDeleted(tempAlbumDeleted);
             setModalVisible(false)
-            setDeleteModal(true)
             getListOfAlbumsFromUser();
         } catch (error) {
             let deletedAlbumMsg = `Ocorreu um erro ao tentar excluir o ritual: ${album.AlbumTitle}`;
@@ -142,7 +140,6 @@ export default function AlbumCard({ album }) {
                 deletedAlbumMsg
             });
             setModalVisible(false);
-            setDeleteModal(true);
             console.log('Erro ao excluir Documento:', error);
         }
     };
@@ -232,52 +229,6 @@ export default function AlbumCard({ album }) {
                     
             </Modal>
 
-
-             <Modal
-                animationType='slide'
-                transparent={true}
-                visible={deleteModal}
-                onRequestClose={() => {
-                    setDeleteModal(!deleteModal);
-                }}
-            >
-                <ModalOverlay onPress={() => setDeleteModal(false)}>
-                    <ModalContainer onStartShouldSetResponder={() => true}>
-                        <ImageBackground
-                            source={require('../../assets/imgs/modal-background.png')}
-                            style={{ width:'101%', flex: 1, alignItems: 'center', justifyContent: 'center' }}
-                            imageStyle={{ opacity: 0.8 }}
-                        >
-                        
-                            <ModalBar />
-
-                            <OptionsModalTitle>
-                                {albumDeleted && (
-                                    albumDeleted.deletedAlbumMsg
-                                )}                            
-                            </OptionsModalTitle>
-
-                            <OptionsCardContainer>
-                                <DeletedAlbumImage source={{ uri: albumDeleted ? albumDeleted.AlbumImage : null }} />
-
-                                <DeletedAlbumName>
-                                    {albumDeleted && (
-                                        albumDeleted.AlbumTitle
-                                    )}
-                                </DeletedAlbumName>
-
-                                <DeletedAlbumArtist>
-                                    {albumDeleted && (
-                                        albumDeleted.AlbumArtist
-                                    )}
-                                </DeletedAlbumArtist>
-                            </OptionsCardContainer>
-
-                        </ImageBackground>
-                    </ModalContainer>
-                </ModalOverlay>
-
-            </Modal>
 
             {isCapturing && (
                 <ShareComponent

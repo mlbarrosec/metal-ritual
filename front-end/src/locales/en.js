@@ -30,7 +30,9 @@ export default {
             passwordMismatch: "Passwords do not match!",
             passwordInvalid: "Invalid password!",
             emailInvalid: "Invalid e-mail!",
-            failedToFetchAlbum: "Failed to fetch the album of the day!"
+            failedToFetchAlbum: "Failed to fetch the album of the day!",
+            errorText: "Error",
+            errorOpenLinkMessage: "The page could not be opened"
         },
         instructions: {
             invalidEmail: "Please enter a valid e-mail.",
@@ -103,10 +105,11 @@ export default {
         },
         suportScreen: {
             pageTitle: "Support",
-            supportTitle: "Support Metal Ritual",
-            supportDescription: "Metal Ritual is free and ad-free and it will always be! But if you want to support the project, consider making a donation. Your contribution helps keep the app running and improves the experience for all users.",
+            supportTitle: "Support the project",
+            supportDescription: "Metal Ritual is completely free, has no ads, and always will be! But keeping the app up and running comes with real, ongoing costs like server hosting, databases, and infrastructure. If you want to support the project and help us cover these bills, please consider donating. Your contribution is vital to keep the app alive and bring new features to everyone.",
             donateButtonText: "Donate",            
-            thanksDonateMessage: "Thank you for keeping the ritual alive!"
+            thanksDonateMessage: "Thank you for keeping the Ritual alive!",
+            buyMeACoffeeButtonText: "Buy me a beer"
         }
     }
 }

@@ -1,8 +1,9 @@
 import React, { useContext } from 'react';
 import { createDrawerNavigator, 
     DrawerContentScrollView, 
-    DrawerItemList } from '@react-navigation/drawer';
+    DrawerItemList, DrawerItem } from '@react-navigation/drawer';
 
+import { DrawerActions } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import Home from '../pages/Home';
@@ -19,6 +20,7 @@ import { StyleSheet, View, Image, ImageBackground, ActivityIndicator } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTranslation } from 'react-i18next';
+import { useNavigation } from '@react-navigation/native';
 
 const Drawer = createDrawerNavigator();
 
@@ -33,7 +35,10 @@ function CustomDrawerContent(props) {
     const { t } = useTranslation();
 
     const insets = useSafeAreaInsets();
-
+    const navigation = useNavigation();
+    const albumRouteName = t('translations.navigation.albumOfTheDayText');
+    const isAlbumRouteFocused = props.state.routes[props.state.index]?.name === albumRouteName;
+    
     return (
         // DrawerContentScrollView: container com scroll que mantém o comportamento nativo do drawer
         <View style={{ flex: 1, flexDirection: 'column' , paddingBottom: insets.bottom }}>
@@ -54,6 +59,33 @@ function CustomDrawerContent(props) {
                     </DrawerContainer>
 
                     <DrawerSubtitle>{t('translations.navigation.greetingText')}, {userProfile?.name}</DrawerSubtitle>
+
+                    <DrawerItem
+                        label={albumRouteName}
+                        icon={() => <Ionicons name="disc" color="#fff" size={22} />}
+                        focused={isAlbumRouteFocused}
+                        activeTintColor="#fff"
+                        inactiveTintColor="#121212"
+                        activeBackgroundColor="rgba(51, 51, 51, 0.8)"
+                        inactiveBackgroundColor="rgba(51, 51, 51, 0.8)"
+                        labelStyle={{
+                            fontSize: 14,
+                            color: '#fff',
+                            fontFamily: 'Unbounded',
+                        }}
+                        style={{
+                            borderRadius: 8,
+                            marginHorizontal: 8,
+                            marginVertical: 4,
+                        }}
+                        onPress={() => {
+                            navigation.navigate(
+                                albumRouteName,
+                                { screen: t('translations.navigation.tabNames.album') }
+                            );
+                            navigation.dispatch(DrawerActions.closeDrawer());
+                        }}
+                    />
 
                     {/* DrawerItemList renderiza automaticamente todas as Drawer.Screen cadastradas no Navigator.
                         O spread {...props} é obrigatório: passa o estado de navegação atual para que o item
@@ -94,7 +126,8 @@ function MyBottomTab () {
     const { t } = useTranslation();
 
     return (
-        <Tab.Navigator            
+        <Tab.Navigator
+            initialRouteName={t('translations.navigation.tabNames.album')}
             screenOptions={{
                 headerShown: false,
                 tabBarActiveTintColor: '#E53935',
@@ -198,9 +231,10 @@ export default function AppRoutes() {
             }}
         >            
             <Drawer.Screen name={t('translations.navigation.albumOfTheDayText')} 
-            component={MyBottomTab} 
+                component={MyBottomTab} 
                 options={{ 
                     headerShown: false,
+                    drawerItemStyle: { display: 'none' },
                     drawerIcon: ({ color, size }) => (
                         <Ionicons name="disc" color={'#fff'} size={22} />
                     )
@@ -266,5 +300,3 @@ const styles = StyleSheet.create({
  * - Drawer.Screen: Define cada tela que pode ser acessada pelo menu
  *   (name: identificador único, component: componente a renderizar)
  */
-
-

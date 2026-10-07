@@ -253,7 +253,17 @@ Links doações:
  BRL: https://www.paypal.com/donate/?business=6KN5GGJHU7BN2&no_recurring=0&item_name=Apoie+o+projeto%21+Toda+contribui%C3%A7%C3%A3o+paga+os+servidores+e+mant%C3%A9m+o+app+sem+an%C3%BAncios.+Muito+obrigado+pelo+apoio%21+%F0%9F%A4%98&currency_code=BRL
 
 USD: https://www.paypal.com/donate/?business=6KN5GGJHU7BN2&no_recurring=0&item_name=Support+the+project%21+Every+contribution+pays+for+the+servers+and+keeps+the+app+ad-free.+Thanks+a+lot+for+the+support%21+%F0%9F%A4%98&currency_code=USD
-____________________________________________________________________
+_____________________________________________________________________
+
+Buy me a coffee - > 
+ Platform to receive donations
+
+  - Link : https://www.buymeacoffee.com/mlbarrosec
+
+  - Code Stripe: Recovery: vysm-tyrd-bsog-kbpv-cqmw
+
+______________________________________________________________________
+
 
 Versões, melhorias e atualizações
 
@@ -297,7 +307,6 @@ Melhorias Versão 1.1.1
 - Recompilação de versão
 
 Melhorias Versão 1.1.2
-- Localização de linguagem ( Inglês e Portugues)
+- Localização de Linguagem ( Inglês e Portugues)
 - Página para doação paypal
-- 
  
