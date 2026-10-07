@@ -1,3 +1,4 @@
+// Pagina de cadastro de usuário (SignUpScreen) em React Native, responsável por renderizar a interface de cadastro e lidar com a lógica de validação e envio dos dados do usuário para o backend.
 import React, { useContext, useState } from "react";
 import { useNavigation } from '@react-navigation/native';
 import { Platform, ActivityIndicator, Alert } from "react-native";
@@ -9,6 +10,8 @@ import Logo from "../../components/Logo";
 
 import { AuthContext } from "../../contexts/auth";
 import ErrorServicesComponent from "../../components/ErrorServicesComponent";
+
+import { useTranslation } from 'react-i18next';
 
 export default function SignUpScreen() {
 
@@ -22,6 +25,10 @@ export default function SignUpScreen() {
   const [passwordIsValid, setPasswordIsValid] = useState(false);
   const [isEmailValid, setIsEmailValid] = useState(false);
 
+  const { t } = useTranslation();
+
+  // Função para lidar com o cadastro do usuário
+  // Valida os campos de e-mail, senha e confirmação de senha antes de chamar a função de cadastro do contexto AuthContext.
   async function handleSignUp () {
 
     if(!isEmailValid) {     
@@ -46,6 +53,8 @@ export default function SignUpScreen() {
 
   }
 
+  // Função para validar a senha do usuário
+  // Verifica se a senha atende aos critérios de validação (mínimo de 6 caracteres) e atualiza o estado correspondente.
   function validatePassword(password) {
 
     if(password.length < 6) {      
@@ -57,6 +66,8 @@ export default function SignUpScreen() {
     setPassword(password);
   }
 
+  // Função para validar o formato do e-mail usando uma expressão regular
+  // Retorna true se o e-mail for válido, caso contrário, retorna false.
   function validateEmail(text) {
     let email = text;
     let regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
@@ -64,21 +75,22 @@ export default function SignUpScreen() {
     return regex.test(email);
   }
   
+  // Função para determinar qual mensagem de erro deve ser exibida com base no estado atual do formulário
   function getActiveError() {
     if (errorRegisterStatus !== null) {
-      return { message: "Falha no cadastro!", instructions: `${errorRegisterStatus}` };
+      return { message: t('translations.errorMessages.registerFailed'), instructions: `${errorRegisterStatus}` };
     }
 
     if(password !== confirmPassword && confirmPassword !== '') {
-      return { message: "As senhas não coincidem!", instructions: "Por favor, verifique sua senha." };
+      return { message: t('translations.errorMessages.passwordMismatch'), instructions: t('translations.instructions.passwordMismatch') };
     }
 
     if(!passwordIsValid && password !== '') {
-      return { message: "Senha inválida!", instructions: "A senha deve ter no mínimo 6 caracteres." };
+      return { message: t('translations.errorMessages.passwordInvalid'), instructions: t('translations.instructions.passwordInvalid') };
     }
 
     if(!isEmailValid && email !== '') {
-      return { message: "E-mail inválido!", instructions: "Por favor, insira um e-mail válido." };
+      return { message: t('translations.errorMessages.emailInvalid'), instructions: t('translations.instructions.emailInvalid') };
     }
 
     return null;
@@ -91,11 +103,11 @@ export default function SignUpScreen() {
       <Container behavior={Platform.OS === 'ios' ? 'padding' : ''} enabled>
         <Logo size="medium" />
         
-        <PageTitle>Cadastro</PageTitle>
+        <PageTitle>{t('translations.authScreens.register.title')}</PageTitle>
 
         <AreaInput>
           <Input 
-            placeholder="Digite seu nome"
+            placeholder={t('translations.authScreens.register.namePlaceholder')}
             placeholderTextColor="#3a3a3a"
             value={name}
             onChangeText={(text) => { setName(text); setErrorRegisterStatus(null); }}
@@ -104,7 +116,7 @@ export default function SignUpScreen() {
         
         <AreaInput>
           <Input 
-            placeholder="Digite seu e-mail"
+            placeholder={t('translations.authScreens.register.emailPlaceholder')}
             placeholderTextColor="#3a3a3a"
             value={email}
             onChangeText={(text) => {
@@ -117,7 +129,7 @@ export default function SignUpScreen() {
 
         <AreaInput>
           <Input 
-            placeholder="Digite sua senha"
+            placeholder={t('translations.authScreens.register.passwordPlaceholder')}
             placeholderTextColor="#3a3a3a"
             value={password}
             onChangeText={(text) => { validatePassword(text); setErrorRegisterStatus(null); }}
@@ -127,7 +139,7 @@ export default function SignUpScreen() {
 
         <AreaInput>
           <Input 
-            placeholder="Confirme sua senha"
+            placeholder={t('translations.authScreens.register.confirmPasswordPlaceholder')}
             placeholderTextColor="#3a3a3a"
             value={confirmPassword}
             onChangeText={(text) => { setConfirmPassword(text); setErrorRegisterStatus(null); } }
@@ -139,7 +151,7 @@ export default function SignUpScreen() {
           {loadingAuth ? 
             <ActivityIndicator style={{ padding: 10 }} size={20} color="#fff" />
           : 
-            <ButtonText>Cadastrar</ButtonText>
+            <ButtonText>{t('translations.authScreens.register.signUpButtonText')}</ButtonText>
           }
         </SubmitButton>
 
@@ -151,7 +163,7 @@ export default function SignUpScreen() {
         )}
 
         <LinkButton onPress={() => navigation.navigate('SignInScreen')}>
-          <LinkText>Já possui uma conta? Faça login</LinkText>
+          <LinkText>{t('translations.authScreens.register.signUpLinkText')}</LinkText>
         </LinkButton>
 
       </Container>

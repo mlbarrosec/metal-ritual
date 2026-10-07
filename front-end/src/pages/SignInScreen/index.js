@@ -1,3 +1,4 @@
+// Tela de login do aplicativo, onde o usuário pode inserir suas credenciais para acessar sua conta.
 import React, { useState, useContext } from 'react';
 import { Platform, ActivityIndicator, Keyboard } from 'react-native';
 
@@ -21,6 +22,8 @@ import ErrorServicesComponent from '../../components/ErrorServicesComponent';
 import { useNavigation } from '@react-navigation/native';
 import { AuthContext } from '../../contexts/auth';
 
+import { useTranslation } from 'react-i18next';
+
 export default function SignInScreen() {
 
   const navigation = useNavigation();
@@ -30,6 +33,10 @@ export default function SignInScreen() {
 
   const { signIn, loadingAuth, setLoadingAuth, loginFailed, setLoginFailed , loginWithGoogle, setLoadingGoogleAuth, loadingGoogleAuth } = useContext(AuthContext);
 
+  const { t } = useTranslation();
+
+  // Função para lidar com o login do usuário
+  // Utiliza as funções de autenticação do contexto AuthContext para realizar o login com e-mail e senha.
   function handleLogin() {
     if (emailField === '' || passwordField === '')  return;
 
@@ -42,11 +49,14 @@ export default function SignInScreen() {
     signIn(emailField, passwordField);
   };
 
+  // Função para lidar com o login do usuário usando o Google
+  // Utiliza as funções de autenticação do contexto AuthContext para realizar o login com a conta do Google.
   function handleLoginWithGoogle() {
     setLoadingGoogleAuth(true);
     loginWithGoogle();
   }
 
+  // Função para validar o formato do e-mail usando uma expressão regular
   function validateEmail(text) {
     let email = text;
     let regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
@@ -60,11 +70,11 @@ export default function SignInScreen() {
 
         <Logo size="medium" />
 
-        <PageTitle>Login</PageTitle>
+        <PageTitle>{t('translations.authScreens.login.title')}</PageTitle>
 
         <AreaInput>
             <Input
-                placeholder="Digite seu e-mail"
+                placeholder={t('translations.authScreens.login.emailPlaceholder')}
                 placeholderTextColor="#3a3a3a"
                 value={emailField}
                 onChangeText={(text) => {    
@@ -77,7 +87,7 @@ export default function SignInScreen() {
 
         <AreaInput>
             <Input
-                placeholder="Digite sua senha"
+                placeholder={t('translations.authScreens.login.passwordPlaceholder')}
                 placeholderTextColor="#3a3a3a"
                 value={passwordField}
                 onChangeText={(text) => setPasswordField(text)}
@@ -89,24 +99,24 @@ export default function SignInScreen() {
             {loadingAuth ? (
               <ActivityIndicator style={{ padding: 10 }} size={20} color="#fff" />
             ) : (
-              <ButtonText>Let´s Go</ButtonText>
+              <ButtonText>{t('translations.authScreens.login.signInButtonText')}</ButtonText>
             )}
         </SubmitButton>
 
         <LinkButton onPress= { () => navigation.navigate('ForgotPassword') }>
-            <LinkText>Esqueci minha senha!</LinkText>
+            <LinkText>{t('translations.authScreens.login.forgotPasswordLinkText')}</LinkText>
         </LinkButton>
 
         {loginFailed && (
-          <ErrorServicesComponent errorMessage="Falha ao fazer login!" instructions="Verifique seu e-mail e senha." />
+          <ErrorServicesComponent errorMessage={t('translations.errorMessages.loginFailed')} instructions={t('translations.instructions.loginFailed')} />
         )}
 
         {isEmailValid === false && emailField !== '' && (
-          <ErrorServicesComponent errorMessage="E-mail inválido!" instructions="Por favor, insira um e-mail válido." />
+          <ErrorServicesComponent errorMessage={t('translations.errorMessages.invalidEmail')} instructions={t('translations.instructions.invalidEmail')} />
         )}
 
         <LinkButton onPress= { () => navigation.navigate('SignUpScreen') }>
-            <LinkText>Criar uma conta!</LinkText>
+            <LinkText>{t('translations.authScreens.login.signUpLinkText')}</LinkText>
         </LinkButton>        
 
         <LoginButtonContainer>
@@ -117,7 +127,7 @@ export default function SignInScreen() {
                 ) : (
                   <>
                     <GoogleIcon source={require('../../assets/imgs/google-icon.png')} />
-                    <LoginGoogleButtonText>Login com Google</LoginGoogleButtonText>
+                    <LoginGoogleButtonText>{t('translations.authScreens.login.googleSignInButtonText')}</LoginGoogleButtonText>
                   </>
                 )}                  
               </LoginGoogleButton>

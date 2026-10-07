@@ -1,4 +1,3 @@
-
 /**
  * Componente ListenLinkBox
  * 
@@ -17,6 +16,8 @@ import { Linking, Alert } from 'react-native';
 
 import { Feather } from '@expo/vector-icons';
 
+import { useTranslation } from 'react-i18next';
+
 const PlatformIcons = {
     Spotify: require('../../assets/imgs/Spotify_Primary_Logo_RGB_Green.png'),
     Youtube: require('../../assets/imgs/youtube-music-icon.png'),
@@ -24,7 +25,9 @@ const PlatformIcons = {
 
 export default function ListenLinkBox({ platform, link }) {
 
-    let linkText = `Ouça no ${platform}`;
+    const { t } = useTranslation();
+
+    let linkText = `${t('translations.homeScreen.listenToText')} ${platform}`;
     let iconSource = PlatformIcons[platform] || require('../../assets/imgs/skull-circle-icon.png');
    
     async function goToLink(url) {
@@ -34,7 +37,6 @@ export default function ListenLinkBox({ platform, link }) {
             Alert.alert(`Ocorreu um erro ao tentar abrir o link: ${url}`);
         }
     }
-
 
     return (
         <ListenLinkBoxContainer>

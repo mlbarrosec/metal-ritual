@@ -15,6 +15,7 @@ export const Title = styled.Text`
     color: #fff;
     text-align: center;
     font-family: 'Unbounded-Bold';
+    text-transform: uppercase;
 `;
 
 export const IconHeader = styled.Image`    

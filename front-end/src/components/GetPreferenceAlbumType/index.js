@@ -3,9 +3,13 @@ import { AlbumTypeContainer, AlbumTypeTitle, AlbumTypeSubtitle, AlbumChoiseConta
 import { UserContext } from '../../contexts/userContext';
 import { AuthContext } from '../../contexts/auth';
 
+import { useTranslation } from 'react-i18next';
+
 export default function GetPreferenceAlbumType() {
     const { isUnderGround, setIsUnderGround, updateIsUnderGroundStatus } = useContext(UserContext);
     const { user } = useContext(AuthContext);
+
+    const { t } = useTranslation();
 
     function handleAlbumTypeSelection(value) {
         setIsUnderGround(value);
@@ -14,9 +18,11 @@ export default function GetPreferenceAlbumType() {
 
     return (
         <AlbumTypeContainer>
-            <AlbumTypeTitle>Escolha seu tipo de Álbum</AlbumTypeTitle>
-            <AlbumTypeSubtitle color="#94A3B8">Essa escolha vai influenciar as recomendações de álbuns de metal que você receberá. </AlbumTypeSubtitle>
-            <AlbumTypeSubtitle color="#E53935" fontWeight="bold">VOCÊ PREFERE?</AlbumTypeSubtitle>
+            <AlbumTypeTitle>{t('translations.myGenresScreen.albumTypeTitle')}</AlbumTypeTitle>
+            <AlbumTypeSubtitle color="#94A3B8">{t('translations.myGenresScreen.albumTypeSubtitle')}</AlbumTypeSubtitle>
+            <AlbumTypeSubtitle color="#E53935" fontWeight="bold" upperCase={true}>
+                {t('translations.myGenresScreen.albumTypeQuestion')}
+            </AlbumTypeSubtitle>
 
             <AlbumChoiseContainer>                
                 <AlbumTypeButton

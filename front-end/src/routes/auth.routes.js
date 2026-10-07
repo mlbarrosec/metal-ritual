@@ -24,7 +24,6 @@ function AuthRoutes() {
         options={{ headerShown: false }}    
     />
 
-
       <AuthStack.Screen 
         name="SignUpScreen" 
         component={SignUpScreen} 

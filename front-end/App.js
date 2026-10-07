@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 
 import { StatusBar, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
@@ -12,6 +12,8 @@ import * as SplashScreen from 'expo-splash-screen';
 
 import {  useFonts } from 'expo-font';
 
+import './src/i18n'; // importa a configuração do i18next para internacionalização
+
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
@@ -20,34 +22,33 @@ export default function App() {
     'Unbounded': require('./src/assets/fonts/Unbounded-Regular.ttf'),
     'Unbounded-Bold': require('./src/assets/fonts/Unbounded-Bold.ttf'),
     'Unbounded-Italic': require('./src/assets/fonts/Unbounded-Light.ttf'),
+    'Cookie-Regular': require('./src/assets/fonts/Cookie-Regular.ttf')
   })
 
   // callback esperando as fontes carregarem antes de esconder a tela de splash
   // useCallback é usado para criar uma função memoizada que será chamada quando o layout da raiz for montado.
-  const onLayoutRootView = useCallback(async () => {    
-    if(fontsLoaded || fontError) {      
-      await SplashScreen.hideAsync();
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, fontError])
+  }, [fontsLoaded, fontError]);
 
   if (!fontsLoaded && !fontError) {
-    return null; // Render nothing while fonts are loading
+    return null;
   }
 
 
-  return (
-    <View style={{ flex: 1 }} onReady={onLayoutRootView}>
-      <NavigationContainer>      
-        <AuthProvider>
-          <UserProvider>
-            <SafeAreaProvider>
-              <StatusBar backgroundColor="#1a1a1a" barStyle="light-content"></StatusBar>                        
-                <Routes />            
-            </SafeAreaProvider>
-          </UserProvider>
-        </AuthProvider>
-      </NavigationContainer>
-    </View>
+  return (    
+    <NavigationContainer>      
+      <AuthProvider>
+        <UserProvider>
+          <SafeAreaProvider>
+            <StatusBar backgroundColor="#1a1a1a" barStyle="light-content"></StatusBar>                        
+              <Routes />            
+          </SafeAreaProvider>
+        </UserProvider>
+      </AuthProvider>
+    </NavigationContainer>    
   );
 }
 

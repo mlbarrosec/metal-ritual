@@ -4,7 +4,7 @@ export const MyRitualsResumeContainer = styled.View`
     background: rgba(18, 14, 21, 0.8);
     border-radius: 10px;
     padding: 16px;
-    width: 90%;
+    width: 95%;
     margin-bottom: 16px;
     flex-direction: row;
     border: 1.5px solid rgba(198, 40, 40, 0.4);

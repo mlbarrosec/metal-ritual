@@ -25,8 +25,8 @@ import { Feather } from '@expo/vector-icons';
 import ShareComponent from '../ShareComponent';
 
 import * as Sharing from 'expo-sharing'
-import Share from 'react-native-share';
 
+import { useTranslation } from 'react-i18next';
 
 export default function AlbumRatingSystem() {
     
@@ -41,6 +41,8 @@ export default function AlbumRatingSystem() {
     const [isSaving, setIsSaving] = useState(false); // Estado para indicar se o salvamento está em andamento
 
     const cardRef = useRef();    
+
+    const { t } = useTranslation();
 
     useEffect(() => {        
         fetchRating();
@@ -87,6 +89,7 @@ export default function AlbumRatingSystem() {
         }
     }
 
+    // Função para buscar a avaliação salva no AsyncStorage
     async function fetchRating() {
         const savedData = await AsyncStorage.getItem('album-of-the-day-date');
         const today = new Date().toDateString();
@@ -101,6 +104,7 @@ export default function AlbumRatingSystem() {
         }
     }
 
+    // Função para salvar a avaliação no AsyncStorage e no Firestore
     async function handleSetRating(newRating) {
         if(isSaving) return; // Se já estiver salvando, não faz nada
 
@@ -114,6 +118,7 @@ export default function AlbumRatingSystem() {
         setRatingSaved(true);       
     }
 
+    // Função para salvar os dados do álbum no Firestore, incluindo a avaliação do usuário
     async function saveAlbumDataInDatabase(newRating) {
         // Indica que o salvamento começou
         setIsSaving(true); 
@@ -124,13 +129,14 @@ export default function AlbumRatingSystem() {
             // Verifica se o álbum do dia já foi salvo no Firestore para o usuário. Se já existir, atualiza apenas a avaliação. 
             // Caso contrário, cria um novo documento com os dados do álbum e a avaliação.
             const docRef = doc(db, 'users-albums', user.uid, 'my-albums', albumOfTheDay.id);
-
              await setDoc(docRef, {
                 AlbumId: albumOfTheDay.id,
                 AlbumTitle: albumOfTheDay.name,
                 AlbumArtist: albumOfTheDay.artist[0].name,
                 AlbumReleaseDate: albumOfTheDay.release_date,
                 AlbumImage: albumOfTheDay.image,
+                ArtistImage: albumOfTheDay.artist_images,
+                ArtistURL: albumOfTheDay.artist_url,
                 AlbumRating: newRating,
                 AlbumGenre: capitalizeFirstLetter(albumOfTheDay.genre),
                 AlbumListenLink: albumOfTheDay.spotify_url,
@@ -148,6 +154,7 @@ export default function AlbumRatingSystem() {
         }
     }
 
+    // Função para capitalizar a primeira letra de uma string
     function capitalizeFirstLetter(string) {
         return string.charAt(0).toUpperCase() + string.slice(1);
     }
@@ -155,7 +162,7 @@ export default function AlbumRatingSystem() {
     return (
         <AlbumRatingSystemContainer>
            <AlbumRattingHeaderContainer>
-                <RatingSystemTitle> Como foi o ritual?</RatingSystemTitle>
+                <RatingSystemTitle> {t('translations.homeScreen.ratingSystemTitle')} </RatingSystemTitle>
                 <RatingNumberText> {rating} / 5 </RatingNumberText>
            </AlbumRattingHeaderContainer>
 
@@ -178,7 +185,7 @@ export default function AlbumRatingSystem() {
            { ratingSaved && (
                 <ShareButton onPress={() => setIsModalVisible(true)}>
                     <Feather name="share-2" size={16} color="#ffffff" style={{ marginRight: 8 }} />
-                    <ShareButtonText>Compartilhar</ShareButtonText>           
+                    <ShareButtonText>{t('translations.homeScreen.shareButtonText')}</ShareButtonText>           
                 </ShareButton>
            )}
            
@@ -202,7 +209,7 @@ export default function AlbumRatingSystem() {
 
                         <ShareButton onPress={handleShare}>
                             <Feather name="share-2" size={16} color="#ffffff" style={{ marginRight: 8 }} />
-                            <ShareButtonText>Compartilhar Ritual</ShareButtonText>
+                            <ShareButtonText>{t('translations.homeScreen.shareRitualButtonText')}</ShareButtonText>
                         </ShareButton>
                     </ModalContainer>
                 </ModalOverlay>

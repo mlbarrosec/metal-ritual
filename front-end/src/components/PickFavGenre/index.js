@@ -1,12 +1,16 @@
+// Componnete para escolher os gêneros favoritos do usuário. Permite selecionar até cinco gêneros de metal.
+// Comporta dois outros componentes: GetPreferenceAlbumType e TagsChoiseContainer, que exibem o tipo de álbum preferido e os botões de seleção de gênero, respectivamente.
 import React, { useContext } from 'react';
 import { PickFavGenreContainer, ComponentTitle, ComponentSubTitle, TagsChoiseContainer, TagButton, TagButtonText } from './style';
 import { UserContext } from '../../contexts/userContext';
 
 import GetPreferenceAlbumType from '../GetPreferenceAlbumType';
+import { useTranslation } from 'react-i18next';
 
 export default function PickFavGenre() {
 
     const { userFavGenres, setUserFavGenres } = useContext(UserContext);
+    const { t } = useTranslation();
 
     const avaiableGenres = [
         {
@@ -120,9 +124,7 @@ export default function PickFavGenre() {
         },
     ]
 
-    function handleGenreSelection(genre) {
-        console.log("Selected genre:", genre);
-        console.log("Current user favorite genres:", userFavGenres);
+    function handleGenreSelection(genre) {        
         if (userFavGenres.includes(genre.id)) {
             setUserFavGenres(userFavGenres.filter(id => id !== genre.id));
         } else {
@@ -136,8 +138,8 @@ export default function PickFavGenre() {
         <PickFavGenreContainer>
             <GetPreferenceAlbumType /> 
 
-            <ComponentTitle>Escolha seus gêneros favoritos</ComponentTitle>
-            <ComponentSubTitle>Selecione até cinco gêneros de metal</ComponentSubTitle>
+            <ComponentTitle>{t('translations.myGenresScreen.pickGenreTitle')}</ComponentTitle>
+            <ComponentSubTitle>{t('translations.myGenresScreen.pickGenreSubtitle')}</ComponentSubTitle>
 
             <TagsChoiseContainer>
                 {avaiableGenres.map((genre) => (
@@ -153,13 +155,7 @@ export default function PickFavGenre() {
                     </TagButton>
                 ))}
 
-            </TagsChoiseContainer>     
-
-            {/* <NavigateIconButton
-                iconStyle="home"
-                navigationRoute="Álbum de Hoje"
-                ButtonText="Álbum de Hoje"
-            /> */}
+            </TagsChoiseContainer>
         </PickFavGenreContainer>
   );
 }

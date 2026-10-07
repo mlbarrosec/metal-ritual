@@ -10,12 +10,15 @@ import MyRitualsList from '../../components/MyRitualsList';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ImageBackground } from 'expo-image';
+import { useTranslation } from 'react-i18next';
 
 // Página "Meus Rituais" que exibe os rituais realizados pelo usuário, incluindo resumo e lista detalhada.
 export default function MyRituals() {
     const { listOfAlbumsFromUser } = useContext(UserContext);
     const [ rituals, setRituals ] = useState([]);
     const insets = useSafeAreaInsets();
+
+    const { t } = useTranslation();
 
     useEffect(() => {
         // Ao entrar na página, atualiza a lista de rituais com os álbuns do usuário
@@ -44,9 +47,9 @@ export default function MyRituals() {
             style={{ flex: 1, width: '100%', backgroundColor: '#1a1a1a' }}
         >
             <MyRitualsContainer style={{ paddingBottom: insets.bottom + 110 }}>
-                <PageHeader title="MEUS RITUAIS" />
+                <PageHeader title={t('translations.ritualsScreen.pageTitle')} />
                 <MyRitualsContent>
-                    <PagesTitle title="RITUAIS REALIZADOS" />
+                    <PagesTitle title={t('translations.ritualsScreen.totalRitualsText')} />
                     <MyRitualsResume totalRituals={rituals.length} ratingMedia={calculeRatingMedia()} />
                     <MyRitualsList listOfRituals={rituals} />
                 </MyRitualsContent>

@@ -25,14 +25,18 @@ import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import ErrorServicesComponent from '../ErrorServicesComponent';
-import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Feather } from '@expo/vector-icons';
 import PagesTitle from '../PagesTitle';
 
+import { useTranslation } from 'react-i18next';
+
+// Componente que exibe o álbum do dia, permitindo ao usuário desbloquear e visualizar informações sobre o álbum selecionado. O componente faz chamadas à API para buscar o álbum do dia com base nos gêneros favoritos do usuário e exibe detalhes como imagem, título, artista e data de lançamento. Caso ocorra algum erro na busca, uma mensagem de erro é exibida.
 export default function AlbumOfTheDay() {    
     const [loading, setLoading] = useState(false);
     const { albumOfTheDay, setAlbumOfTheDay, userFavGenres, listOfAlbumsFromUser, isUnderGround, isInitializing } = useContext(UserContext);
     const navigation = useNavigation();
     const [apiCallError, setApiCallError] = useState(false);
+    const { t } = useTranslation();
     
     useEffect(() => {
         //loadAlbumOfTheDayFromStorage();
@@ -99,6 +103,7 @@ export default function AlbumOfTheDay() {
                 ...spotifyResponse,
                 genre: genreOfTheDay,
             }
+            
             setAlbumOfTheDay(tmpAlbumOfTheDay);
             saveAlbumOfTheDayToStorage(tmpAlbumOfTheDay);
 
@@ -179,13 +184,16 @@ export default function AlbumOfTheDay() {
         return (
             <>
                 <AlbumContainer>     
-                    <PagesTitle title="RITUAL DO DIA" /> 
+                    <PagesTitle title={t('translations.homeScreen.unlockAlbumTitle')} /> 
 
                     {!userFavGenres || userFavGenres.length === 0 ? (
                         <>
-                            <MessageText>Adicione seus gêneros de metal favoritos para desbloquear o álbum do dia!</MessageText>
+                            <MessageText>{t('translations.homeScreen.noGenresMessage')}</MessageText>
                             <ButtonMessage>
-                                <ButtonMessageText onPress={() => navigation.navigate('Gêneros')}>Escolher meus gêneros</ButtonMessageText>
+                                <ButtonMessageText 
+                                    onPress={() => navigation.navigate(t('translations.navigation.tabNames.genres'))}>
+                                        {t('translations.homeScreen.noGenresButtonText')}
+                                    </ButtonMessageText>
                             </ButtonMessage>
                         </>
                     ) : (
@@ -193,11 +201,11 @@ export default function AlbumOfTheDay() {
                             {albumOfTheDay ? (
                                 <>
                                     <AlbumImage source={{ uri: albumOfTheDay.image }} />
-                                    <AlbumTitle>{albumOfTheDay.name ? albumOfTheDay.name : 'Nome não disponível'}</AlbumTitle>
-                                    <AlbumArtist>{albumOfTheDay.artist && albumOfTheDay.artist.length > 0 ? albumOfTheDay.artist[0].name : 'Artista não disponível'}</AlbumArtist>
-        
+                                    <AlbumTitle>{albumOfTheDay.name ? albumOfTheDay.name : t('translations.homeScreen.noNameMessage')}</AlbumTitle>
+                                    <AlbumArtist>{albumOfTheDay.artist && albumOfTheDay.artist.length > 0 ? albumOfTheDay.artist[0].name : t('translations.homeScreen.noArtistMessage')}</AlbumArtist>
+
                                     {/* formatar essa data para BR */}
-                                    <AlbumReleaseDate>Data de lançamento: {albumOfTheDay.release_date ? albumOfTheDay.release_date : 'Data não disponível'}</AlbumReleaseDate>
+                                    <AlbumReleaseDate>{t('translations.homeScreen.releaseDataText')} {albumOfTheDay.release_date ? albumOfTheDay.release_date : t('translations.homeScreen.noReleaseDateMessage')}</AlbumReleaseDate>
                                 </>
                             ) : (
                                 <>
@@ -210,7 +218,7 @@ export default function AlbumOfTheDay() {
                                             </ButtonIconContainer>
                                         )}
                                         {loading && (
-                                            <ButtonText>Desbloqueando...</ButtonText>
+                                            <ButtonText>{t('translations.homeScreen.unlockingMessage')}</ButtonText>
                                         )}
                                     </UnlockAlbumContainer>
                                     
@@ -218,7 +226,7 @@ export default function AlbumOfTheDay() {
                             )}
         
                             {apiCallError && (
-                                <ErrorServicesComponent errorMessage="Falha ao carregar o álbum do dia!" instructions="Tente novamente mais tarde." />
+                                <ErrorServicesComponent errorMessage={t('translations.errorMessages.failedToFetchAlbum')} instructions={t('translations.instructions.failedToFetchAlbum')} />
                             )}
                         </>
                     
@@ -229,7 +237,7 @@ export default function AlbumOfTheDay() {
                 {!albumOfTheDay && userFavGenres.length > 0 && ( 
                     <UnlockRitualButton onPress={() => getAlbum()}>
                         <Feather name="play" size={24} color="#fff"  />
-                        <UnlockRitualButtonText>REALIZAR RITUAL</UnlockRitualButtonText>
+                        <UnlockRitualButtonText>{t('translations.homeScreen.unlockRitualButtonText')}</UnlockRitualButtonText>
                     </UnlockRitualButton>
                 )}
             </>

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Metal Ritual",
     "slug": "metal-ritual",
-    "version": "1.0.9",
+    "version": "1.1.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.metalritual.myapp",
-      "versionCode": 10,
+      "versionCode": 13,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -44,13 +44,23 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#1A1A1A",
+          "backgroundColor": "#242424",
           "image": "./assets/splash-icon.png",
           "imageWidth": 200
         }
       ],
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-localization",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ]      
     ]
   }
 }
