@@ -204,6 +204,19 @@ Localização de idioma
   - npm install i18next react-i18next
 _____________________________________________________________________
 
+Expo Notification
+
+A biblioteca expo-notifications permite enviar avisos push para o usuário, como mensagens de atualização, lembretes e eventos do aplicativo. Ela também oferece suporte para notificações locais, exibição de notificações noforeground, autenticação de tokens do dispositivo e integração com serviços como Firebase Cloud Messaging.
+
+  npx expo install expo-notifications
+
+  - Para trabalhar com token do dispositivo e recursos de identificação do aparelho, instale também:
+    npx expo install expo-device
+
+Nota: em projetos com o Expo, as configurações de permissão e plataformas são normalmente geradas automaticamente pelo pacote expo-notifications. Para produção, configure um provedor de push, como Firebase Cloud Messaging, e envie a mensagem usando o token registrado do dispositivo.
+
+_____________________________________________________________________
+
 Cores Projeto:
 - Primária: #E53935
 - Secundária: #3A3A3A
@@ -255,8 +268,11 @@ Links doações:
 USD: https://www.paypal.com/donate/?business=6KN5GGJHU7BN2&no_recurring=0&item_name=Support+the+project%21+Every+contribution+pays+for+the+servers+and+keeps+the+app+ad-free.+Thanks+a+lot+for+the+support%21+%F0%9F%A4%98&currency_code=USD
 _____________________________________________________________________
 
-Buy me a coffee - > 
+Buy me a coffee 
+
  Platform to receive donations
+
+Buy Me a Coffee é uma plataforma de apoio financeiro para criadores, artistas e projetos independentes. Ela permite que pessoas façam doações pontuais para ajudar no desenvolvimento, manutenção e custos operacionais do projeto. No caso deste app, o objetivo é receber apoio da comunidade para manter os servidores, reduzir custos e continuar o desenvolvimento sem depender de anúncios.
 
   - Link : https://www.buymeacoffee.com/mlbarrosec
 
@@ -309,4 +325,11 @@ Melhorias Versão 1.1.1
 Melhorias Versão 1.1.2
 - Localização de Linguagem ( Inglês e Portugues)
 - Página para doação paypal
- 
+
+Melhorias Versão 1.1.3
+- Botao buy a beer para doação
+- Ajuste de bugs
+- Correção de texto na página de doação 
+
+Melhorias Versão 1.1.4
+- Sistema de notificações

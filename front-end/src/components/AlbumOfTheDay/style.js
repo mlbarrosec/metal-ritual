@@ -82,8 +82,8 @@ export const ButtonText = styled.Text`
 `;
 
 export const MessageText = styled.Text`
-  color: #fff;
-  font-size: 18px;
+  color: #94A3B8;
+  font-size: 16px;
   font-weight: bold;
   text-align: center;
   margin-bottom: 20px;
@@ -93,11 +93,10 @@ export const MessageText = styled.Text`
 export const ButtonMessage = styled.TouchableOpacity`
   background-color: #333333;
   height: 50px;
-  width: 60%;
   justify-content: center;
   align-items: center;
   border-radius: 10px;
-  padding: 10px;
+  padding: 12px 10px;
 `;
 
 export const ButtonMessageText = styled.Text`

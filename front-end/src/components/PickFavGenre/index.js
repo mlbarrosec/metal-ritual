@@ -75,10 +75,6 @@ export default function PickFavGenre() {
             "name": "Stoner Metal"
         },
         {
-            "id": "folk-metal",
-            "name": "Folk Metal"
-        },
-        {
             "id": "speed-metal",
             "name": "Speed Metal"
         },

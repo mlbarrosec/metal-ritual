@@ -79,10 +79,6 @@ export default function GenreFilter({ setGenreFilter }) {
             "name": "Stoner Metal"
         },
         {
-            "id": "folk-metal",
-            "name": "Folk Metal"
-        },
-        {
             "id": "speed-metal",
             "name": "Speed Metal"
         },

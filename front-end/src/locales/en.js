@@ -61,8 +61,8 @@ export default {
             subMessage: "Leave the world outside for a few minutes and listen to an album from start to finish like in the old days.",
             unlockRitualButtonText: "Realize Ritual",
             unlockAlbumTitle: "Ritual of the day",
-            noGenresMessage: "Add your favorite metal genres to unlock the album of the day!",
-            noGenresButtonText: "Choose my genres",
+            noGenresMessage: "Prepare your Ritual. Set your preferences and discover the album chosen for you.",
+            noGenresButtonText: "Prepare Ritual",
             noNameMessage: "Name not available",
             noArtistMessage: "Artist not available",
             noReleaseDateMessage: "Release date not available",
@@ -110,6 +110,11 @@ export default {
             donateButtonText: "Donate",            
             thanksDonateMessage: "Thank you for keeping the Ritual alive!",
             buyMeACoffeeButtonText: "Buy me a beer"
+        },
+        notifications: {
+            notificationName: 'Your daily ritual',
+            notificationTitle: 'Time for your Ritual! 🤘',
+            notificationMessage: 'The album of the day is already available. Come check it out!'            
         }
     }
 }
