@@ -333,3 +333,6 @@ Melhorias Versão 1.1.3
 
 Melhorias Versão 1.1.4
 - Sistema de notificações
+
+Versão 1.1.5
+- Versão de lançamento para produção

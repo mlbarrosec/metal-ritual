@@ -18,7 +18,8 @@ async function getGeminiArtistInfo(req, res) {
         const bandInfoResponse = await searchBandInfos(bandName, language);
         res.json(
             {
-                bandInfo: bandInfoResponse
+                bandName: bandInfoResponse,
+                language: language
             }
         );
 

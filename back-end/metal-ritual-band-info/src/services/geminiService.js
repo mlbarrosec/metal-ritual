@@ -2,6 +2,7 @@
 // mantendo controllers e rotas focados apenas em receber requisições e enviar respostas.
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
+import { z } from 'zod';
 
 dotenv.config();
 
@@ -30,7 +31,7 @@ const bandInfoFormatJson = {
             description: 'The band three main albums and their release dates'
         }
     },
-    required: ['band_name', 'originCountry', 'originCity', 'formationYear', 'description', 'members', 'mainAlbums'],
+    required: ['bandName', 'originCountry', 'originCity', 'formationYear', 'description', 'members', 'mainAlbums'],
     additionalProperties: false
 };
 

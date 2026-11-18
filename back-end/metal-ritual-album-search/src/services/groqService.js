@@ -34,6 +34,8 @@ async function generateAlbum(genre, isUnderground , excludedAlbums) {
            userContent += `Strictly EXCLUDE these albums from your answer: ${excludedAlbums.join(", ")}\n`;
         }
 
+        console.log('User content before variety seeds:', userContent);
+
         // sementes de variedades para evitar que o modelo sempre retorne os mesmos álbuns, mesmo com o mesmo gênero.
         // sementes para mainstream e underground, para que o modelo tenha mais opções de álbuns para escolher, 
         // mas sem perder a precisão do gênero e do reconhecimento do artista.
@@ -83,7 +85,7 @@ async function generateAlbum(genre, isUnderground , excludedAlbums) {
         // Injeta a variedade no prompt para evitar que o modelo retorne sempre os mesmos álbuns, mesmo com o mesmo gênero.
         userContent += `Hint for variety: ${randomSeed}`;
 
-        console.log('Variety seeds:', randomSeed);
+        console.log('User content with variety hint:', userContent);
 
         const MAX_RETRIES = 3;
 

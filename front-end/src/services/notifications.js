@@ -7,6 +7,7 @@ import i18n from '../i18n'
 Notifications.setNotificationHandler ({
     handleNotification: async () => ({
         shouldShowBanner: true,
+        shouldShowList: true,
         shouldPlaySound: true,
         shouldSetBadge: false,
     })
@@ -25,10 +26,19 @@ export async function scheduleDailyNotification() {
         });
     }
 
-    // pede permisão ao usuários    
+    let finalStatus
+    
+    // solicita permisão ao usuários    
     const { status } = await Notifications.getPermissionsAsync();  
+    finalStatus = status
 
-    // Se negou não avança
+    // Qualquer outro status envia uma solicitação 
+    if(status !== 'granted') {
+        const { status } = await Notifications.requestPermissionsAsync();
+        finalStatus = status       
+        
+    }
+
     if(status !== 'granted') {
         return
     }
@@ -47,7 +57,7 @@ export async function scheduleDailyNotification() {
           type: Notifications.SchedulableTriggerInputTypes.DAILY,
           hour: 10,
           minute: 0,
-          channelId: 'daily-reminder'
+          channelId: 'daily-reminder'        
         }
     });
 }
