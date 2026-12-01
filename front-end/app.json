@@ -2,7 +2,7 @@
   "expo": {
     "name": "Metal Ritual",
     "slug": "metal-ritual",
-    "version": "1.1.2",
+    "version": "1.1.5",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.metalritual.myapp",
-      "versionCode": 13,
+      "versionCode": 16,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -60,7 +60,16 @@
             "enableShrinkResourcesInReleaseBuilds": true
           }
         }
-      ]      
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification_icon.png",
+          "color": "#ffffff",
+          "defaultChannel": "default",         
+          "enableBackgroundRemoteNotifications": false
+        }
+      ]   
     ]
   }
 }

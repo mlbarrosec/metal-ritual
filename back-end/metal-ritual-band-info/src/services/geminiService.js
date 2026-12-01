@@ -2,16 +2,40 @@
 // mantendo controllers e rotas focados apenas em receber requisições e enviar respostas.
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
-dotenv.config();
+import { z } from 'zod';
 
-// marked é uma biblioteca que converte Markdown em HTML, útil para exibir respostas formatadas do modelo Gemini.
-import { marked } from 'marked';
+dotenv.config();
 
 // Instancia o cliente do Google Gemini com a chave de API do arquivo .env
 const googleAi = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 // Promise: objeto que representa um valor disponível no futuro (resolvido ou rejeitado); aqui pausa a execução por "ms" milissegundos antes de continuar.
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const bandInfoFormatJson = {
+    type: 'object',
+    properties: {
+        bandName: { type: 'string', description: 'Name of the band' },
+        originCountry: { type: 'string', description: 'Band country of origin' },
+        originCity: { type: 'string', description: 'The band founding city' },
+        formationYear: { type: 'string', description: 'Band formation year' },
+        description: { type: 'string', description: 'A brief description and an interesting fact about the band' },
+        members: {
+            type: 'array',
+            items: {type: 'string'},
+            description: 'Current list of band members and their respective instruments'
+        },
+        mainAlbums: {
+            type: 'array',
+            items: { type: 'string' },
+            description: 'The band three main albums and their release dates'
+        }
+    },
+    required: ['bandName', 'originCountry', 'originCity', 'formationYear', 'description', 'members', 'mainAlbums'],
+    additionalProperties: false
+};
+
+const bandInfoFormat = z.fromJSONSchema(bandInfoFormatJson);
 
 // Função auxiliar para gerar conteúdo com o modelo Gemini, incluindo lógica de retry.
 async function callGeminiApi(modelName, prompt, maxRetries = 3) {
@@ -21,13 +45,20 @@ async function callGeminiApi(modelName, prompt, maxRetries = 3) {
 
         console.log(`Tentativa ${attempt} de ${maxRetries} para gerar conteúdo com o modelo ${modelName}.`);
         try {
-
             // Chama a API do Gemini para gerar conteúdo com o prompt fornecido
             const response = await googleAi.models.generateContent({
                 model: modelName,
                 contents: prompt,
+                config: {
+                    responseMimeType: 'application/json',
+                    responseJsonSchema: bandInfoFormatJson,
+                    httpOptions: { timeout: 60_000 }
+                }
             });
-            return response.text;
+
+            const bandInfo = bandInfoFormat.parse(JSON.parse(response.text));
+            
+            return bandInfo
             
         } catch (error) {
             // verifica se o erro é temporário (503, 429 ou "high demand") e se ainda há tentativas restantes
@@ -53,10 +84,10 @@ async function callGeminiApi(modelName, prompt, maxRetries = 3) {
 
 // Função principal que busca informações de uma banda usando o modelo Gemini
 // essa função é chamada pelo controller, que por sua vez é acionado pela rota
-async function searchBandInfos(bandName) {
+async function searchBandInfos(bandName, language) {
 
     // prompt que será enviado ao modelo Gemini, solicitando informações específicas sobre a banda
-    let prompt = `Busque informações sobre a banda: ${bandName}. Forneça informações do ano de fundação, cidade e país, principais álbuns, e uma curiosidade sobre a banda.`;
+    const prompt = `Find information about the band ${bandName}. Include the year of formation, city and country of origin, current members and their instruments. Describe the band and its characteristics, and add a fun fact and three key albums with their release dates. Return the information in the following language: ${language}.`;
 
     // Chama a função de retry para lidar com possíveis erros temporários do modelo Gemini
     try {
@@ -75,5 +106,4 @@ async function searchBandInfos(bandName) {
 }
 
 export { searchBandInfos };
-
 

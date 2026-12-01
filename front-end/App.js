@@ -14,6 +14,9 @@ import {  useFonts } from 'expo-font';
 
 import './src/i18n'; // importa a configuração do i18next para internacionalização
 
+// Notificações
+import { scheduleDailyNotification } from './src/services/notifications';
+
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
@@ -31,6 +34,7 @@ export default function App() {
     if (fontsLoaded || fontError) {
       SplashScreen.hideAsync();
     }
+    scheduleDailyNotification();    
   }, [fontsLoaded, fontError]);
 
   if (!fontsLoaded && !fontError) {

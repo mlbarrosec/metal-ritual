@@ -8,17 +8,18 @@ import { searchBandInfos } from "../services/geminiService.js";
 // lógica de negócio.
 
 async function getGeminiArtistInfo(req, res) {
-    const { bandName } = req.body; 
+    const { bandName, language } = req.body; 
     try {
         
         if(!bandName) {
             return res.status(400).json({ error: "Nome da banda não fornecido" });
         }
 
-        const bandInfoResponse = await searchBandInfos(bandName);
+        const bandInfoResponse = await searchBandInfos(bandName, language);
         res.json(
             {
-                bandInfo: bandInfoResponse
+                bandName: bandInfoResponse,
+                language: language
             }
         );
 
